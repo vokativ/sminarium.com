@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Sminarium</title>
+<meta name="description" content="What the Sminarium app sends, where it goes, and what stays on your devices. The publisher, Vulcanus Holdings, runs no server for the app and collects nothing.">
+<meta name="theme-color" content="#1a1d4d">
+<link rel="canonical" href="https://sminarium.com/privacy/">
+<link rel="icon" href="/assets/icon-512.png" type="image/png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="34" height="34">Sminarium</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/">Home</a>
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/source/">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+<div class="wrap">
+  <div class="kicker">Sminarium for Android</div>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated 11 December 2026 · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
+
+  <div class="callout">
+    <p><strong>In short.</strong> We, Vulcanus Holdings, run no server for Sminarium. There is no Sminarium account, no analytics, no crash reporting and no advertising. Nothing you type, no file and no sign-in comes to us.</p>
+    <p>Your tasks go from your phone to your own spare device. The agent you choose then sends its work to <em>its own provider</em> (OpenAI, Anthropic, Google or Mistral), as the same program would on your laptop.</p>
+  </div>
+
+  <div class="callout info">
+    <p><span class="tag pending">Pre-release</span> Sminarium is not on Google Play yet. This policy describes the app as it is built today and is based on a reading of its source code. Before the public release we will also capture the app's network traffic and update this page if it shows anything not described here. Changes will be dated at the top.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#what">What Sminarium is</a></li>
+      <li><a href="#agents">What the agents send to their providers</a></li>
+      <li><a href="#between">Between your phone and your spare device</a></li>
+      <li><a href="#google">Downloads from Google Play</a></li>
+      <li><a href="#claude">Optional: continue a task in the Claude app</a></li>
+      <li><a href="#stays">What stays on your devices</a></li>
+      <li><a href="#report">Reporting a problem</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#types">Data types at a glance</a></li>
+      <li><a href="#control">Your choices and deleting data</a></li>
+      <li><a href="#limits">What we cannot promise yet</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#site">This website</a></li>
+      <li><a href="#changes">Changes and contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">1. What Sminarium is</h2>
+  <p>Sminarium turns a spare Android phone or tablet (the <b>spare device</b>) into a computer for AI coding agents: Claude Code, Codex, Antigravity, Pi and Mistral Vibe. You control it from the phone you carry every day (your <b>phone</b>). The same app runs on both; you choose each device's role when you set it up.</p>
+  <p>The agents are their makers' own programs. Sminarium installs them on your spare device, starts them when you send a task, and shows you their work on your phone.</p>
+
+  <h2 id="agents">2. What the agents send to their providers</h2>
+  <p>When you start a task, the agent program you chose sends your messages, the files it reads for the task and your sign-in to <b>its own provider</b>, the way the same program does on a laptop:</p>
+  <ul>
+    <li><b>Codex</b> and <b>Pi</b>: OpenAI (you sign in with your ChatGPT account).</li>
+    <li><b>Claude Code</b>: Anthropic (your Claude account).</li>
+    <li><b>Antigravity</b>: Google (your Google account).</li>
+    <li><b>Mistral Vibe</b>: Mistral AI (your Mistral account).</li>
+  </ul>
+  <p>You sign in on the provider's own web page. The sign-in tokens and the account identifiers that come with them are stored on your spare device and sent by the agent directly to that provider. We never see them. Pi's ChatGPT sign-in also creates an installation identifier on the spare device and sends it to OpenAI.</p>
+  <p>Photos or documents you attach to a task are sent to the provider in the same way. The agent can also reach other websites when a task asks for it (for example a download, or a public page opened in the agent's built-in browser), as it could on a laptop.</p>
+  <p>What each provider does with this data is set by that provider's terms and privacy policy, not by us. Please read them for the services you use.</p>
+
+  <h2 id="between">3. Between your phone and your spare device</h2>
+  <p>Your phone talks to your spare device over your home Wi-Fi, or over your own Tailscale network when you are away. The link is encrypted with TLS 1.3, and each side checks the other's key. We are not in that path and run no relay.</p>
+  <ul>
+    <li><b>Pairing.</b> You pair by scanning a single-use QR code or typing a 6-digit code. For the 6-digit code the two devices find each other on your local Wi-Fi with network service discovery; that traffic stays on your local network.</li>
+    <li><b>Tailscale</b> is a separate, optional app made by Tailscale Inc., with its own privacy policy.</li>
+    <li><b>Links you tap.</b> Some buttons open a web page in your browser: a provider's sign-in page, the Tailscale admin console or Tailscale's Google Play page, and short explanations on Wikipedia. Those pages are run by those sites. Sminarium itself contacts no server of ours.</li>
+  </ul>
+
+  <h2 id="google">4. Downloads from Google Play</h2>
+  <p>On the spare device, the toolset and the agents you pick are downloaded from Google Play. The app uses Google's Play Feature Delivery library for this: it tells Google Play the names of the parts you chose (for example "Codex"), and when the app starts on a spare device it asks whether a download is still running. It passes no task, file, sign-in or account of yours. Google learns which parts you downloaded, as it does for any Play download; Google's own privacy policy covers that. The phone you carry makes no such request.</p>
+
+  <h2 id="claude">5. Optional: continue a task in the Claude app</h2>
+  <p>For Claude Code, Sminarium can make a new task also show up in Anthropic's Claude app and at claude.ai/code, so you can carry on there. The app explains this once before it is used, and you can switch it off per agent. When it is on, the task is connected to your Claude account through Claude Code's own remote-control feature, and Anthropic holds the conversation as it would for any Claude Code session. Switching it off disconnects new tasks; it does not delete a copy that Anthropic already holds.</p>
+
+  <h2 id="stays">6. What stays on your devices</h2>
+  <p><b>On the spare device:</b> your tasks and conversations, the files the agents work on, the pairing with your phone, and your sign-ins to the providers.</p>
+  <p><b>On your phone:</b> its pairing key (in Android Keystore), the record of the paired spare device and its address, task titles and sync bookmarks, unsent drafts, recent task output, and short-lived copies of files you open.</p>
+  <ul>
+    <li>Files the agent made that you open or share are kept in the app's cache for at most 24 hours. Files you save go to <code>Pictures/Sminarium</code> or <code>Download/Sminarium</code> (or where you choose) and stay until you delete them. Open with, Share and Open in the browser hand a copy to the app you pick, only when you tap them.</li>
+    <li>All Sminarium data on both devices is excluded from Android backup, so a restored device has to pair and sign in again.</li>
+  </ul>
+
+  <h2 id="report">7. Reporting a problem</h2>
+  <p>"Report offensive or harmful output", in a task's menu, opens your email app with a draft to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a>. The draft holds the task's id, the agent's name and the time, and no message text and no files. Nothing is sent unless you press send in your email app. You may add the text that bothered you. We use reports only to look into the problem you describe.</p>
+
+  <h2 id="permissions">8. Permissions</h2>
+  <div class="table-wrap">
+  <table class="stack-sm">
+    <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Permission">Camera</td><td data-label="Why">Only to scan the pairing QR code. You can type the code instead.</td></tr>
+      <tr><td data-label="Permission">Notifications</td><td data-label="Why">The notice that the spare device is ready, or that an agent is working.</td></tr>
+      <tr><td data-label="Permission">Internet, network state</td><td data-label="Why">To reach your own devices, and for the agents to reach their providers.</td></tr>
+      <tr><td data-label="Permission">Wi-Fi multicast</td><td data-label="Why">To find your spare device on your home Wi-Fi while pairing with the 6-digit code, only while that screen is open.</td></tr>
+      <tr><td data-label="Permission">Foreground service, wake lock, start at boot</td><td data-label="Why">So the agent keeps working with the screen off. A notification always shows while it runs; the wake lock is held only while a task runs.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Sminarium does not ask for location, contacts, calendar, microphone, SMS, an accessibility service or the advertising ID, and it does not ask to be exempted from battery optimisation.</p>
+
+  <h2 id="types">9. Data types at a glance</h2>
+  <p>"Leaves the device" here means sent by code inside the app, which includes the agents' programs. None of it is sent to us.</p>
+  <div class="table-wrap">
+  <table class="stack-sm">
+    <thead><tr><th>Data</th><th>Leaves the device?</th><th>Goes to</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Data">Your messages and the agent's replies</td><td data-label="Leaves the device?">Yes, when you run a task</td><td data-label="Goes to">The agent's provider</td><td data-label="Purpose">Doing the task</td></tr>
+      <tr><td data-label="Data">Files and documents the agent reads</td><td data-label="Leaves the device?">Yes, when the task uses them</td><td data-label="Goes to">The agent's provider</td><td data-label="Purpose">Doing the task</td></tr>
+      <tr><td data-label="Data">Photos you attach</td><td data-label="Leaves the device?">Only if you attach one</td><td data-label="Goes to">The agent's provider</td><td data-label="Purpose">Doing the task</td></tr>
+      <tr><td data-label="Data">Sign-in tokens, account ID, email</td><td data-label="Leaves the device?">Yes, when the agent signs in and works</td><td data-label="Goes to">The agent's provider</td><td data-label="Purpose">Signing in to your plan</td></tr>
+      <tr><td data-label="Data">Installation ID (Pi only)</td><td data-label="Leaves the device?">Yes, with Pi's ChatGPT sign-in</td><td data-label="Goes to">OpenAI</td><td data-label="Purpose">Signing in</td></tr>
+      <tr><td data-label="Data">Names of the agents you download</td><td data-label="Leaves the device?">Yes, on the spare device</td><td data-label="Goes to">Google Play</td><td data-label="Purpose">Downloading them</td></tr>
+      <tr><td data-label="Data">Pairing keys, task list, drafts</td><td data-label="Leaves the device?">Only between your two devices, encrypted</td><td data-label="Goes to">Your own devices</td><td data-label="Purpose">Running the app</td></tr>
+      <tr><td data-label="Data">Location, contacts, calendar, health, financial info, audio, installed apps, usage analytics, crash logs, advertising ID</td><td data-label="Leaves the device?">No</td><td data-label="Goes to">Nobody</td><td data-label="Purpose">Not collected</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>We do not sell data, and we do not use any data for advertising or profiling. We receive none to sell or use.</p>
+
+  <h2 id="control">10. Your choices and deleting data</h2>
+  <ul>
+    <li><b>Delete a task</b> from your phone to remove it, and its files, from the spare device.</li>
+    <li><b>Unpair</b> your phone to remove the pairing and the cached copies on the phone.</li>
+    <li><b>Sign out or uninstall.</b> Uninstalling Sminarium removes all its data from that device.</li>
+    <li><b>Provider data.</b> What a provider has stored (for example your chat history with that service) is managed in your account with that provider.</li>
+  </ul>
+  <p>Because we hold no personal data from the app, there is nothing for us to access, correct or delete on our side. If you have a question or a request anyway, write to us and we will answer.</p>
+
+  <h2 id="limits">11. What we cannot promise yet</h2>
+  <p>The agents are their makers' programs. We switch off their own telemetry and self-updaters where the makers allow it: Pi's telemetry, and Mistral Vibe's telemetry and update checks, are switched off. We have not yet measured everything each agent program sends to its maker, including any usage data from Claude Code, Codex or Antigravity. <span class="tag pending">Pending</span> the network capture described at the top.</p>
+  <p>Treat what an agent does as you would on a laptop, and don't put into a task what you would not send to that provider.</p>
+  <p><b>Security.</b> The link between your devices is encrypted and authenticated with keys on both sides, and the phone's key is kept in Android Keystore. No system is perfectly secure; keep your devices updated and locked.</p>
+
+  <h2 id="children">12. Children</h2>
+  <p>Sminarium is not directed at children and is not designed for them.</p>
+
+  <h2 id="site">13. This website</h2>
+  <p>sminarium.com is a static site hosted on GitHub Pages. It sets no cookies, runs no analytics, and loads no fonts, scripts or images from other sites. GitHub, as the host, may log visitors' IP addresses for security, as described in GitHub's privacy statement.</p>
+
+  <h2 id="changes">14. Changes and contact</h2>
+  <p>If the app's data handling changes, we update this page before the change reaches users and change the date at the top.</p>
+  <p>Sminarium is published by Vulcanus Holdings, Inc. Questions about privacy: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a>.</p>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Vulcanus Holdings, Inc. Sminarium is published by Vulcanus Holdings.</p>
+      <p>This site sets no cookies and runs no analytics or tracking.</p>
+    </div>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/privacy/">Privacy policy</a><a href="/source/">Source code offer</a></nav>
+  </div>
+</footer>
+</body>
+</html>

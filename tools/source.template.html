@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source code offer · Sminarium</title>
+<meta name="description" content="The open-source programs that ship with Sminarium, their licences, where their source code is, and our written offer for the copyleft ones.">
+<meta name="theme-color" content="#1a1d4d">
+<link rel="canonical" href="https://sminarium.com/source/">
+<link rel="icon" href="/assets/icon-512.png" type="image/png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="34" height="34">Sminarium</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/source/" aria-current="page">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+<div class="wrap">
+  <div class="kicker">Open-source licences</div>
+  <h1>Source code offer</h1>
+  <p class="meta">Last updated 11 December 2026 · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
+
+  <p>To give AI agents the tools of a real computer, Sminarium ships open-source programs on the spare device: a shell, git, FFmpeg, Pandoc, Poppler, Ghostscript and many libraries. Most are built for Android by the <a href="https://termux.dev/">Termux</a> project; a few come from Alpine Linux and from Python packages. Some of them are under <b>copyleft</b> licences (the GNU GPL, LGPL and AGPL, the Mozilla Public License and similar), which require that you can get their source code. This page tells you where it is, and how to ask us for it.</p>
+
+  <div class="callout info">
+    <p><strong>In the app:</strong> open <b>Licences</b> (on the first-run screens, and in the settings of either device). It lists every bundled program with its licence, its full licence text, any notice that came with it, its source address, and for Termux builds the build recipe and every patch with its SHA-256 checksum.</p>
+  </div>
+
+  <h2 id="offer">Our written offer</h2>
+  <p>This is the offer the app shows with each copyleft program, word for word:</p>
+  <blockquote class="callout" style="margin-left:0;margin-right:0">
+    <p>For at least three years after this app was last distributed, we will give anyone who asks a complete copy of this source on a physical medium, at no more than our cost of doing so. To ask, write to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a>.</p>
+  </blockquote>
+  <p>"We" is Vulcanus Holdings, Inc., the publisher of Sminarium. Please name the program and version you want (from the table below or the app's Licences screen). Most people will find it faster to download the source from the address in the table.</p>
+
+  <h2 id="how">Where the source comes from</h2>
+  <ul>
+    <li><b>Termux packages.</b> Each is built from the upstream source archive at the version listed, checked against the SHA-256 the recipe names, with the Termux build recipe and patches from <a href="https://github.com/termux/termux-packages/tree/__RECIPE_COMMIT__">termux-packages at commit <code>__RECIPE_SHORT__</code></a>.</li>
+    <li><b>Alpine packages</b> come from Alpine Linux's aarch64 repository; <b>Python packages</b> from their PyPI releases.</li>
+    <li>The agents themselves (Claude Code, Codex, Antigravity, Pi, Mistral Vibe) are their makers' programs under their makers' own licences, which the Licences screen also shows.</li>
+  </ul>
+
+  <h2 id="list">Copyleft components in the current build</h2>
+  <p>__TOTAL__ of the __ALL__ components the app records are under a copyleft licence. This list comes from the app's licence record (pinned recipe commit <code>__RECIPE_SHORT__</code>); it will be refreshed with each release. You can also <a href="/source/components.json">download it as JSON</a>.</p>
+  <div class="filter-row">
+    <input type="search" id="q" placeholder="Filter by name or licence, e.g. ffmpeg or GPL-3.0" aria-label="Filter components">
+    <label><input type="checkbox" id="nosrc"> Only those without a source address</label>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="table-wrap">
+  <table class="stack-sm data-table" id="components">
+    <thead><tr><th>Program</th><th>Version</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+__ROWS__
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="pending">What is still being done</h2>
+  <p>Sminarium has not been released publicly yet. These points are open, and this page will be updated as they close:</p>
+  <ul>
+    <li><span class="tag pending">Pending</span> __NOSRC__ copyleft components have no source address recorded yet (marked in the table). Their offer stands: write to us and we will send the source.</li>
+    <li><span class="tag pending">Pending</span> Attribution notices for some permissively licensed components (MIT, BSD and similar) are not yet in the app.</li>
+    <li><span class="tag pending">Pending</span> Two components under the AGPL (Ghostscript's <code>libgs</code> and <code>jbig2dec</code>) are still being reviewed for the AGPL's network-use clause.</li>
+  </ul>
+
+  <h2 id="sminarium">Sminarium's own source code</h2>
+  <div class="callout">
+    <p><span class="tag pending">Pending</span> Sminarium's own code is planned to become open source under the <b>GNU AGPL-3.0</b>, in a public repository, around the public release. The licence and its exceptions are still being settled, and the code is not published yet. When it is, the link will be here.</p>
+  </div>
+  <p>The name Sminarium and its icon are not part of the open-source software licences on this page.</p>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Vulcanus Holdings, Inc. Sminarium is published by Vulcanus Holdings.</p>
+      <p>This site sets no cookies and runs no analytics or tracking.</p>
+    </div>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/privacy/">Privacy policy</a><a href="/source/">Source code offer</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var q = document.getElementById('q'), ns = document.getElementById('nosrc'), cnt = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#components tbody tr'));
+  function run() {
+    var t = (q.value || '').trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) {
+      var show = (!t || r.textContent.toLowerCase().indexOf(t) !== -1) && (!ns.checked || r.hasAttribute('data-nosrc'));
+      r.hidden = !show; if (show) n++;
+    });
+    cnt.textContent = n + ' of ' + rows.length + ' shown';
+  }
+  q.addEventListener('input', run); ns.addEventListener('change', run); run();
+})();
+</script>
+</body>
+</html>
