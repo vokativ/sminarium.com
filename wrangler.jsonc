@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static assets: the site is plain files at the repo root, no build step.
+  "name": "sminarium",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./",
+    // Unknown paths get 404.html with a 404 status; /privacy and /source redirect to their trailing-slash URLs.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

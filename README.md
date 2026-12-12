@@ -1,6 +1,6 @@
 # sminarium.com
 
-The website for **Sminarium**, the Android app that turns a spare phone or tablet into an always-on computer for your own coding agents. Served by GitHub Pages at <https://sminarium.com>.
+The website for **Sminarium**, the Android app that turns a spare phone or tablet into an always-on computer for your own coding agents. Served by Cloudflare (Workers static assets) at <https://sminarium.com>; every push to `main` deploys.
 
 A static site: plain HTML, one stylesheet, one script. No build step, no cookies, no analytics, and no requests to other sites (the privacy policy at `/privacy/` says so; keep it true).
 
@@ -9,6 +9,12 @@ A static site: plain HTML, one stylesheet, one script. No build step, no cookies
 | `/` | Home |
 | `/privacy/` | Privacy policy (the URL given to the Play Console) |
 | `/source/` | Source code offer for the copyleft tools the app ships |
+
+## Hosting
+
+`wrangler.jsonc` deploys the repository root as static assets (Cloudflare: build command empty, deploy command `npx wrangler deploy`). `.assetsignore` keeps repository files (README, tools, config) off the site; `_headers` sets security headers, including a Content-Security-Policy that allows only this site's own files. Unknown paths get `404.html`.
+
+Keep the privacy policy true when changing Cloudflare settings: Web Analytics, Zaraz or bot-challenge features can add scripts or cookies, and `/privacy/` would then have to say so.
 
 ## Updating the source-offer list
 

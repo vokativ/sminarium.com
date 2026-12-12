@@ -1,0 +1,14 @@
+# Repository files that are not part of the website
+.git
+.git/**
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+tools
+tools/**
+node_modules
+.wrangler
+.wrangler/**
+CNAME
+.nojekyll
