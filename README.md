@@ -14,6 +14,8 @@ A static site: plain HTML, one stylesheet, one script. No build step, no cookies
 
 `wrangler.jsonc` deploys the repository root as static assets (Cloudflare: build command empty, deploy command `npx wrangler deploy`). `.assetsignore` keeps repository files (README, tools, config) off the site; `_headers` sets security headers, including a Content-Security-Policy that allows only this site's own files. Unknown paths get `404.html`.
 
+Check a deploy on the live page, not on GitHub: `curl -s "https://sminarium.com/privacy/?x=$RANDOM" | grep 'Last updated'`. Cloudflare's build shows on each commit as a Workers Builds check.
+
 Keep the privacy policy true when changing Cloudflare settings: Web Analytics, Zaraz or bot-challenge features can add scripts or cookies, and `/privacy/` would then have to say so.
 
 ## Updating the source-offer list
