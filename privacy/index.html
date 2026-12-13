@@ -27,10 +27,10 @@
 <div class="wrap">
   <div class="kicker">Sminarium for Android</div>
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 12 December 2026 · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
+  <p class="meta">Last updated 13 December 2026 · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
 
   <div class="callout">
-    <p><strong>In short.</strong> We, Vulcanus Holdings, run no server for Sminarium. There is no Sminarium account, no analytics, no crash reporting and no advertising. Nothing you type, no file and no sign-in comes to us.</p>
+    <p><strong>In short.</strong> We, Vulcanus Holdings, run no server for Sminarium. There is no Sminarium account, no analytics, no crash reporting and no advertising. Nothing you type, no file and no sign-in comes to us, except a problem report you choose to send (<a href="#report">section 7</a>).</p>
     <p>Your tasks go from your phone to your own spare device. The agent you choose then sends its work to <em>its own provider</em> (OpenAI, Anthropic, Google or Mistral), as the same program would on your laptop.</p>
   </div>
 
@@ -79,7 +79,7 @@
   <ul>
     <li><b>Pairing.</b> You pair by scanning a single-use QR code or typing a 6-digit code. For the 6-digit code the two devices find each other on your local Wi-Fi with network service discovery; that traffic stays on your local network.</li>
     <li><b>Tailscale</b> is a separate, optional app made by Tailscale Inc., with its own privacy policy.</li>
-    <li><b>Links you tap.</b> Some buttons open a web page in your browser: a provider's sign-in page, the Tailscale admin console or Tailscale's Google Play page, and short explanations on Wikipedia. Those pages are run by those sites. Sminarium itself contacts no server of ours.</li>
+    <li><b>Links you tap.</b> Some buttons open a web page in your browser: a provider's sign-in page, the Tailscale admin console or Tailscale's Google Play page, and short explanations on Wikipedia. Those pages are run by those sites. Sminarium itself contacts no server of ours; the one thing it sends to us is a report you choose to send, through a Google form (<a href="#report">section 7</a>).</li>
   </ul>
 
   <h2 id="google">4. Downloads from Google Play</h2>
@@ -97,7 +97,11 @@
   </ul>
 
   <h2 id="report">7. Reporting a problem</h2>
-  <p>"Report offensive or harmful output", in a task's menu, opens your email app with a draft to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a>. The draft holds the task's id, the agent's name and the time, and no message text and no files. Nothing is sent unless you press send in your email app. You may add the text that bothered you. We use reports only to look into the problem you describe.</p>
+  <p>"Report offensive or harmful output" (in a conversation's <b>Superpowers</b>, and under a one-shot task's output) opens a small form inside the app. Nothing is sent until you press <b>Send</b>.</p>
+  <p><b>What a report contains.</b> Five things: the reason you picked ("Offensive or harmful output", "Sexual content", "Illegal or dangerous content" or "A bug or other feedback"), your note if you write one (at most 2,000 characters), the agent's name, the task's id and the app's version. No message, no file name and no file is sent, and no account or email address: the form does not ask who you are. Whatever you type into the note is sent as you wrote it, so leave out anything you don't want us to read.</p>
+  <p><b>Where it goes.</b> The app sends the report to us through a <a href="https://docs.google.com/forms/d/e/1FAIpQLScmVIe_TeZ1oDw8gUjHpbw4h7eMjiqnQXUFfxxn-gWQ-YdNoA/viewform" rel="noopener">Google form</a>. Google processes it for us under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>, and we use it only to look into the report.</p>
+  <p><b>How long we keep it.</b> A report stays in the form's responses until we delete it. We have not yet set a fixed retention period; when we do, it will be stated here. To have a report deleted, write to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a> with the task's id, or with the reason, the agent and roughly when you sent it.</p>
+  <p><b>If sending fails</b> (no connection, for example), the app offers to open your email app instead, with a draft to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a> holding the same reason and note, the task's id, the agent and the time. That draft is sent only if you press send in your email app, and an email you send shows us the address you send it from.</p>
 
   <h2 id="permissions">8. Permissions</h2>
   <div class="table-wrap">
@@ -115,7 +119,7 @@
   <p>Sminarium does not ask for location, contacts, calendar, microphone, SMS, an accessibility service or the advertising ID, and it does not ask to be exempted from battery optimisation.</p>
 
   <h2 id="types">9. Data types at a glance</h2>
-  <p>"Leaves the device" here means sent by code inside the app, which includes the agents' programs. None of it is sent to us.</p>
+  <p>"Leaves the device" here means sent by code inside the app, which includes the agents' programs. Only a report you choose to send reaches us.</p>
   <div class="table-wrap">
   <table class="stack-sm">
     <thead><tr><th>Data</th><th>Leaves the device?</th><th>Goes to</th><th>Purpose</th></tr></thead>
@@ -127,11 +131,12 @@
       <tr><td data-label="Data">Installation ID (Pi only)</td><td data-label="Leaves the device?">Yes, with Pi's ChatGPT sign-in</td><td data-label="Goes to">OpenAI</td><td data-label="Purpose">Signing in</td></tr>
       <tr><td data-label="Data">Names of the agents you download</td><td data-label="Leaves the device?">Yes, on the spare device</td><td data-label="Goes to">Google Play</td><td data-label="Purpose">Downloading them</td></tr>
       <tr><td data-label="Data">Pairing keys, task list, drafts</td><td data-label="Leaves the device?">Only between your two devices, encrypted</td><td data-label="Goes to">Your own devices</td><td data-label="Purpose">Running the app</td></tr>
+      <tr><td data-label="Data">A problem report: the reason, your note, agent name, task id, app version</td><td data-label="Leaves the device?">Only if you press Send</td><td data-label="Goes to">Us (Vulcanus Holdings), through a Google form</td><td data-label="Purpose">Looking into the report</td></tr>
       <tr><td data-label="Data">Location, contacts, calendar, health, financial info, audio, installed apps, usage analytics, crash logs, advertising ID</td><td data-label="Leaves the device?">No</td><td data-label="Goes to">Nobody</td><td data-label="Purpose">Not collected</td></tr>
     </tbody>
   </table>
   </div>
-  <p>We do not sell data, and we do not use any data for advertising or profiling. We receive none to sell or use.</p>
+  <p>We do not sell data, and we do not use any data for advertising or profiling. The only data we receive from the app is a report you choose to send, and we use it only to look into that report.</p>
 
   <h2 id="control">10. Your choices and deleting data</h2>
   <ul>
@@ -140,7 +145,7 @@
     <li><b>Sign out or uninstall.</b> Uninstalling Sminarium removes all its data from that device.</li>
     <li><b>Provider data.</b> What a provider has stored (for example your chat history with that service) is managed in your account with that provider.</li>
   </ul>
-  <p>Because we hold no personal data from the app, there is nothing for us to access, correct or delete on our side. If you have a question or a request anyway, write to us and we will answer.</p>
+  <p>The only thing we hold from the app is a report you sent us (<a href="#report">section 7</a>). To have one deleted, or for any other question or request, write to <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a> and we will answer.</p>
 
   <h2 id="limits">11. What we cannot promise yet</h2>
   <p>The agents are their makers' programs. We switch off their own telemetry and self-updaters where the makers allow it: Pi's telemetry, and Mistral Vibe's telemetry and update checks, are switched off. We have not yet measured everything each agent program sends to its maker, including any usage data from Claude Code, Codex or Antigravity. <span class="tag pending">Pending</span> the network capture described at the top.</p>
