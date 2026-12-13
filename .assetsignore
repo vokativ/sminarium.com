@@ -10,5 +10,3 @@ tools/**
 node_modules
 .wrangler
 .wrangler/**
-CNAME
-.nojekyll
