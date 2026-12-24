@@ -83,8 +83,7 @@ code { background: rgba(255,255,255,0.07); padding: 0.1em 0.35em; border-radius:
 .play-badge .tri { width: 26px; height: 28px; flex: none; }
 .play-badge small { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
 .play-badge strong { display: block; font-size: 1.12rem; line-height: 1.2; }
-.play-badge .soon { margin-left: 6px; font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; background: var(--wait); color: #3a2b00; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
-.play-badge[aria-disabled="true"] { cursor: default; }
+.play-badge:hover { border-color: var(--ice); }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: 56px 0 40px; }
@@ -92,7 +91,7 @@ code { background: rgba(255,255,255,0.07); padding: 0.1em 0.35em; border-radius:
 .hero .wrap { position: relative; display: grid; gap: 36px; align-items: center; }
 @media (min-width: 900px) { .hero { padding: 90px 0 70px; } .hero .wrap { grid-template-columns: 1.1fr 0.9fr; } }
 .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--ice); letter-spacing: 0.04em; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: rgba(191,228,246,0.06); }
-.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wait); box-shadow: 0 0 10px var(--wait); }
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.005em; margin: 0 0 0.5em; }
 h1 { font-size: clamp(2.2rem, 7vw, 3.9rem); margin-top: 18px; }
 h1 em { font-style: normal; color: var(--cream); text-shadow: 0 0 28px rgba(255, 230, 176, 0.45); }

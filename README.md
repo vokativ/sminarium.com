@@ -26,10 +26,10 @@ Keep the privacy policy true when changing Cloudflare settings: Web Analytics, Z
 python3 tools/make_source_page.py <app repo>/lab/android-auth-lab/assets/licences/index.json
 ```
 
-## Before the Google Play release
+## Google Play release follow-up
 
-- Replace the two "Coming soon" Play badges in `index.html` with the store link.
-- Re-check `/privacy/` against the network capture of the release build, and update its date.
+- [x] Link both home-page badges to the [Google Play listing](https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough).
+- [ ] Capture the release build's network traffic, check it against `/privacy/`, and update the policy if the capture reveals anything the policy does not describe.
 
 ## Preview locally
 
