@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sminarium: your spare phone, your agents' computer</title>
 <meta name="description" content="Sminarium turns a spare Android phone or tablet into an always-on computer for your own coding agents (Codex, Claude Code, Antigravity, Pi, Mistral Vibe), on the subscriptions you already pay for. Drive it from the phone you carry.">
-<meta name="theme-color" content="#1a1d4d">
+<meta name="theme-color" content="#141740">
 <meta property="og:title" content="Sminarium">
 <meta property="og:description" content="A spare Android phone becomes an always-on computer for your own AI coding agents, on the subscriptions you already pay for.">
 <meta property="og:image" content="https://sminarium.com/assets/icon-512.png">
@@ -22,13 +22,14 @@
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="34" height="34">Sminarium</a>
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32">Sminarium</a>
     <nav class="nav" aria-label="Main">
-      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#how">How</a>
       <a class="hide-sm" href="#agents">Agents</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a href="/privacy/">Privacy</a>
       <a href="/source/">Source</a>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">Get app</a>
     </nav>
   </div>
 </header>
@@ -38,11 +39,12 @@
 <!-- Hero -->
 <section class="hero" aria-labelledby="hero-title">
   <canvas id="swarm" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Available on Google Play</span>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Available on Google Play · Android 11+</span>
       <h1 id="hero-title">Your spare phone is <em>your agents' computer</em>.</h1>
-      <p class="lede">Sminarium turns a spare Android phone or tablet into an <strong>always-on computer for your own coding agents</strong>: Codex, Claude Code, Antigravity, Pi and Mistral Vibe. They sign in with <strong>the subscriptions you already pay for</strong>, and you drive them from the phone in your pocket.</p>
+      <p class="lede">Sminarium turns a spare Android phone or tablet into an <strong>always-on home for your coding agents</strong>: Codex, Claude Code, Antigravity, Pi and Mistral Vibe. They run on <strong>the plans you already pay for</strong>—quietly, screen off—while you live your life.</p>
       <div class="cta-row">
         <a class="play-badge" id="play-link" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">
           <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
@@ -53,92 +55,137 @@
           </svg>
           <span><small>Get it on</small><strong>Google Play</strong></span>
         </a>
-        <a class="btn" href="#how">See how it works</a>
+        <a class="btn btn-quiet" href="#demo">Try the flow <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-note">No computer to buy. No API bill. No server of ours in between.</p>
+      <p class="hero-note">No computer to buy · No API bill · No Sminarium relay</p>
     </div>
-    <div class="hero-art">
-      <div class="halo" aria-hidden="true"></div>
-      <img class="icon" src="/assets/icon-foreground.png" alt="The Sminarium icon: a glowing house drawn by two wisps" width="300" height="300">
-      <p class="name-note"><b>Sminarium</b>: Greek <i>smênos</i>, a swarm, plus Latin <i>-arium</i>, a place. A home for your swarm of agents.</p>
+
+    <div class="hero-right">
+      <div class="hero-art">
+        <div class="halo" aria-hidden="true"></div>
+        <img class="icon" src="/assets/icon-foreground.png" alt="The Sminarium icon: a glowing house drawn by two wisps" width="240" height="240">
+      </div>
+      <p class="name-note"><b>Sminarium</b> — Greek <i>smênos</i> (a swarm) + Latin <i>-arium</i> (a place). A home for your swarm.</p>
+
+      <!-- Live Swarm Activity Strip -->
+      <div class="swarm-feed" aria-label="Example parallel activity on a spare device">
+        <div class="swarm-feed-head">
+          <span class="live-pip" aria-hidden="true"></span>
+          <span class="feed-title">Screen off · in drawer</span>
+          <span class="mono feed-tag">illustration</span>
+        </div>
+        <ul class="swarm-rows" id="swarm-rows">
+          <li class="is-done" data-slot="0"><span class="agent-dot c-claude"></span><span class="row-text"><b>Claude Code</b> · totals.pdf ready</span><span class="row-state">Done</span></li>
+          <li class="is-busy" data-slot="1"><span class="agent-dot c-codex"></span><span class="row-text"><b>Codex</b> · 50/50 tests pass</span><span class="row-state">Working</span></li>
+          <li class="is-needs" data-slot="2"><span class="agent-dot c-agy"></span><span class="row-text"><b>Antigravity</b> · Needs you on page</span><span class="row-state">Needs you</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Benefits -->
+<!-- Mobile quick-jump strip -->
+<nav class="jump-bar" aria-label="Jump to section">
+  <div class="wrap jump-scroll">
+    <a href="#benefits">Why a phone</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Try the flow</a>
+    <a href="#agents">5 agents</a>
+    <a href="#tools">Toolbox</a>
+    <a href="#status">Status</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- Benefits: asymmetric editorial ledger (no repetitive boxes) -->
 <section id="benefits" aria-labelledby="benefits-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">What it brings</div>
+  <div class="wrap ledger-layout">
+    <div class="ledger-intro">
+      <div class="kicker">Why it exists</div>
       <h2 id="benefits-title">Always-on AI agents, without a second computer.</h2>
-      <p>Running your own agents around the clock usually means a mini PC or a Linux box, remote-access setup, and API credits billed by the token. A spare Android device already has a processor, storage, a battery and Wi-Fi. Sminarium makes it do the job.</p>
+      <p>Running your own agents around the clock usually means a mini PC or a Linux box, remote-access plumbing, and API credits billed by the token. The spare Android phone already in your drawer has a processor, storage, a battery and Wi-Fi. Sminarium puts it to work quietly.</p>
     </div>
-    <div class="grid grid-3">
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div>
-        <h3>Reuse hardware you own</h3>
-        <p>An old phone in a drawer or a used tablet becomes the computer. It needs Android 11 or later on a 64-bit ARM chip. Leave it plugged in with the screen off.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-        <h3>Your plans, not API keys</h3>
-        <p>Each agent signs in with its own maker's account: ChatGPT for Codex and Pi, Claude for Claude Code, Google for Antigravity, Mistral for Vibe. You use the plan you already pay for.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/></svg></div>
-        <h3>Works with the screen off</h3>
-        <p>Switch on <b>Always on</b> and the spare device keeps working while its screen is dark, with a notification that says so: "Ready for tasks", or which agent is working.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Direct and private</h3>
-        <p>Your daily phone talks to the spare device over your home Wi-Fi or your own Tailscale network, with mutual TLS 1.3 and keys pinned on both sides. We run no relay, no account system and no analytics.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
-        <h3>A real computer's tools</h3>
-        <p>Agents get a shell, git, ripgrep, Python with pandas and Matplotlib, Pandoc, FFmpeg, ImageMagick, PDF tools and a web browser they can drive, so they do real work rather than only chat.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 20h10"/></svg></div>
-        <h3>Several tasks at once</h3>
-        <p>Run one to three tasks in parallel, suggested from the device's memory. Extra tasks wait in line instead of being refused, and tasks that need your answer go to the top.</p>
-      </article>
-    </div>
+
+    <ol class="ledger-list">
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">01</span>
+        <div>
+          <h3>Reuse hardware you own</h3>
+          <p>An old phone in a drawer or a used tablet becomes the host. It needs Android 11 or later on a 64-bit ARM chip. Leave it plugged in with the screen off.</p>
+        </div>
+      </li>
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">02</span>
+        <div>
+          <h3>Your plans, not API keys</h3>
+          <p>Each agent signs in with its own maker's account: ChatGPT for Codex and Pi, Claude for Claude Code, Google for Antigravity, Mistral for Vibe. Use the subscription you already pay for.</p>
+        </div>
+      </li>
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">03</span>
+        <div>
+          <h3>Works while the screen stays dark</h3>
+          <p>Switch on <b>Always on</b> and the spare device keeps working around the clock, with a clear notification: "Ready for tasks", or which agent is active.</p>
+        </div>
+      </li>
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">04</span>
+        <div>
+          <h3>Direct and private</h3>
+          <p>Your daily phone talks straight to the spare device over home Wi-Fi or your own Tailscale network, with mutual TLS 1.3 and keys pinned on both sides. No relay, no Sminarium account, no analytics.</p>
+        </div>
+      </li>
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">05</span>
+        <div>
+          <h3>A real computer's tools</h3>
+          <p>Agents get a shell, git, ripgrep, Python with pandas and Matplotlib, Pandoc, FFmpeg, ImageMagick, PDF tools and a browser they can drive—real work, not just chat.</p>
+        </div>
+      </li>
+      <li class="ledger-item reveal">
+        <span class="ledger-num mono">06</span>
+        <div>
+          <h3>Several tasks at once</h3>
+          <p>Run one to three tasks in parallel, suggested from the device's memory. Extra tasks wait in line instead of failing, and anything that needs your answer rises to the top.</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- Compare -->
+<!-- Compare: open contrast ledger (paired rows on mobile) -->
 <section class="band" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">The difference</div>
       <h2 id="compare-title">The usual way, and the Sminarium way.</h2>
     </div>
-    <div class="compare">
-      <div class="card old reveal">
-        <h3>A dedicated agent computer</h3>
-        <ul>
-          <li>Buy a mini PC or a Linux box to leave running.</li>
-          <li>Set up remote access, port forwarding or a tunnel.</li>
-          <li>Often paid by API key, billed per token on top of your chat plan.</li>
-          <li>Reach it from a laptop, or squint at a terminal on your phone.</li>
-        </ul>
+    <div class="contrast-ledger" role="table" aria-label="Comparison between a dedicated agent computer and Sminarium">
+      <div class="contrast-head" role="row">
+        <div role="columnheader">A dedicated agent computer</div>
+        <div role="columnheader" class="is-smin">Sminarium</div>
       </div>
-      <div class="card new reveal">
-        <h3>Sminarium</h3>
-        <ul>
-          <li>Use a spare Android phone or tablet you already have.</li>
-          <li>Pair your daily phone with a QR code or a 6-digit code.</li>
-          <li>Sign in once with the ChatGPT, Claude, Google or Mistral plan you pay for.</li>
-          <li>A phone app made for it: tasks, chat, files, previews and approvals.</li>
-        </ul>
+      <div class="contrast-row reveal" role="row">
+        <div class="c-old" role="cell"><span class="c-tag">Usual</span>Buy a mini PC or a Linux box to leave running.</div>
+        <div class="c-new" role="cell"><span class="c-tag">Sminarium</span>Use a spare Android phone or tablet you already have.</div>
+      </div>
+      <div class="contrast-row reveal" role="row">
+        <div class="c-old" role="cell"><span class="c-tag">Usual</span>Set up remote access, port forwarding or a tunnel.</div>
+        <div class="c-new" role="cell"><span class="c-tag">Sminarium</span>Pair your daily phone with a QR code or a 6-digit code.</div>
+      </div>
+      <div class="contrast-row reveal" role="row">
+        <div class="c-old" role="cell"><span class="c-tag">Usual</span>Paid by API key, billed per token on top of your plan.</div>
+        <div class="c-new" role="cell"><span class="c-tag">Sminarium</span>Sign in once with the ChatGPT, Claude, Google or Mistral plan you pay for.</div>
+      </div>
+      <div class="contrast-row reveal" role="row">
+        <div class="c-old" role="cell"><span class="c-tag">Usual</span>Reach it from a laptop, or squint at a terminal on your phone.</div>
+        <div class="c-new" role="cell"><span class="c-tag">Sminarium</span>A phone app built for it: tasks, chat, files, previews, ✦ Superpowers and browser takeover.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- How it works -->
+<!-- How it works: connected luminous rail -->
 <section id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
@@ -146,141 +193,187 @@
       <h2 id="how-title">One app, two roles, four steps.</h2>
       <p>Install Sminarium on both devices. On the spare one choose "This device will be the agent"; on the phone you carry choose "This is the phone I carry".</p>
     </div>
-    <ol class="steps grid" style="list-style:none;padding:0;margin:0">
-      <li class="card step reveal">
-        <h3>Set up the spare device</h3>
-        <p>Plug it in, connect it to your home Wi-Fi, switch on Always on, and pick the agents you use. Only those agents download.</p>
+    <ol class="rail">
+      <li class="rail-step reveal">
+        <span class="rail-node mono">1</span>
+        <div>
+          <h3>Set up the spare device</h3>
+          <p>Plug it in, join home Wi-Fi, turn on Always on, and pick the agents you use. Only those agents download.</p>
+        </div>
       </li>
-      <li class="card step reveal">
-        <h3>Pair your daily phone</h3>
-        <p>Scan the single-use QR code, valid for five minutes, or type the 6-digit code. Each device checks the other's key, and from then on they talk directly.</p>
+      <li class="rail-step reveal">
+        <span class="rail-node mono">2</span>
+        <div>
+          <h3>Pair your daily phone</h3>
+          <p>Scan the single-use QR code (valid five minutes) or type the 6-digit SPAKE2 code. Both sides pin each other's key.</p>
+        </div>
       </li>
-      <li class="card step reveal">
-        <h3>Sign in to your plans</h3>
-        <p>Each agent opens its maker's own sign-in page in your phone's browser. Your sign-in stays on the spare device; it never comes to us.</p>
+      <li class="rail-step reveal">
+        <span class="rail-node mono">3</span>
+        <div>
+          <h3>Sign in to your plans</h3>
+          <p>Each agent opens its maker's own sign-in page in your phone's browser. Sign-ins stay on the spare device—never ours.</p>
+        </div>
       </li>
-      <li class="card step reveal">
-        <h3>Send a task</h3>
-        <p>Pick an agent, type what you want, put the phone away. Come back to a reply, files to preview, or a question waiting for you.</p>
+      <li class="rail-step reveal">
+        <span class="rail-node mono">4</span>
+        <div>
+          <h3>Send a task, walk away</h3>
+          <p>Pick an agent, type what you need, lock your phone. Return to a reply, file previews, or a single tap waiting for you.</p>
+        </div>
       </li>
     </ol>
 
     <!-- Interactive demo -->
-    <div style="margin-top:56px" class="section-head">
-      <h3 style="font-size:1.6rem">Try the flow</h3>
-      <p>Pick an agent and a task, then send it. This is an illustration of the flow, not a recording of the app.</p>
+    <div id="demo" class="demo-intro">
+      <div class="kicker">Interactive flow</div>
+      <h3 class="demo-title">Watch one handoff from pocket to drawer.</h3>
+      <p>Pick an agent and a task, then send it. On mobile the signal travels straight down to the spare device.</p>
     </div>
-    <div class="demo" id="demo">
-      <div>
-        <div class="device" aria-label="Your daily phone (illustration)">
-          <div class="screen">
-            <h4>New task</h4>
-            <div class="chips" role="group" aria-label="Agent" id="demo-agents">
-              <button class="chip" type="button" aria-pressed="true" data-agent="Claude Code">Claude Code</button>
-              <button class="chip" type="button" aria-pressed="false" data-agent="Codex">Codex</button>
-              <button class="chip" type="button" aria-pressed="false" data-agent="Antigravity">Antigravity</button>
-              <button class="chip" type="button" aria-pressed="false" data-agent="Pi">Pi</button>
-              <button class="chip" type="button" aria-pressed="false" data-agent="Mistral Vibe">Mistral Vibe</button>
-            </div>
-            <div class="prompts" role="group" aria-label="Task" id="demo-prompts">
-              <button class="prompt" type="button" aria-pressed="true" data-task="pdf">Read the three invoices in Documents and give me one table with totals as a PDF.</button>
-              <button class="prompt" type="button" aria-pressed="false" data-task="chart">Chart last month's numbers from sales.csv and tell me what stands out.</button>
-              <button class="prompt" type="button" aria-pressed="false" data-task="repo">Clone my project, find why the tests fail, and fix it on a new branch.</button>
-            </div>
-            <div class="send-row"><button class="btn btn-primary" type="button" id="demo-send">Send to the spare device</button></div>
-            <div id="demo-card" class="task-card" hidden></div>
+
+    <div class="demo">
+      <div class="device" aria-label="Your daily phone (illustration)">
+        <div class="device-bar">
+          <span class="mono">The phone you carry</span>
+          <span class="pill-mini">Tasks</span>
+        </div>
+        <div class="screen">
+          <div class="chips" role="group" aria-label="Agent" id="demo-agents">
+            <button class="chip" type="button" aria-pressed="true" data-agent="Claude Code">Claude Code</button>
+            <button class="chip" type="button" aria-pressed="false" data-agent="Codex">Codex</button>
+            <button class="chip" type="button" aria-pressed="false" data-agent="Antigravity">Antigravity</button>
+            <button class="chip" type="button" aria-pressed="false" data-agent="Pi">Pi</button>
+            <button class="chip" type="button" aria-pressed="false" data-agent="Mistral Vibe">Mistral Vibe</button>
           </div>
-          <div class="device-label">The phone you carry</div>
+          <div class="prompts" role="group" aria-label="Task" id="demo-prompts">
+            <button class="prompt" type="button" aria-pressed="true" data-task="pdf">Read the three invoices in Documents and make one totals PDF.</button>
+            <button class="prompt" type="button" aria-pressed="false" data-task="chart">Chart last month's sales.csv and explain what stands out.</button>
+            <button class="prompt" type="button" aria-pressed="false" data-task="repo">Clone my repo, fix the failing tests on a new branch.</button>
+          </div>
+          <div class="send-row">
+            <button class="btn btn-primary" type="button" id="demo-send">Send to spare device</button>
+          </div>
+          <div id="demo-card" class="task-card" hidden></div>
         </div>
       </div>
+
       <div class="link-col" aria-hidden="true">
-        <svg viewBox="0 0 260 120">
-          <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#fff4dc"/></linearGradient></defs>
-          <path id="link-path" d="M4 60 C 70 10, 190 110, 256 60" fill="none" stroke="url(#lg)" stroke-width="2" stroke-dasharray="4 7" opacity="0.55"/>
-          <circle id="packet" cx="4" cy="60" r="6" fill="#fff4dc" visibility="hidden" style="filter:drop-shadow(0 0 6px #ffe6b0)"/>
+        <svg class="link-h" viewBox="0 0 220 96">
+          <defs><linearGradient id="lgh" x1="0" x2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#fff4dc"/></linearGradient></defs>
+          <path id="link-path-h" d="M6 48 C 66 8, 154 88, 214 48" fill="none" stroke="url(#lgh)" stroke-width="2" stroke-dasharray="4 6" opacity="0.6"/>
+          <circle id="packet-h" cx="6" cy="48" r="5.5" fill="#fff4dc" visibility="hidden"/>
         </svg>
-        <div class="cap">Home Wi-Fi or your own Tailscale network · mutual TLS 1.3 · no relay</div>
+        <svg class="link-v" viewBox="0 0 60 56">
+          <defs><linearGradient id="lgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#fff4dc"/></linearGradient></defs>
+          <path id="link-path-v" d="M30 4 C 14 20, 46 36, 30 52" fill="none" stroke="url(#lgv)" stroke-width="2" stroke-dasharray="4 5" opacity="0.7"/>
+          <circle id="packet-v" cx="30" cy="4" r="5" fill="#fff4dc" visibility="hidden"/>
+        </svg>
+        <div class="cap mono">Wi-Fi or Tailscale · mTLS 1.3 · no relay</div>
       </div>
-      <div>
-        <div class="device" aria-label="The spare device (illustration)">
-          <div class="screen">
-            <div class="notif" id="demo-notif"><span class="pip"></span><span id="demo-notif-text">Ready for tasks · Send one from the phone you carry.</span></div>
-            <div class="term" id="demo-term" aria-live="polite"><span class="dim"># waiting for a task from your phone…</span></div>
-          </div>
-          <div class="device-label">The spare device, screen off, plugged in</div>
+
+      <div class="device" aria-label="The spare device (illustration)">
+        <div class="device-bar">
+          <span class="mono">Spare device · screen off</span>
+          <span class="pill-mini">Plugged in</span>
+        </div>
+        <div class="screen">
+          <div class="notif" id="demo-notif"><span class="pip"></span><span id="demo-notif-text">Ready for tasks · waiting in the drawer</span></div>
+          <div class="term" id="demo-term" aria-live="polite"><span class="dim"># awaiting task from your daily phone…</span></div>
         </div>
       </div>
     </div>
-    <p class="illus">Illustration only: the commands show the kind of tools that ship with the app. A real agent chooses its own steps, and talks to its own provider (OpenAI, Anthropic, Google or Mistral) while it works.</p>
+    <p class="illus">Illustration only: the commands show the kind of tools bundled on the spare device. A real agent chooses its own steps and talks to its own provider (OpenAI, Anthropic, Google or Mistral).</p>
   </div>
 </section>
 
-<!-- Agents -->
+<!-- Agents: compact horizontal tab bar + live detail panel -->
 <section id="agents" class="band" aria-labelledby="agents-title">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">The agents</div>
       <h2 id="agents-title">Five agents, each with its own account.</h2>
-      <p>These are the makers' own agent programs, run unmodified on your spare device. Pick the ones you have a plan for; tap one to see how it signs in.</p>
+      <p>The makers' own agent programs, run unmodified on your spare device. Tap any agent to see how it signs in.</p>
     </div>
-    <div class="agents" role="group" aria-label="Agents" id="agent-buttons">
-      <button class="agent" type="button" aria-pressed="true" data-id="claude"><span class="nm">Claude Code</span><span class="acct">Claude plan</span></button>
-      <button class="agent" type="button" aria-pressed="false" data-id="codex"><span class="nm">Codex</span><span class="acct">ChatGPT plan</span></button>
-      <button class="agent" type="button" aria-pressed="false" data-id="agy"><span class="nm">Antigravity</span><span class="acct">Google account</span></button>
-      <button class="agent" type="button" aria-pressed="false" data-id="pi"><span class="nm">Pi</span><span class="acct">ChatGPT plan</span></button>
-      <button class="agent" type="button" aria-pressed="false" data-id="vibe"><span class="nm">Mistral Vibe</span><span class="acct">Mistral account</span></button>
+    <div class="agent-tabs" role="tablist" aria-label="Agents" id="agent-buttons">
+      <button class="agent-tab" role="tab" type="button" aria-selected="true" aria-pressed="true" data-id="claude">
+        <span class="nm">Claude Code</span><span class="acct">Claude plan</span>
+      </button>
+      <button class="agent-tab" role="tab" type="button" aria-selected="false" aria-pressed="false" data-id="codex">
+        <span class="nm">Codex</span><span class="acct">ChatGPT plan</span>
+      </button>
+      <button class="agent-tab" role="tab" type="button" aria-selected="false" aria-pressed="false" data-id="agy">
+        <span class="nm">Antigravity</span><span class="acct">Google account</span>
+      </button>
+      <button class="agent-tab" role="tab" type="button" aria-selected="false" aria-pressed="false" data-id="pi">
+        <span class="nm">Pi</span><span class="acct">ChatGPT plan</span>
+      </button>
+      <button class="agent-tab" role="tab" type="button" aria-selected="false" aria-pressed="false" data-id="vibe">
+        <span class="nm">Mistral Vibe</span><span class="acct">Mistral account</span>
+      </button>
     </div>
-    <div class="agent-detail" id="agent-detail" aria-live="polite"></div>
+    <div class="agent-detail" id="agent-detail" role="tabpanel" aria-live="polite"></div>
     <p class="fine" style="margin-top:14px">Sminarium is not made by, affiliated with or endorsed by OpenAI, Anthropic, Google or Mistral AI. Product names belong to their owners. Your use of each agent is under its maker's terms and plan limits.</p>
   </div>
 </section>
 
-<!-- Tools -->
+<!-- Toolbox: open typographic matrix + borderless feature split -->
 <section id="tools" aria-labelledby="tools-title">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">The toolbox</div>
-      <h2 id="tools-title">What a laptop gives an agent, on the spare device.</h2>
-      <p>Agents expect a computer: a shell, files, documents, media and a browser. Sminarium ships a toolset built for 64-bit ARM Android, so the agent can run the same commands it would on a laptop.</p>
+      <h2 id="tools-title">What a laptop gives an agent, tucked into a drawer.</h2>
+      <p>Sminarium ships a computer toolset built for 64-bit ARM Android, so agents run the same commands they would on a laptop.</p>
     </div>
-    <div class="tool-groups" id="tool-groups">
-      <div class="card reveal"><h3>Shell and code</h3><div class="tools"><span class="tool">bash</span><span class="tool">git</span><span class="tool">ripgrep</span><span class="tool">fd</span><span class="tool">curl</span><span class="tool">jq</span><span class="tool">yq</span><span class="tool">sqlite3</span></div></div>
-      <div class="card reveal"><h3>Documents and data</h3><div class="tools"><span class="tool">Python 3</span><span class="tool">NumPy</span><span class="tool">pandas</span><span class="tool">SciPy</span><span class="tool">Matplotlib</span><span class="tool">pandoc</span><span class="tool">typst</span><span class="tool">Poppler</span><span class="tool">qpdf</span><span class="tool">pypdf</span><span class="tool">Word, PowerPoint, Excel files</span></div></div>
-      <div class="card reveal"><h3>Media and web</h3><div class="tools"><span class="tool">ffmpeg</span><span class="tool">ImageMagick</span><span class="tool">a browser the agent drives</span><span class="tool">screenshots and PDFs of pages</span></div></div>
+    <div class="tool-matrix" id="tool-groups">
+      <div class="tool-col reveal">
+        <h3 class="tool-head"><span class="mono">01</span> Shell and code</h3>
+        <div class="tools"><span class="tool">bash</span><span class="tool">git</span><span class="tool">ripgrep</span><span class="tool">fd</span><span class="tool">curl</span><span class="tool">jq</span><span class="tool">yq</span><span class="tool">sqlite3</span></div>
+      </div>
+      <div class="tool-col reveal">
+        <h3 class="tool-head"><span class="mono">02</span> Documents and data</h3>
+        <div class="tools"><span class="tool">Python 3</span><span class="tool">NumPy</span><span class="tool">pandas</span><span class="tool">SciPy</span><span class="tool">Matplotlib</span><span class="tool">pandoc</span><span class="tool">typst</span><span class="tool">Poppler</span><span class="tool">qpdf</span><span class="tool">pypdf</span><span class="tool">Office files</span></div>
+      </div>
+      <div class="tool-col reveal">
+        <h3 class="tool-head"><span class="mono">03</span> Media and web</h3>
+        <div class="tools"><span class="tool">ffmpeg</span><span class="tool">ImageMagick</span><span class="tool">Agent browser</span><span class="tool">Screenshots &amp; PDFs</span></div>
+      </div>
     </div>
-    <div class="grid grid-2" style="margin-top:16px">
-      <div class="card reveal">
-        <h3>Watch the browser, or take it over</h3>
+
+    <div class="split-showcase">
+      <div class="showcase-col reveal">
+        <div class="kicker">Live browser takeover</div>
+        <h3>Watch the page, or take it over.</h3>
         <p>Tap <b>Watch</b> to see the page the agent has open. Tap <b>Use the page</b> to scroll, tap or type yourself while the agent waits, then <b>Give it back</b>. Typing is blocked in password and card fields; anything else you type, the agent can see.</p>
       </div>
-      <div class="card reveal">
-        <h3>See what it made, on your phone</h3>
-        <p>Preview the images, PDFs, HTML reports and SVGs the agent produced, save them to your phone, or share them to another app. Claude Code tasks can also show up in the Claude app, after a one-time explanation and with a clear Off switch.</p>
+      <div class="showcase-col reveal">
+        <div class="kicker">✦ Superpowers &amp; previews</div>
+        <h3>Control the task without a keyboard.</h3>
+        <p>Grouped by whose move it is (<b>Needs you</b>, <b>Working on it</b>, <b>Didn't finish</b>, <b>Done</b>). Open <b>✦ Superpowers</b> for model, effort, files and branching. Preview images, PDFs, HTML reports and SVGs right on your phone—and optionally continue Claude Code tasks in the Claude app with a clear Off switch.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Status -->
-<section class="band" aria-labelledby="status-title">
+<!-- Status: open hairline checklist -->
+<section id="status" class="band" aria-labelledby="status-title">
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Where it stands</div>
-      <h2 id="status-title">Tested on real devices and available on Google Play.</h2>
+      <h2 id="status-title">Tested on real devices and live on Google Play.</h2>
       <p>We only say what we have run. As of December 2026:</p>
     </div>
-    <div class="grid grid-2">
-      <div class="card">
-        <h3>Working today</h3>
+    <div class="status-columns">
+      <div>
+        <h3 class="status-col-head">Working today</h3>
         <ul class="status-list">
           <li><span class="mk yes" aria-hidden="true">✓</span><span>All five agents sign in with their makers' plans and complete real tasks on a physical Android device, not only an emulator.</span></li>
           <li><span class="mk yes" aria-hidden="true">✓</span><span>Pairing by QR or 6-digit code, at home and away through Tailscale.</span></li>
-          <li><span class="mk yes" aria-hidden="true">✓</span><span>Multi-turn conversations, parallel tasks, the agent browser with live takeover, file previews.</span></li>
+          <li><span class="mk yes" aria-hidden="true">✓</span><span>Multi-turn conversations, parallel tasks, the agent browser with live takeover, and file previews.</span></li>
           <li><span class="mk yes" aria-hidden="true">✓</span><span>The toolset's self-test on ARM64 Android devices.</span></li>
         </ul>
       </div>
-      <div class="card">
-        <h3>Still to come</h3>
+      <div>
+        <h3 class="status-col-head">Still to come</h3>
         <ul class="status-list">
           <li><span class="mk soon" aria-hidden="true">…</span><span>Wider device testing, including multi-day runs and more phone brands.</span></li>
           <li><span class="mk soon" aria-hidden="true">…</span><span>Sminarium's own source code, planned as open source under AGPL-3.0.</span></li>
@@ -293,7 +386,7 @@
 
 <!-- FAQ -->
 <section id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
+  <div class="wrap faq-layout">
     <div class="section-head">
       <div class="kicker">Questions</div>
       <h2 id="faq-title">Good to know before you start.</h2>
@@ -315,7 +408,7 @@
 <section class="final band" aria-labelledby="final-title">
   <div class="wrap">
     <h2 id="final-title">Give the phone in the drawer a job.</h2>
-    <p class="lede" style="margin:0 auto">Download Sminarium for Android from Google Play.</p>
+    <p class="lede">Download Sminarium for Android from Google Play.</p>
     <div class="cta-row">
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">
         <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
