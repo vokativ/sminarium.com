@@ -103,7 +103,7 @@ h3 { font-size: 1.25rem; }
 .hero-note { font-size: 0.9rem; color: var(--muted); margin-top: 14px; }
 
 .hero-art { position: relative; display: grid; place-items: center; min-height: 300px; }
-.hero-art .icon { width: min(300px, 70vw); border-radius: 22%; box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 120px rgba(191, 228, 246, 0.18); position: relative; z-index: 2; }
+.hero-art .icon { width: min(300px, 70vw); height: auto; position: relative; z-index: 2; }
 .hero-art .halo { position: absolute; width: min(420px, 95vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 230, 176, 0.22), transparent 62%); animation: breathe 6s ease-in-out infinite; }
 .name-note { position: absolute; bottom: -8px; z-index: 3; font-size: 0.85rem; color: var(--muted); background: rgba(18, 20, 58, 0.75); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; text-align: center; max-width: 92%; }
 .name-note b { font-family: var(--serif); color: var(--cream); font-weight: 600; }

@@ -41,13 +41,15 @@
         var p = parts[i];
         p.t += 0.01;
         p.a += Math.sin(p.t * 1.7 + i) * 0.03;
+        var speed = p.s;
         if (target) {
           var dx = target.x - p.x, dy = target.y - p.y;
-          var want = Math.atan2(dy, dx) + Math.sin(p.t * 3 + i) * 1.2;
+          var want = Math.atan2(dy, dx) + Math.sin(p.t * 3 + i) * 0.8;
           var diff = Math.atan2(Math.sin(want - p.a), Math.cos(want - p.a));
-          p.a += diff * 0.04;
+          p.a += diff * 0.10;
+          speed += Math.min(Math.hypot(dx, dy) / 80, 2.4);
         }
-        p.x += Math.cos(p.a) * p.s; p.y += Math.sin(p.a) * p.s;
+        p.x += Math.cos(p.a) * speed; p.y += Math.sin(p.a) * speed;
         if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
         if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
         p.hist.push(p.x, p.y); if (p.hist.length > 24) p.hist.splice(0, 2);
