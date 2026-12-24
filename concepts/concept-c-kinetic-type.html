@@ -1,215 +1,906 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="indigo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sminarium — Concept C: Kinetic Typography Poster</title>
-<meta name="theme-color" content="#0C18FF">
+<title>Sminarium — Concept C: Kinetic Type Poster (3 Palettes)</title>
+<meta name="theme-color" content="#18205C" id="theme-meta">
+<script>
+  (function () {
+    var m = /[?&]palette=(indigo|spruce|plum)\b/.exec(location.search);
+    if (m) document.documentElement.setAttribute('data-palette', m[1]);
+  })();
+</script>
 <style>
+  /* Three bold, calmer palettes (same crisp kinetic poster DNA) */
+  :root, html[data-palette="indigo"] {
+    --hero: #18205C;
+    --hero-deep: #111746;
+    --hero-ink: #FBF9F2;
+    --hero-muted: #C8CBE8;
+    --accent: #F7E396;
+    --accent-ink: #111326;
+    --accent-alt: #BFDFF7;
+    --surface: #F8F7F2;
+    --surface-2: #ECEAE0;
+    --ink: #111326;
+    --muted: #4D526E;
+    --line: #111326;
+    --soft-line: rgba(17, 19, 38, 0.16);
+    --ok: #156B45;
+    --wait: #9A5A08;
+    --term-bg: #101433;
+    --term-ink: #E8EBFF;
+    --term-prompt: #9FD4F7;
+    --term-ok: #9CE6BE;
+  }
+  html[data-palette="spruce"] {
+    --hero: #103731;
+    --hero-deep: #0B2723;
+    --hero-ink: #FBF8F1;
+    --hero-muted: #C4D6D1;
+    --accent: #F5AC52;
+    --accent-ink: #10201C;
+    --accent-alt: #CFE8DC;
+    --surface: #F6F4EC;
+    --surface-2: #E8E5DA;
+    --ink: #0E1A18;
+    --muted: #4B5B58;
+    --line: #0E1A18;
+    --soft-line: rgba(14, 26, 24, 0.16);
+    --ok: #12614A;
+    --wait: #9B5206;
+    --term-bg: #0B221E;
+    --term-ink: #E8F5F1;
+    --term-prompt: #F5AC52;
+    --term-ok: #9CE6BE;
+  }
+  html[data-palette="plum"] {
+    --hero: #23193A;
+    --hero-deep: #19112B;
+    --hero-ink: #FAF8F5;
+    --hero-muted: #CEC8DC;
+    --accent: #9AE6C7;
+    --accent-ink: #14101F;
+    --accent-alt: #F4D5A6;
+    --surface: #F7F6F2;
+    --surface-2: #EAE7E0;
+    --ink: #14101F;
+    --muted: #565068;
+    --line: #14101F;
+    --soft-line: rgba(20, 16, 31, 0.16);
+    --ok: #136B50;
+    --wait: #915308;
+    --term-bg: #171128;
+    --term-ink: #F1EDFA;
+    --term-prompt: #9AE6C7;
+    --term-ok: #B4F2D7;
+  }
+
   :root {
-    --cobalt: #0C18FF;
-    --volt: #D9FF00;
-    --white: #FFFFFF;
-    --black: #000000;
-    --heavy: "Arial Black", "Helvetica Neue", Impact, Arial, system-ui, sans-serif;
+    --heavy: "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
   }
+
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--black); color: var(--white); }
+  html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0; overflow-x: hidden;
+    background: var(--surface); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.54;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-  /* Full-bleed Cobalt Poster Hero — ZERO illustrations, ZERO rounded boxes */
-  .poster {
-    background: var(--cobalt);
-    color: var(--white);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 16px; border-bottom: 2px solid var(--white);
-    font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-  }
-  header a { color: var(--white); text-decoration: none; }
-  header .go { background: var(--volt); color: var(--black); padding: 7px 12px; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+  @media (min-width: 760px) { .wrap { padding: 0 32px; } }
 
-  .scream {
-    padding: 26px 14px 36px;
+  /* Sticky Header */
+  .site-head {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--hero-deep); color: var(--hero-ink);
+    border-bottom: 2px solid var(--accent);
   }
-  @media (min-width: 820px) { .scream { padding: 38px 28px 46px; } }
+  .head-in { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 10px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none; color: var(--hero-ink);
+    font-family: var(--heavy); font-size: 0.96rem; letter-spacing: 0.02em; text-transform: uppercase;
+    flex: none;
+  }
+  .brand img { width: 26px; height: 26px; border: 1.5px solid var(--accent); border-radius: 5px; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a.nlink {
+    display: none; text-decoration: none; color: var(--hero-muted);
+    font-family: var(--mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    padding: 6px 9px; letter-spacing: 0.04em;
+  }
+  .nav a.nlink:hover { color: var(--accent); }
+  .nav a.nlink.keep-sm { display: inline-block; }
+  @media (min-width: 820px) { .nav a.nlink { display: inline-block; } }
+
+  /* Google Play Button (styled to match Kinetic Poster) */
+  .play-btn {
+    display: inline-flex; align-items: center; gap: 11px;
+    background: var(--accent); color: var(--accent-ink);
+    border: 2px solid var(--line); padding: 10px 18px 10px 14px;
+    text-decoration: none; font-weight: 800; line-height: 1.1; min-height: 52px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .play-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+  .play-btn .tri { width: 22px; height: 24px; flex: none; }
+  .play-btn small {
+    display: block; font-family: var(--mono); font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;
+  }
+  .play-btn strong { display: block; font-family: var(--heavy); font-size: 0.98rem; letter-spacing: -0.01em; }
+  .play-btn.on-dark { border-color: var(--accent); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
+  .play-btn.sm { min-height: 36px; padding: 6px 10px 6px 8px; gap: 7px; box-shadow: none; border-width: 1.5px; }
+  .play-btn.sm .tri { width: 15px; height: 17px; }
+  .play-btn.sm small { display: none; }
+  .play-btn.sm strong { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .ghost-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; min-height: 52px;
+    border: 2px solid var(--hero-ink); color: var(--hero-ink); background: transparent;
+    text-decoration: none; font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .ghost-btn:hover { background: var(--hero-ink); color: var(--hero); }
+
+  /* Hero Poster */
+  .hero { background: var(--hero); color: var(--hero-ink); padding: 28px 0 42px; }
+  @media (min-width: 860px) { .hero { padding: 48px 0 58px; } }
+  .hero-top-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px; margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  /* Live Palette Switcher */
+  .pal-bar {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 4px 6px; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.22);
+  }
+  .pal-bar span { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hero-muted); padding: 0 4px; }
+  .pal-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1.5px solid transparent; background: transparent; color: var(--hero-ink);
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700; padding: 4px 8px;
+    cursor: pointer; text-transform: uppercase;
+  }
+  .pal-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,255,255,0.12); color: var(--accent); }
+  .pal-sw { width: 10px; height: 10px; display: inline-block; border: 1px solid rgba(255,255,255,0.5); }
+
   h1 {
     font-family: var(--heavy); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(3.05rem, 13.8vw, 8.6rem);
-    line-height: 0.85; letter-spacing: -0.05em; margin: 0;
+    font-size: clamp(2.55rem, 11.4vw, 6.2rem);
+    line-height: 0.89; letter-spacing: -0.04em; margin: 0 0 20px;
   }
-  h1 .v { color: var(--volt); display: block; }
-  h1 .k { color: var(--white); display: block; }
-  .sub-strip {
-    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
-    font-family: var(--mono); font-size: 0.88rem; max-width: 58ch;
-  }
-  .btn-volt {
-    background: var(--volt); color: var(--black); text-decoration: none;
-    font-family: var(--heavy); text-transform: uppercase; font-size: 0.95rem;
-    padding: 14px 22px; letter-spacing: -0.01em; display: inline-block;
-  }
-  .btn-volt:hover { background: var(--white); }
+  h1 .hl { color: var(--accent); display: block; }
+  .hero-bottom { display: grid; gap: 22px; align-items: end; }
+  @media (min-width: 860px) { .hero-bottom { grid-template-columns: 1.1fr 0.9fr; gap: 40px; } }
+  .hero-lede { font-size: 1.05rem; color: var(--hero-muted); max-width: 48ch; margin: 0; }
+  .hero-lede strong { color: var(--hero-ink); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  @media (min-width: 860px) { .hero-ctas { justify-content: flex-end; } }
+  .hero-note { font-family: var(--mono); font-size: 0.74rem; color: var(--hero-muted); margin: 12px 0 0; }
+  @media (min-width: 860px) { .hero-note { text-align: right; } }
 
-  /* Angled Kinetic Ribbon (clipped safely inside overflow-x: hidden wrapper) */
-  .ribbon-clip { overflow: hidden; background: var(--black); padding: 18px 0; }
-  .ribbon {
-    background: var(--volt); color: var(--black);
-    font-family: var(--heavy); text-transform: uppercase; font-size: 0.94rem;
-    padding: 11px 28px; white-space: nowrap; text-align: center;
-    transform: rotate(-1.6deg) scale(1.03);
-    letter-spacing: 0.02em;
-    border-top: 2px solid var(--black); border-bottom: 2px solid var(--black);
+  /* Seamless Infinite Marquee Banner (works identically on mobile & desktop, zero cut-off) */
+  .ticker {
+    background: var(--accent); color: var(--accent-ink);
+    border-top: 2px solid var(--line); border-bottom: 2px solid var(--line);
+    overflow: hidden; position: relative;
   }
-  .ribbon span { display: inline-block; padding: 0 14px; }
+  .ticker-track {
+    display: flex; width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+  .ticker-group {
+    display: flex; align-items: center; flex: none;
+    font-family: var(--heavy); font-size: 0.86rem; text-transform: uppercase;
+    letter-spacing: 0.04em; padding: 12px 0;
+  }
+  @media (min-width: 760px) { .ticker-group { font-size: 0.95rem; padding: 13px 0; } }
+  .ticker-group span { white-space: nowrap; padding: 0 16px; }
+  .ticker-group span::after { content: "✦"; margin-left: 32px; opacity: 0.55; font-size: 0.85em; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; width: auto; display: block; }
+    .ticker-group { flex-wrap: wrap; justify-content: center; gap: 6px 12px; padding: 10px 14px; }
+    .ticker-group:last-child { display: none; }
+    .ticker-group span { padding: 0 4px; font-size: 0.78rem; }
+    .ticker-group span::after { margin-left: 10px; }
+  }
 
-  /* Interactive "Tap to Slash the Old Way" Myth Slabs */
-  .slabs-head {
-    background: var(--black); color: var(--white);
-    padding: 28px 16px 14px;
+  /* Mobile section jump strip */
+  .jump-bar {
+    background: var(--surface-2); border-bottom: 2px solid var(--line);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .jump-bar::-webkit-scrollbar { display: none; }
+  @media (min-width: 820px) { .jump-bar { display: none; } }
+  .jump-in { display: flex; gap: 6px; padding: 9px 18px; width: max-content; }
+  .jump-in a {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    text-decoration: none; padding: 6px 10px; border: 1.5px solid var(--line); background: var(--surface);
+  }
+
+  /* Section chrome */
+  section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-margin-top: 66px; }
+  @media (min-width: 860px) { section.band { padding: 72px 0; } }
+  .band-alt { background: var(--surface-2); }
+  .band-dark { background: var(--hero); color: var(--hero-ink); }
+  .kicker {
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .band-dark .kicker { color: var(--accent); }
+  h2 {
+    font-family: var(--heavy); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.7rem, 5.2vw, 2.75rem); line-height: 0.96; letter-spacing: -0.03em; margin: 0 0 12px;
+  }
+  .sec-lede { color: var(--muted); max-width: 56ch; margin: 0 0 26px; font-size: 1.02rem; }
+  .band-dark .sec-lede { color: var(--hero-muted); }
+
+  /* Contrast flip cards: 2×2 on desktop, clean stack on mobile — ZERO "slash" wording */
+  .flip-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
-    border-top: 2px solid var(--white);
-  }
-  .slabs-head h2 {
-    font-family: var(--heavy); font-size: clamp(1.4rem, 5vw, 2.2rem);
-    text-transform: uppercase; margin: 0; letter-spacing: -0.03em; line-height: 1;
+    margin-bottom: 22px;
   }
   .flip-all {
-    background: transparent; color: var(--volt); border: 2px solid var(--volt);
+    background: var(--ink); color: var(--surface); border: 2px solid var(--ink);
+    font-family: var(--mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    padding: 9px 14px; cursor: pointer; min-height: 40px;
+  }
+  .flip-all:hover { background: var(--hero); }
+  .flip-grid { display: grid; gap: 14px; }
+  @media (min-width: 820px) { .flip-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+  .flip-card {
+    text-align: left; width: 100%; cursor: pointer;
+    border: 2px solid var(--line); padding: 20px 18px;
+    background: var(--surface); color: var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    min-height: 146px; transition: background 0.16s ease, transform 0.14s ease;
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  .flip-card:hover { transform: translate(-1px, -1px); }
+  .flip-card.is-new { background: var(--accent); color: var(--accent-ink); }
+  .flip-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .flip-num { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; opacity: 0.65; }
+  .flip-pill {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    padding: 4px 8px; border: 1.5px solid currentColor; letter-spacing: 0.04em;
+  }
+  .flip-card.is-new .flip-pill { background: var(--ink); color: var(--accent); border-color: var(--ink); }
+  .flip-title {
+    font-family: var(--heavy); font-size: clamp(1.18rem, 3.8vw, 1.52rem);
+    line-height: 1.04; letter-spacing: -0.02em; text-transform: uppercase;
+  }
+  .flip-sub { font-size: 0.9rem; opacity: 0.82; }
+
+  /* 4-Step Setup Rail */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .step {
+    border: 2px solid var(--line); background: var(--surface); padding: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .step-no {
+    display: inline-grid; place-items: center; width: 32px; height: 32px;
+    background: var(--hero); color: var(--accent); font-family: var(--mono); font-weight: 800; font-size: 0.84rem;
+  }
+  .step h3 { font-family: var(--heavy); font-size: 1.02rem; text-transform: uppercase; margin: 4px 0 0; line-height: 1.1; }
+  .step p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+  /* Interactive Flow Demo */
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: stretch; }
+  @media (min-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); align-items: center; } }
+  .dev {
+    min-width: 0; max-width: 100%; overflow: hidden;
+    border: 2px solid var(--accent); background: var(--hero-deep); color: var(--hero-ink);
+    display: flex; flex-direction: column;
+  }
+  .dev-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 14px; border-bottom: 1.5px solid rgba(255,255,255,0.18);
+    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--accent);
+  }
+  .dev-body { min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 270px; }
+  .chip-row { min-width: 0; max-width: 100%; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1.5px solid rgba(255,255,255,0.3); background: transparent; color: var(--hero-ink);
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 700; padding: 6px 10px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .prompt-list { display: grid; gap: 7px; }
+  .prompt-btn {
+    text-align: left; border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.04);
+    color: var(--hero-ink); padding: 10px 12px; font-size: 0.88rem; cursor: pointer; line-height: 1.35;
+  }
+  .prompt-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,255,255,0.12); }
+  .send-btn {
+    margin-top: auto; width: 100%; min-height: 46px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent);
+    font-family: var(--heavy); text-transform: uppercase; font-size: 0.86rem; letter-spacing: 0.03em;
+  }
+  .send-btn:disabled { opacity: 0.65; cursor: wait; }
+  .task-status {
+    font-family: var(--mono); font-size: 0.78rem; padding: 8px 10px;
+    border-left: 4px solid var(--accent); background: rgba(255,255,255,0.08);
+  }
+  .link-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 0; }
+  .link-h { display: none; width: 100%; max-width: 160px; height: 64px; }
+  .link-v { display: block; width: 52px; height: 48px; }
+  @media (min-width: 900px) { .link-h { display: block; } .link-v { display: none; } .link-col { padding: 0 8px; } }
+  .link-cap { font-family: var(--mono); font-size: 0.66rem; color: var(--hero-muted); text-align: center; text-transform: uppercase; }
+  .notif {
+    font-family: var(--mono); font-size: 0.74rem; padding: 8px 10px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .notif .pip { width: 8px; height: 8px; border-radius: 50%; background: var(--term-ok); flex: none; }
+  .notif.busy .pip { background: var(--accent); animation: pulse 0.9s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+  .term {
+    flex: 1; background: var(--term-bg); color: var(--term-ink);
+    font-family: var(--mono); font-size: 0.76rem; line-height: 1.55;
+    padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 185px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .term .p { color: var(--term-prompt); }
+  .term .ok { color: var(--term-ok); }
+  .term .dim { opacity: 0.65; }
+  .illus { font-size: 0.82rem; color: var(--hero-muted); margin: 14px 0 0; }
+
+  /* 5 Agents Tabs */
+  .agent-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+  .agent-tabs::-webkit-scrollbar { display: none; }
+  .ag-tab {
+    flex: none; text-align: left; min-width: 142px; cursor: pointer;
+    border: 2px solid var(--line); background: var(--surface); color: var(--ink); padding: 11px 14px;
+  }
+  @media (min-width: 820px) { .ag-tab { flex: 1; min-width: 0; } }
+  .ag-tab[aria-pressed="true"] { background: var(--hero); color: var(--hero-ink); box-shadow: 3px 3px 0 var(--accent); }
+  .ag-tab b { display: block; font-family: var(--heavy); text-transform: uppercase; font-size: 0.95rem; }
+  .ag-tab small { display: block; font-family: var(--mono); font-size: 0.7rem; opacity: 0.8; margin-top: 2px; }
+  .ag-detail { border: 2px solid var(--line); background: var(--surface); padding: 20px; margin-top: 4px; }
+  .ag-detail dl { display: grid; gap: 6px 20px; margin: 0; }
+  @media (min-width: 660px) { .ag-detail dl { grid-template-columns: 120px 1fr; gap: 10px 24px; } }
+  .ag-detail dt { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .ag-detail dd { margin: 0 0 8px; font-size: 0.95rem; }
+  @media (min-width: 660px) { .ag-detail dd { margin: 0; } }
+  .fine { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+  /* Toolbox & Browser Takeover */
+  .tool-cols { display: grid; gap: 20px; }
+  @media (min-width: 820px) { .tool-cols { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .tool-box { border-top: 4px solid var(--line); padding-top: 14px; }
+  .tool-box h3 { font-family: var(--heavy); text-transform: uppercase; font-size: 1rem; margin: 0 0 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono); font-size: 0.76rem; padding: 5px 9px;
+    border: 1.5px solid var(--line); background: var(--surface);
+  }
+  .feature-pair { display: grid; gap: 16px; margin-top: 34px; }
+  @media (min-width: 820px) { .feature-pair { grid-template-columns: 1fr 1fr; gap: 22px; } }
+  .feat-panel { border: 2px solid var(--line); background: var(--surface-2); padding: 20px; }
+  .feat-panel h3 { font-family: var(--heavy); text-transform: uppercase; font-size: 1.12rem; margin: 0 0 8px; }
+  .feat-panel p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+  .feat-panel b { color: var(--ink); }
+
+  /* Status */
+  .status-grid { display: grid; gap: 24px; }
+  @media (min-width: 820px) { .status-grid { grid-template-columns: 1.2fr 0.8fr; gap: 48px; } }
+  .st-head {
     font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-    padding: 8px 14px; cursor: pointer;
+    letter-spacing: 0.08em; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin: 0 0 12px;
   }
-  .slabs { display: grid; }
-  .slab {
-    width: 100%; text-align: left; border: 0; border-top: 2px solid var(--white);
-    padding: 22px 16px; cursor: pointer;
+  .st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .st-list li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; font-size: 0.94rem; }
+  .mk { font-family: var(--mono); font-weight: 900; text-align: center; }
+  .mk.y { color: var(--ok); }
+  .mk.s { color: var(--wait); }
+
+  /* FAQ */
+  .faq details { border-top: 2px solid var(--line); }
+  .faq details:last-child { border-bottom: 2px solid var(--line); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 15px 0; min-height: 52px;
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    background: var(--black); color: var(--white);
-    transition: background 0.15s, color 0.15s;
+    font-weight: 700; font-size: 1rem;
   }
-  @media (min-width: 820px) { .slab { padding: 26px 28px; } }
-  .slab .txt {
-    font-family: var(--heavy); text-transform: uppercase;
-    font-size: clamp(1.25rem, 5vw, 2.6rem); line-height: 0.96; letter-spacing: -0.03em;
-  }
-  .slab .badge {
-    flex: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
-    padding: 5px 9px; border: 2px solid currentColor; text-transform: uppercase;
-  }
-  .slab.is-slashed {
-    background: var(--volt); color: var(--black); border-top-color: var(--black);
-  }
-  .slab.is-slashed .badge { background: var(--black); color: var(--volt); border-color: var(--black); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--mono); font-size: 1.3rem; flex: none; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 16px; color: var(--muted); max-width: 62ch; }
 
-  /* Stark 5-agent bar */
-  .agents-bar {
-    display: grid; grid-template-columns: repeat(2, 1fr);
-    background: var(--white); color: var(--black); border-top: 3px solid var(--black);
-  }
-  @media (min-width: 760px) { .agents-bar { grid-template-columns: repeat(5, 1fr); } }
-  .ag {
-    padding: 16px 14px; border-right: 2px solid var(--black); border-bottom: 2px solid var(--black);
-    font-family: var(--heavy); text-transform: uppercase; font-size: 1rem;
-  }
-  .ag small { display: block; font-family: var(--mono); font-size: 0.7rem; font-weight: 700; margin-top: 3px; color: var(--cobalt); }
+  /* Final CTA */
+  .final { text-align: center; }
+  .final .play-btn { margin-top: 10px; }
 
+  /* Footer */
   footer {
-    background: var(--black); color: #A8B0C2; padding: 20px 16px;
-    font-family: var(--mono); font-size: 0.74rem;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    background: var(--hero-deep); color: var(--hero-muted);
+    padding: 28px 0 36px; font-family: var(--mono); font-size: 0.76rem;
   }
-  footer b { color: var(--volt); }
+  .foot-in { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .foot-in { grid-template-columns: 1fr auto; align-items: start; } }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  .foot-links a { color: var(--accent); font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
-<section class="poster">
-  <header>
-    <a href="index.html">SMINARIUM / 03</a>
-    <a class="go" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">GOOGLE PLAY ↗</a>
-  </header>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top"><img src="../assets/icon-512.png" alt="">Sminarium</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nlink" href="#how">How</a>
+      <a class="nlink" href="#demo">Try it</a>
+      <a class="nlink" href="#agents">Agents</a>
+      <a class="nlink" href="#faq">FAQ</a>
+      <a class="nlink keep-sm" href="../privacy/">Privacy</a>
+      <a class="nlink keep-sm" href="../source/">Source</a>
+      <a class="play-btn sm on-dark" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">
+        <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
+          <path fill="#ea4335" d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z"/>
+          <path fill="#fbbc04" d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5z"/>
+          <path fill="#4285f4" d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z"/>
+          <path fill="#34a853" d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z"/>
+        </svg>
+        <strong>Play</strong>
+      </a>
+    </nav>
+  </div>
+</header>
 
-  <div class="scream">
-    <h1>
-      <span class="k">OLD PHONE.</span>
-      <span class="v">YOUR PLAN.</span>
-      <span class="k">ZERO SETUP.</span>
-    </h1>
-    <div class="sub-strip">
-      <span>Five coding agents on the spare Android phone in your drawer. Direct Wi-Fi or Tailscale. No API bill. Ready out of the box.</span>
-      <a class="btn-volt" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">INSTALL FREE →</a>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top-row">
+        <span class="eyebrow">● Spare Android 11+ (ARM64) · Live on Google Play</span>
+        <div class="pal-bar" role="group" aria-label="Color palette">
+          <span>Mix:</span>
+          <button class="pal-btn" type="button" aria-pressed="true" data-pal="indigo"><i class="pal-sw" style="background:#18205C"></i>Indigo</button>
+          <button class="pal-btn" type="button" aria-pressed="false" data-pal="spruce"><i class="pal-sw" style="background:#103731"></i>Spruce</button>
+          <button class="pal-btn" type="button" aria-pressed="false" data-pal="plum"><i class="pal-sw" style="background:#23193A"></i>Plum</button>
+        </div>
+      </div>
+
+      <h1>
+        Old phone.
+        <span class="hl">Your plan.</span>
+        Ready to go.
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-lede">Sminarium turns the spare Android phone in your drawer into an <strong>always-on computer for five coding agents</strong>—Claude Code, Codex, Antigravity, Pi and Mistral Vibe. Quick QR pair-up between your two phones, pre-configured with best practices, on the subscriptions you already pay for.</p>
+        <div>
+          <div class="hero-ctas">
+            <a class="play-btn on-dark" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">
+              <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
+                <path fill="#ea4335" d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z"/>
+                <path fill="#fbbc04" d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5z"/>
+                <path fill="#4285f4" d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z"/>
+                <path fill="#34a853" d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z"/>
+              </svg>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </a>
+            <a class="ghost-btn" href="#demo">Try the flow ↓</a>
+          </div>
+          <p class="hero-note">No extra hardware · No API bill · No Sminarium relay</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless Responsive Marquee Banner -->
+  <div class="ticker" aria-label="Highlights">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Use the phone you already own</span>
+        <span>Your existing plans, not API keys</span>
+        <span>Quick QR pair-up (~1 min)</span>
+        <span>Best practices pre-configured</span>
+        <span>Direct mTLS 1.3 · No relay</span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>Use the phone you already own</span>
+        <span>Your existing plans, not API keys</span>
+        <span>Quick QR pair-up (~1 min)</span>
+        <span>Best practices pre-configured</span>
+        <span>Direct mTLS 1.3 · No relay</span>
+      </div>
     </div>
   </div>
-</section>
 
-<div class="ribbon-clip" aria-hidden="true">
-  <div class="ribbon">
-    <span>$0 EXTRA HARDWARE ★</span>
-    <span>NO API BILL ★</span>
-    <span>NO SSH ★</span>
-    <span>PRE-CONFIGURED BEST PRACTICES ★</span>
-    <span>ANDROID 11+ ARM64 ★</span>
-    <span>DIRECT mTLS 1.3 ★</span>
-  </div>
-</div>
+  <!-- Mobile quick jump -->
+  <nav class="jump-bar" aria-label="Sections">
+    <div class="jump-in">
+      <a href="#diff">Why different</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Try it</a>
+      <a href="#agents">5 agents</a>
+      <a href="#tools">Toolbox</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
 
-<section>
-  <div class="slabs-head">
-    <h2>Tap to slash the old way</h2>
-    <button class="flip-all" id="flip-all" type="button">Flip all</button>
-  </div>
-  <div class="slabs" id="slabs">
-    <button class="slab is-slashed" type="button" data-old="BUY A $600 MINI PC" data-new="USE YOUR DRAWER PHONE — $0">
-      <span class="txt">USE YOUR DRAWER PHONE — $0</span>
-      <span class="badge">TRUE</span>
-    </button>
-    <button class="slab" type="button" data-old="PAY PER-TOKEN API FEES" data-new="USE YOUR EXISTING PLAN">
-      <span class="txt">PAY PER-TOKEN API FEES</span>
-      <span class="badge">SLASH</span>
-    </button>
-    <button class="slab is-slashed" type="button" data-old="WASTE A WEEKEND ON SSH &amp; DOCKER" data-new="SCAN ONE QR — READY TO GO">
-      <span class="txt">SCAN ONE QR — READY TO GO</span>
-      <span class="badge">TRUE</span>
-    </button>
-    <button class="slab" type="button" data-old="STAY GLUED TO A LAPTOP" data-new="LOCK YOUR PHONE &amp; WALK AWAY">
-      <span class="txt">STAY GLUED TO A LAPTOP</span>
-      <span class="badge">SLASH</span>
-    </button>
-  </div>
-</section>
+  <!-- Interactive Flip Cards (no "slash", centered 2×2 grid on desktop) -->
+  <section id="diff" class="band">
+    <div class="wrap">
+      <div class="flip-head">
+        <div>
+          <div class="kicker">A different approach</div>
+          <h2>How we do it differently</h2>
+          <p class="sec-lede" style="margin-bottom:0">Tap any card to flip between the usual setup and the Sminarium way.</p>
+        </div>
+        <button class="flip-all" id="flip-all" type="button">Flip all cards</button>
+      </div>
+      <div class="flip-grid" id="flip-grid">
+        <button class="flip-card is-new" type="button" data-state="new"
+          data-old-t="Buy a dedicated mini PC or Linux box" data-old-s="Extra hardware, power brick, and desk space just to keep agents running."
+          data-new-t="Use the spare phone in your drawer" data-new-s="Android 11+ (ARM64) already has a CPU, battery, storage, and Wi-Fi.">
+          <div class="flip-top"><span class="flip-num">01</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div><div class="flip-title">Use the spare phone in your drawer</div><div class="flip-sub">Android 11+ (ARM64) already has a CPU, battery, storage, and Wi-Fi.</div></div>
+        </button>
 
-<section class="agents-bar">
-  <div class="ag">Claude Code<small>Claude plan</small></div>
-  <div class="ag">Codex<small>ChatGPT plan</small></div>
-  <div class="ag">Antigravity<small>Google acct</small></div>
-  <div class="ag">Pi<small>ChatGPT plan</small></div>
-  <div class="ag">Mistral Vibe<small>Mistral acct</small></div>
-</section>
+        <button class="flip-card" type="button" data-state="old"
+          data-old-t="Pay per-token API bills on top of your plan" data-old-s="Managing separate developer keys and watching usage meters climb."
+          data-new-t="Sign in with the plans you already pay for" data-new-s="ChatGPT, Claude, Google, or Mistral—first-party sign-in right from your phone.">
+          <div class="flip-top"><span class="flip-num">02</span><span class="flip-pill">Usual way · Flip →</span></div>
+          <div><div class="flip-title">Pay per-token API bills on top of your plan</div><div class="flip-sub">Managing separate developer keys and watching usage meters climb.</div></div>
+        </button>
+
+        <button class="flip-card is-new" type="button" data-state="new"
+          data-old-t="Spend a weekend on SSH, Docker, and tunnels" data-old-s="Configuring ports, remote access, and tool dependencies from scratch."
+          data-new-t="Quick QR pair-up — best practices baked in" data-new-s="Scan one code, pick your agents, and start working. Toolset and link come pre-set.">
+          <div class="flip-top"><span class="flip-num">03</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div><div class="flip-title">Quick QR pair-up — best practices baked in</div><div class="flip-sub">Scan one code, pick your agents, and start working. Toolset and link come pre-set.</div></div>
+        </button>
+
+        <button class="flip-card" type="button" data-state="old"
+          data-old-t="Stay glued to a laptop or tiny terminal" data-old-s="Pinching and zooming a desktop shell whenever an agent asks a question."
+          data-new-t="Built for your pocket phone — lock &amp; walk away" data-new-s="Tasks grouped by whose move it is, previews on screen, and one-tap browser takeover.">
+          <div class="flip-top"><span class="flip-num">04</span><span class="flip-pill">Usual way · Flip →</span></div>
+          <div><div class="flip-title">Stay glued to a laptop or tiny terminal</div><div class="flip-sub">Pinching and zooming a desktop shell whenever an agent asks a question.</div></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="band band-alt">
+    <div class="wrap">
+      <div class="kicker">Short setup · Zero guesswork</div>
+      <h2>One app, two roles, four quick steps</h2>
+      <p class="sec-lede">Install Sminarium on both Android devices. No servers to deploy, no router ports to forward—just a quick pair-up configured with sensible defaults out of the box.</p>
+      <ol class="steps">
+        <li class="step"><span class="step-no">1</span><h3>Plug in the spare device</h3><p>Join home Wi-Fi, turn on Always on, and pick only the agents you use. They download together with the ARM64 toolset.</p></li>
+        <li class="step"><span class="step-no">2</span><h3>Pair in about a minute</h3><p>Scan the single-use QR code (valid five minutes) or type the 6-digit SPAKE2 code. Both phones pin each other’s key over mTLS 1.3.</p></li>
+        <li class="step"><span class="step-no">3</span><h3>Sign in to your plans</h3><p>Each agent opens its maker’s own sign-in page in your mobile browser. Credentials stay on your spare device—never ours.</p></li>
+        <li class="step"><span class="step-no">4</span><h3>Send a task &amp; pocket it</h3><p>Type what you want and lock your phone. Return to a finished reply, files to preview, or one quick question waiting at the top.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Interactive Live Flow Demo -->
+  <section id="demo" class="band band-dark">
+    <div class="wrap">
+      <div class="kicker">Interactive flow</div>
+      <h2>Watch one task travel from pocket to drawer</h2>
+      <p class="sec-lede">Pick an agent and a task, then send it. On mobile the signal drops straight down to the spare device.</p>
+
+      <div class="demo">
+        <div class="dev">
+          <div class="dev-head"><span>The phone you carry</span><span>Tasks</span></div>
+          <div class="dev-body">
+            <div class="chip-row" id="demo-agents" role="group" aria-label="Agent">
+              <button class="chip" type="button" aria-pressed="true" data-agent="Claude Code">Claude Code</button>
+              <button class="chip" type="button" aria-pressed="false" data-agent="Codex">Codex</button>
+              <button class="chip" type="button" aria-pressed="false" data-agent="Antigravity">Antigravity</button>
+              <button class="chip" type="button" aria-pressed="false" data-agent="Pi">Pi</button>
+              <button class="chip" type="button" aria-pressed="false" data-agent="Mistral Vibe">Mistral Vibe</button>
+            </div>
+            <div class="prompt-list" id="demo-prompts" role="group" aria-label="Task">
+              <button class="prompt-btn" type="button" aria-pressed="true" data-task="pdf">Read the three invoices in Documents and export one totals PDF.</button>
+              <button class="prompt-btn" type="button" aria-pressed="false" data-task="chart">Chart last month’s sales.csv and explain what stands out.</button>
+              <button class="prompt-btn" type="button" aria-pressed="false" data-task="repo">Clone my repo, fix the failing tests on a new branch.</button>
+            </div>
+            <button class="send-btn" id="demo-send" type="button">Send to spare device →</button>
+            <div class="task-status" id="demo-card" hidden></div>
+          </div>
+        </div>
+
+        <div class="link-col" aria-hidden="true">
+          <svg class="link-h" viewBox="0 0 160 64">
+            <path id="link-path-h" d="M6 32 C 50 6, 110 58, 154 32" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" opacity="0.55"/>
+            <circle id="packet-h" cx="6" cy="32" r="5" fill="#F7E396" visibility="hidden"/>
+          </svg>
+          <svg class="link-v" viewBox="0 0 52 48">
+            <path id="link-path-v" d="M26 4 C 12 18, 40 30, 26 44" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" opacity="0.6"/>
+            <circle id="packet-v" cx="26" cy="4" r="5" fill="#F7E396" visibility="hidden"/>
+          </svg>
+          <span class="link-cap">Wi-Fi / Tailscale<br>mTLS 1.3 · No relay</span>
+        </div>
+
+        <div class="dev">
+          <div class="dev-head"><span>Spare device · screen off</span><span>Plugged in</span></div>
+          <div class="dev-body">
+            <div class="notif" id="demo-notif"><span class="pip"></span><span id="demo-notif-text">Ready for tasks · waiting in the drawer</span></div>
+            <div class="term" id="demo-term" aria-live="polite"><span class="dim"># awaiting task from your daily phone…</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="illus">Illustration only: commands reflect the toolset shipped on the spare device. Real agents choose their own steps and contact their own provider (OpenAI, Anthropic, Google or Mistral).</p>
+    </div>
+  </section>
+
+  <!-- 5 Agents -->
+  <section id="agents" class="band">
+    <div class="wrap">
+      <div class="kicker">Five unmodified agents</div>
+      <h2>Pick the plans you already pay for</h2>
+      <p class="sec-lede">Tap an agent to see which account it uses and how it signs in.</p>
+      <div class="agent-tabs" id="agent-tabs" role="tablist" aria-label="Agents">
+        <button class="ag-tab" type="button" role="tab" aria-pressed="true" data-id="claude"><b>Claude Code</b><small>Claude plan</small></button>
+        <button class="ag-tab" type="button" role="tab" aria-pressed="false" data-id="codex"><b>Codex</b><small>ChatGPT plan</small></button>
+        <button class="ag-tab" type="button" role="tab" aria-pressed="false" data-id="agy"><b>Antigravity</b><small>Google account</small></button>
+        <button class="ag-tab" type="button" role="tab" aria-pressed="false" data-id="pi"><b>Pi</b><small>ChatGPT plan</small></button>
+        <button class="ag-tab" type="button" role="tab" aria-pressed="false" data-id="vibe"><b>Mistral Vibe</b><small>Mistral account</small></button>
+      </div>
+      <div class="ag-detail" id="agent-detail" role="tabpanel" aria-live="polite"></div>
+      <p class="fine">Sminarium is not made by, affiliated with or endorsed by OpenAI, Anthropic, Google or Mistral AI. Product names belong to their owners.</p>
+    </div>
+  </section>
+
+  <!-- Toolbox & Takeover -->
+  <section id="tools" class="band band-alt">
+    <div class="wrap">
+      <div class="kicker">Pre-configured ARM64 toolbox</div>
+      <h2>Laptop-grade tools, already packed</h2>
+      <p class="sec-lede">Everything runs locally on the spare Android device—ready for real files, data, code, media and web pages.</p>
+      <div class="tool-cols">
+        <div class="tool-box">
+          <h3>01 · Shell &amp; code</h3>
+          <div class="tags"><span class="tag">bash</span><span class="tag">git</span><span class="tag">ripgrep</span><span class="tag">fd</span><span class="tag">curl</span><span class="tag">jq</span><span class="tag">yq</span><span class="tag">sqlite3</span></div>
+        </div>
+        <div class="tool-box">
+          <h3>02 · Docs &amp; data</h3>
+          <div class="tags"><span class="tag">Python 3</span><span class="tag">NumPy</span><span class="tag">pandas</span><span class="tag">SciPy</span><span class="tag">Matplotlib</span><span class="tag">pandoc</span><span class="tag">typst</span><span class="tag">Poppler</span><span class="tag">qpdf</span><span class="tag">Office files</span></div>
+        </div>
+        <div class="tool-box">
+          <h3>03 · Media &amp; web</h3>
+          <div class="tags"><span class="tag">ffmpeg</span><span class="tag">ImageMagick</span><span class="tag">Agent browser</span><span class="tag">Page PDFs &amp; shots</span></div>
+        </div>
+      </div>
+
+      <div class="feature-pair">
+        <div class="feat-panel">
+          <h3>Watch the browser, or take over</h3>
+          <p>Tap <b>Watch</b> to see the agent’s open page. Tap <b>Use the page</b> to scroll, tap or type yourself while the agent waits, then <b>Give it back</b>. Password and card fields are blocked; other typed text stays visible to the agent.</p>
+        </div>
+        <div class="feat-panel">
+          <h3>✦ Superpowers &amp; grouped tasks</h3>
+          <p>Organized by whose move it is: <b>Needs you</b>, <b>Working on it</b>, <b>Didn’t finish</b>, <b>Done</b>. Open <b>✦ Superpowers</b> for model, effort, files and branching. Preview images, PDFs, HTML reports and SVGs directly on your phone—plus optional Claude app continuation with a clear Off switch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest Status -->
+  <section id="status" class="band">
+    <div class="wrap">
+      <div class="kicker">As of December 2026</div>
+      <h2>Tested on real devices, live on Play</h2>
+      <div class="status-grid">
+        <div>
+          <h3 class="st-head">Working today</h3>
+          <ul class="st-list">
+            <li><span class="mk y">✓</span><span>All five agents sign in with their makers’ plans and finish real tasks on a physical Android device.</span></li>
+            <li><span class="mk y">✓</span><span>QR and 6-digit SPAKE2 pairing, on home Wi-Fi or away through your own Tailscale network.</span></li>
+            <li><span class="mk y">✓</span><span>Multi-turn conversations, 1–3 parallel tasks sized to RAM, live browser takeover, and file previews.</span></li>
+            <li><span class="mk y">✓</span><span>Full ARM64 toolset self-test passing on physical devices.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="st-head">Still to come</h3>
+          <ul class="st-list">
+            <li><span class="mk s">…</span><span>Wider multi-day testing across more phone brands.</span></li>
+            <li><span class="mk s">…</span><span>Sminarium’s own source code, planned under AGPL-3.0.</span></li>
+            <li><span class="mk s">…</span><span>iPhone companion app: not built yet.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band band-alt">
+    <div class="wrap">
+      <div class="kicker">Questions</div>
+      <h2>Good to know before you start</h2>
+      <div class="faq">
+        <details><summary>What do I need?</summary><p>Two Android devices running Android 11 or later. The spare host needs a 64-bit ARM chip, a charger and Wi-Fi, plus an account with at least one provider (ChatGPT, Claude, Google or Mistral).</p></details>
+        <details><summary>How quick is setup really?</summary><p>Install Sminarium on both phones, scan the one-time QR code (or enter the 6-digit code) to pair in about a minute, and sign in to your plans. Networking, encryption, tool downloads, and concurrency defaults are handled automatically.</p></details>
+        <details><summary>Do I need API keys or a Sminarium server?</summary><p>No. Agents sign in directly to your existing plans. Your tasks travel straight between your two phones with pinned mTLS 1.3 keys—no relay, no Sminarium account, no analytics. Full details live in the <a href="../privacy/">privacy policy</a>.</p></details>
+        <details><summary>Can I use it away from home?</summary><p>Yes, through your own Tailscale network (an optional separate app). At home, both devices connect directly over Wi-Fi.</p></details>
+        <details><summary>How many tasks can run at once?</summary><p>The spare device suggests 3 parallel tasks with 7 GB RAM or more, 2 with 3.5–7 GB, or 1 below that. Extra tasks wait in line rather than failing.</p></details>
+        <details><summary>Is it open source?</summary><p>Bundled open-source tools and licences are listed on the <a href="../source/">source code offer page</a>. Sminarium’s own code is planned for publication under AGPL-3.0.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="band band-dark final">
+    <div class="wrap">
+      <div class="kicker">Ready out of the box</div>
+      <h2>Put the phone in your drawer to work</h2>
+      <p class="sec-lede" style="margin:0 auto 22px">Free to install from Google Play. No extra hardware, no API bill, no weekend setup.</p>
+      <a class="play-btn on-dark" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">
+        <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
+          <path fill="#ea4335" d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z"/>
+          <path fill="#fbbc04" d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5z"/>
+          <path fill="#4285f4" d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z"/>
+          <path fill="#34a853" d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z"/>
+        </svg>
+        <span><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <span><b>CONCEPT C · SEED 6f1c0992f2cc</b> · KINETIC TYPOGRAPHY POSTER</span>
-  <span>© 2026 Vulcanus Holdings, Inc. · info@vulcanusholdings.com · Zero external requests</span>
+  <div class="wrap foot-in">
+    <div>
+      <div>CONCEPT C · KINETIC POSTER · © 2026 Vulcanus Holdings, Inc.</div>
+      <div>Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a> · Zero cookies, analytics, or external requests.</div>
+    </div>
+    <div class="foot-links">
+      <a href="../privacy/">Privacy policy</a>
+      <a href="../source/">Source code offer</a>
+      <a href="index.html">All concepts</a>
+    </div>
+  </div>
 </footer>
 
 <script>
 (function () {
-  function setSlab(el, slashed) {
-    el.classList.toggle('is-slashed', slashed);
-    el.querySelector('.txt').textContent = slashed ? el.dataset.new : el.dataset.old;
-    el.querySelector('.badge').textContent = slashed ? 'TRUE' : 'SLASH';
+  var THEME_COLORS = { indigo: '#18205C', spruce: '#103731', plum: '#23193A' };
+  var PACKET_COLORS = { indigo: '#F7E396', spruce: '#F5AC52', plum: '#9AE6C7' };
+  var palBtns = document.querySelectorAll('.pal-btn');
+  var meta = document.getElementById('theme-meta');
+
+  function applyPal(p) {
+    if (!THEME_COLORS[p]) p = 'indigo';
+    document.documentElement.setAttribute('data-palette', p);
+    if (meta) meta.setAttribute('content', THEME_COLORS[p]);
+    palBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pal === p ? 'true' : 'false'); });
+    ['packet-h', 'packet-v'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('fill', PACKET_COLORS[p]);
+    });
   }
-  document.getElementById('slabs').addEventListener('click', function (e) {
-    var s = e.target.closest('.slab'); if (!s) return;
-    setSlab(s, !s.classList.contains('is-slashed'));
+  palBtns.forEach(function (b) { b.addEventListener('click', function () { applyPal(b.dataset.pal); }); });
+  applyPal(document.documentElement.getAttribute('data-palette') || 'indigo');
+
+  // Contrast flip cards
+  function setCard(el, toNew) {
+    el.dataset.state = toNew ? 'new' : 'old';
+    el.classList.toggle('is-new', toNew);
+    el.querySelector('.flip-pill').textContent = toNew ? 'Sminarium ✓' : 'Usual way · Flip →';
+    el.querySelector('.flip-title').textContent = toNew ? el.dataset.newT : el.dataset.oldT;
+    el.querySelector('.flip-sub').textContent = toNew ? el.dataset.newS : el.dataset.oldS;
+  }
+  document.getElementById('flip-grid').addEventListener('click', function (e) {
+    var c = e.target.closest('.flip-card'); if (!c) return;
+    setCard(c, c.dataset.state !== 'new');
   });
-  var all = true;
+  var allNew = false;
   document.getElementById('flip-all').addEventListener('click', function () {
-    all = !all;
-    document.querySelectorAll('.slab').forEach(function (s) { setSlab(s, all); });
+    allNew = !allNew;
+    document.querySelectorAll('.flip-card').forEach(function (c) { setCard(c, allNew); });
+    this.textContent = allNew ? 'Show usual way' : 'Show Sminarium';
+  });
+
+  // Toggle group helper
+  function group(el, sel, fn) {
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest(sel); if (!b) return;
+      el.querySelectorAll(sel).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fn(b);
+    });
+  }
+
+  // Agents
+  var AGENTS = {
+    claude: { name: 'Claude Code', maker: 'Anthropic', plan: 'A Claude plan', signin: 'Claude’s own sign-in in your phone’s browser.', note: 'Optional: tasks can also appear in the Claude app and claude.ai/code, with a one-time notice and an Off switch.' },
+    codex: { name: 'Codex', maker: 'OpenAI', plan: 'A ChatGPT plan', signin: 'OpenAI’s device-code sign-in: open a link on your phone and enter the code.', note: 'Up to three Codex tasks can run in parallel when memory allows.' },
+    agy: { name: 'Antigravity', maker: 'Google', plan: 'A Google account', signin: 'Google’s own sign-in in your phone’s browser.', note: 'Downloads to the spare device only when selected.' },
+    pi: { name: 'Pi', maker: 'Open-source project', plan: 'A ChatGPT plan', signin: 'OpenAI’s official “Sign in with ChatGPT”.', note: 'Pi’s own telemetry is switched off.' },
+    vibe: { name: 'Mistral Vibe', maker: 'Mistral AI', plan: 'A Mistral account', signin: 'Mistral’s own sign-in.', note: 'Vibe’s telemetry and update checks are switched off.' }
+  };
+  var detail = document.getElementById('agent-detail');
+  function showAgent(id) {
+    var a = AGENTS[id]; if (!a) return;
+    detail.innerHTML = '<dl><dt>Agent</dt><dd><strong>' + a.name + '</strong> · ' + a.maker + '</dd><dt>You need</dt><dd>' + a.plan + '</dd><dt>Sign-in</dt><dd>' + a.signin + '</dd><dt>Notes</dt><dd>' + a.note + '</dd></dl>';
+  }
+  group(document.getElementById('agent-tabs'), '.ag-tab', function (b) { showAgent(b.dataset.id); });
+  showAgent('claude');
+
+  // Flow demo (vertical on mobile, horizontal on desktop)
+  var SCRIPTS = {
+    pdf: { title: 'Invoice totals as one PDF', lines: [['p', '$ ls Documents/*.pdf'], ['', 'oct.pdf  nov.pdf  dec.pdf'], ['p', '$ python3 totals.py'], ['dim', '… pandas checks 41 line items'], ['p', '$ pandoc totals.md -o totals.pdf'], ['ok', '✓ totals.pdf ready']], done: 'totals.pdf ready to preview.' },
+    chart: { title: 'Sales chart & summary', lines: [['p', '$ head -3 sales.csv'], ['', 'date,region,amount'], ['p', '$ python3 chart.py'], ['dim', '… Matplotlib renders chart'], ['ok', '✓ sales-november.png written']], done: 'Chart & short note ready.' },
+    repo: { title: 'Fix failing tests', lines: [['p', '$ git clone …/your-project.git'], ['p', '$ rg -n "def parse_date"'], ['p', '$ python3 -m pytest'], ['', '2 failed, 48 passed'], ['dim', '… edits src/dates.py'], ['ok', '✓ 50 passed on fix/parse-date']], done: 'Branch fix/parse-date: 50/50 pass.' }
+  };
+  var agentName = 'Claude Code', task = 'pdf', busy = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  group(document.getElementById('demo-agents'), '.chip', function (b) { agentName = b.dataset.agent; });
+  group(document.getElementById('demo-prompts'), '.prompt-btn', function (b) { task = b.dataset.task; });
+  var sendBtn = document.getElementById('demo-send');
+  var term = document.getElementById('demo-term');
+  var notif = document.getElementById('demo-notif');
+  var notifText = document.getElementById('demo-notif-text');
+  var card = document.getElementById('demo-card');
+
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function linkEl() {
+    var d = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
+    return d ? { p: document.getElementById('link-path-h'), c: document.getElementById('packet-h') }
+             : { p: document.getElementById('link-path-v'), c: document.getElementById('packet-v') };
+  }
+  function fly(rev, cb) {
+    var lk = linkEl();
+    if (!lk.p || !lk.c || reduce) { cb(); return; }
+    var len = lk.p.getTotalLength(), t0 = null, dur = 680, fin = false;
+    function end() { if (fin) return; fin = true; lk.c.setAttribute('visibility', 'hidden'); cb(); }
+    setTimeout(end, dur + 300);
+    lk.c.setAttribute('visibility', 'visible');
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      var pt = lk.p.getPointAtLength((rev ? 1 - k : k) * len);
+      lk.c.setAttribute('cx', pt.x); lk.c.setAttribute('cy', pt.y);
+      if (k < 1 && !fin) requestAnimationFrame(tick); else end();
+    }
+    requestAnimationFrame(tick);
+  }
+  sendBtn.addEventListener('click', function () {
+    if (busy) return; busy = true; sendBtn.disabled = true;
+    var s = SCRIPTS[task];
+    card.hidden = false; card.textContent = 'SENDING · ' + agentName + ' · ' + s.title;
+    term.innerHTML = '';
+    fly(false, function () {
+      notif.classList.add('busy'); notifText.textContent = agentName + ' is working';
+      card.textContent = 'WORKING ON IT · ' + agentName;
+      term.innerHTML = '<span class="dim"># ' + esc(agentName) + ' · task received</span>\n';
+      var i = 0;
+      (function next() {
+        if (i < s.lines.length) {
+          var L = s.lines[i++];
+          term.innerHTML += '<span class="' + L[0] + '">' + esc(L[1]) + '</span>\n';
+          setTimeout(next, reduce ? 0 : 400);
+        } else {
+          fly(true, function () {
+            notif.classList.remove('busy'); notifText.textContent = 'Ready for tasks · waiting in the drawer';
+            card.textContent = 'DONE · ' + s.done;
+            busy = false; sendBtn.disabled = false; sendBtn.textContent = 'Send another →';
+          });
+        }
+      })();
+    });
   });
 })();
 </script>
