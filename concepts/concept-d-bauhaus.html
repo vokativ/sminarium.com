@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sminarium — Concept D: Bauhaus / Olivetti Exhibition</title>
+<meta name="theme-color" content="#D94E28">
+<style>
+  :root {
+    --terra: #D94E28;
+    --bone: #F4EFE6;
+    --ultra: #1D3557;
+    --ochre: #EAB308;
+    --pine: #1B5E4B;
+    --ink: #141413;
+    --geo: "Futura", "Avenir Next", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bone); color: var(--ink); font-family: var(--geo); }
+
+  /* Exhibition Top Bar */
+  header {
+    background: var(--ink); color: var(--bone);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 18px; font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  header a { color: var(--bone); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  header .play { background: var(--ochre); color: var(--ink); padding: 7px 14px; font-size: 0.78rem; }
+
+  /* Asymmetric Architectural Color-Block Hero */
+  .grid-hero { display: grid; }
+  @media (min-width: 880px) { .grid-hero { grid-template-columns: 0.92fr 1.08fr; min-height: 640px; } }
+
+  .block-terra {
+    background: var(--terra); color: var(--bone);
+    padding: 34px 22px 38px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  @media (min-width: 880px) { .block-terra { padding: 48px 42px; } }
+  .exh-no { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.92; margin-bottom: 18px; }
+  h1 {
+    font-size: clamp(2.4rem, 7.6vw, 4.3rem); line-height: 0.98;
+    font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px;
+  }
+  .terra-p { font-size: 1.04rem; line-height: 1.5; max-width: 36ch; margin: 0 0 26px; }
+  .terra-cta {
+    display: inline-block; align-self: flex-start;
+    background: var(--ink); color: var(--ochre); text-decoration: none;
+    padding: 14px 24px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* Bone Sculptural SVG Stage */
+  .block-bone {
+    background: var(--bone);
+    padding: 24px 18px 28px;
+    display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    border-bottom: 3px solid var(--ink);
+  }
+  @media (min-width: 880px) { .block-bone { padding: 36px 40px; border-bottom: 0; border-left: 3px solid var(--ink); } }
+  .bauhaus-svg { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; }
+
+  /* 3-Shape Setup Switcher */
+  .shapes-nav { display: grid; grid-template-columns: repeat(3, 1fr); border: 2.5px solid var(--ink); max-width: 520px; width: 100%; margin: 0 auto; }
+  .shape-btn {
+    padding: 12px 6px; border: 0; border-right: 2.5px solid var(--ink);
+    background: var(--bone); color: var(--ink); font-family: var(--geo);
+    font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+  }
+  .shape-btn:last-child { border-right: 0; }
+  .shape-btn[aria-pressed="true"] { background: var(--ultra); color: var(--ochre); }
+  .step-copy { max-width: 520px; width: 100%; margin: 0 auto; font-size: 0.96rem; line-height: 1.48; min-height: 46px; }
+
+  /* Flat Color-Block Feature Strip */
+  .color-strip { display: grid; border-top: 3px solid var(--ink); }
+  @media (min-width: 780px) { .color-strip { grid-template-columns: 1fr 1fr 1fr; } }
+  .cs { padding: 26px 22px; color: var(--bone); }
+  .cs-ultra { background: var(--ultra); }
+  .cs-ochre { background: var(--ochre); color: var(--ink); }
+  .cs-pine { background: var(--pine); }
+  .cs .geo-mark { font-size: 1.4rem; display: block; margin-bottom: 8px; }
+  .cs h2 { font-size: 1.25rem; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .cs p { margin: 0; font-size: 0.94rem; line-height: 1.48; }
+
+  /* Agent Exhibition Roster */
+  .roster {
+    padding: 28px 22px; background: var(--bone);
+    border-top: 3px solid var(--ink);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .roster-title { font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ultra); font-weight: 700; }
+  .roster-items { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 800; font-size: 0.96rem; }
+
+  footer {
+    background: var(--ink); color: var(--bone); padding: 18px 22px;
+    font-family: var(--mono); font-size: 0.74rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  footer b { color: var(--ochre); }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">● ▲ ■ &nbsp;SMINARIUM</a>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">Google Play</a>
+</header>
+
+<section class="grid-hero">
+  <div class="block-terra">
+    <div>
+      <div class="exh-no">EXHIBITION · NO EXTRA COST · ZERO SETUP</div>
+      <h1>Already in your drawer. Ready right now.</h1>
+      <p class="terra-p">Sminarium turns a spare Android 11+ phone into a quiet home for five coding agents—running on the subscriptions you already pay for, with best practices pre-configured.</p>
+    </div>
+    <a class="terra-cta" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">Start in 60 seconds →</a>
+  </div>
+
+  <div class="block-bone">
+    <svg class="bauhaus-svg" viewBox="0 0 460 320" aria-label="Bauhaus geometric collage showing a spare phone inside an arch emitting five agent shapes and a zero-dollar emblem">
+      <!-- Architectural background blocks -->
+      <rect x="0" y="0" width="460" height="320" fill="#F4EFE6"/>
+      <rect x="20" y="20" width="180" height="280" fill="#1D3557" opacity="0.1"/>
+      <!-- Warm Arch housing the spare phone -->
+      <path d="M40 280 L40 150 A90 90 0 0 1 220 150 L220 280 Z" fill="#EAB308"/>
+      <!-- Spare Android silhouette -->
+      <g id="svg-phone">
+        <rect x="92" y="128" width="76" height="132" rx="10" fill="#141413"/>
+        <rect x="102" y="140" width="56" height="96" fill="#1D3557"/>
+        <circle cx="130" cy="188" r="14" fill="#EAB308"/>
+        <!-- Power cord -->
+        <rect x="125" y="260" width="10" height="36" fill="#D94E28"/>
+      </g>
+      <!-- QR Pairing Bridge -->
+      <g id="svg-qr">
+        <polygon points="220,160 285,112 285,208" fill="#D94E28"/>
+        <rect x="242" y="148" width="24" height="24" fill="#F4EFE6"/>
+      </g>
+      <!-- Five geometric agent outputs -->
+      <g id="svg-swarm">
+        <circle cx="348" cy="76" r="36" fill="#1B5E4B"/>
+        <rect x="330" y="130" width="90" height="36" fill="#1D3557"/>
+        <circle cx="388" cy="212" r="30" fill="#D94E28"/>
+        <polygon points="312,268 358,200 358,268" fill="#141413"/>
+        <rect x="292" y="280" width="136" height="14" fill="#1B5E4B"/>
+      </g>
+      <!-- Bold $0 Geometric Emblem -->
+      <circle cx="72" cy="64" r="36" fill="#1B5E4B"/>
+      <text x="72" y="75" text-anchor="middle" font-family="Futura, Avenir Next, sans-serif" font-weight="800" font-size="30" fill="#F4EFE6">$0</text>
+      <!-- Structural crossbars -->
+      <line x1="20" y1="294" x2="440" y2="294" stroke="#141413" stroke-width="5"/>
+    </svg>
+
+    <div class="shapes-nav" role="group" aria-label="Setup steps">
+      <button class="shape-btn" type="button" aria-pressed="true" data-step="1">● 1. Plug in</button>
+      <button class="shape-btn" type="button" aria-pressed="false" data-step="2">▲ 2. Scan QR</button>
+      <button class="shape-btn" type="button" aria-pressed="false" data-step="3">■ 3. Done</button>
+    </div>
+    <p class="step-copy" id="step-copy"><b>● Plug in your spare phone.</b> Any Android 11+ ARM64 device works. Keep the screen off and leave it on home Wi-Fi—no server hardware to buy.</p>
+  </div>
+</section>
+
+<section class="color-strip">
+  <div class="cs cs-ultra">
+    <span class="geo-mark">●</span>
+    <h2>$0 Extra Cost</h2>
+    <p>Reuse hardware you already own and sign in with your ChatGPT, Claude, Google or Mistral plans. No per-token API surprise.</p>
+  </div>
+  <div class="cs cs-ochre">
+    <span class="geo-mark">▲</span>
+    <h2>Zero Setup Waste</h2>
+    <p>Single-use QR or 6-digit SPAKE2 pairing over direct mTLS 1.3. No port forwarding, no relay, no YAML wrangling.</p>
+  </div>
+  <div class="cs cs-pine">
+    <span class="geo-mark">■</span>
+    <h2>Ready With Tools</h2>
+    <p>bash, git, ripgrep, Python, pandas, pandoc, typst, ffmpeg, ImageMagick &amp; live browser takeover pre-packaged for ARM64.</p>
+  </div>
+</section>
+
+<section class="roster">
+  <span class="roster-title">Five unmodified agents included</span>
+  <div class="roster-items">
+    <span>Claude Code</span><span>Codex</span><span>Antigravity</span><span>Pi</span><span>Mistral Vibe</span>
+  </div>
+</section>
+
+<footer>
+  <span><b>CONCEPT D · SEED fd673b82714a</b> · BAUHAUS / OLIVETTI COLLAGE</span>
+  <span>© 2026 Vulcanus Holdings, Inc. · info@vulcanusholdings.com · Zero external requests</span>
+</footer>
+
+<script>
+(function () {
+  var COPY = {
+    '1': '<b>● Plug in your spare phone.</b> Any Android 11+ ARM64 device works. Keep the screen off and leave it on home Wi-Fi—no server hardware to buy.',
+    '2': '<b>▲ Scan one QR code.</b> Valid for five minutes, or type the 6-digit SPAKE2 code. Both phones pin each other’s ECDSA P-256 key directly.',
+    '3': '<b>■ Lock your phone &amp; go.</b> Five unmodified coding agents are pre-staged on your existing plans. Watch the live browser or take over with one tap.'
+  };
+  var phone = document.getElementById('svg-phone');
+  var qr = document.getElementById('svg-qr');
+  var swarm = document.getElementById('svg-swarm');
+  var copy = document.getElementById('step-copy');
+  document.querySelector('.shapes-nav').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var s = b.dataset.step;
+    document.querySelectorAll('.shape-btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    copy.innerHTML = COPY[s];
+    phone.style.opacity = s === '1' ? '1' : '0.45';
+    qr.style.opacity = s === '2' ? '1' : '0.35';
+    swarm.style.opacity = s === '3' ? '1' : '0.4';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sminarium — Concept B: Tactile Hardware Object</title>
+<meta name="theme-color" content="#101215">
+<style>
+  :root {
+    --graphite: #101215;
+    --chassis: #181B20;
+    --bevel: #252932;
+    --edge: rgba(255, 255, 255, 0.13);
+    --led: #C8FF2E;
+    --led-dim: #394A14;
+    --amber: #FFB020;
+    --text: #F2F4F7;
+    --muted: #8C93A0;
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    background: radial-gradient(900px 520px at 50% -10%, #1F242D 0%, var(--graphite) 65%);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.48;
+  }
+
+  /* Minimal machined rail */
+  header {
+    border-bottom: 1px solid var(--edge);
+    background: rgba(16, 18, 21, 0.88);
+    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .bar {
+    max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -0.02em; }
+  .brand img { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--edge); }
+  .led-pill {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--led);
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px; border-radius: 6px; background: #141A09; border: 1px solid rgba(200,255,46,0.3);
+  }
+  .led-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--led); box-shadow: 0 0 8px var(--led); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  @media (min-width: 860px) { .wrap { padding: 0 32px; } }
+
+  /* Hero: physical phone sculpture centerpiece */
+  .hero { padding: 26px 0 40px; }
+  @media (min-width: 880px) { .hero { padding: 54px 0 60px; } }
+  .hero-grid { display: grid; gap: 30px; align-items: center; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 0.95fr 1.05fr; gap: 56px; } }
+
+  .spec-kicker { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  h1 {
+    font-size: clamp(2.25rem, 8.2vw, 4.1rem);
+    letter-spacing: -0.045em; line-height: 1.01; font-weight: 700; margin: 0 0 14px;
+  }
+  h1 span { color: var(--led); }
+  .lede { color: var(--muted); font-size: 1.02rem; max-width: 38ch; margin: 0 0 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .key-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 20px; border-radius: 10px;
+    background: var(--led); color: #0B0D06; text-decoration: none;
+    font-weight: 750; font-size: 0.94rem; letter-spacing: -0.01em;
+    border: 1px solid #E4FF80;
+    box-shadow: 0 3px 0 #5E7D0A, 0 8px 24px rgba(200,255,46,0.2);
+  }
+  .key-btn.dark {
+    background: linear-gradient(180deg, #252932 0%, #171A20 100%);
+    color: var(--text); border: 1px solid var(--edge);
+    box-shadow: 0 3px 0 #090A0D;
+  }
+
+  /* Machined Physical Device Unit */
+  .unit-stage { display: flex; flex-direction: column; align-items: center; }
+  .chassis {
+    width: 100%; max-width: 340px;
+    background: linear-gradient(180deg, #262A34 0%, #14171C 100%);
+    border-radius: 36px;
+    padding: 20px 14px 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 3px 0 0 #0D0F13, 0 24px 60px rgba(0,0,0,0.68);
+    position: relative;
+  }
+  .chassis::before {
+    content: ""; display: block; width: 54px; height: 4px; border-radius: 99px;
+    background: #0A0B0E; margin: -8px auto 12px;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .chassis::after {
+    content: ""; position: absolute; right: -4px; top: 88px; width: 4px; height: 46px;
+    border-radius: 0 3px 3px 0; background: #363C4A; border: 1px solid rgba(255,255,255,0.12); border-left: 0;
+  }
+  .oled {
+    background: #07080A;
+    border-radius: 22px;
+    padding: 18px 16px;
+    border: 1px solid rgba(0,0,0,0.9);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.9);
+    font-family: var(--mono);
+  }
+  .oled-top { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid #1C2026; }
+  .oled-top b { color: var(--led); }
+  .oled-hero { padding: 18px 0 14px; text-align: center; }
+  .oled-big { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.04em; color: var(--text); line-height: 1; font-family: var(--sans); }
+  .oled-big em { font-style: normal; color: var(--led); }
+  .oled-sub { font-size: 0.74rem; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .oled.is-sleep .oled-big em { color: var(--muted); }
+  .oled.is-sleep .led-pip { background: #2D323B; box-shadow: none; }
+
+  .pip-bank {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    padding: 12px 0; border-top: 1px solid #1C2026; border-bottom: 1px solid #1C2026;
+    text-align: center; font-size: 0.62rem; color: var(--muted);
+  }
+  .led-pip {
+    display: block; width: 10px; height: 10px; border-radius: 50%; margin: 0 auto 5px;
+    background: var(--led); box-shadow: 0 0 8px rgba(200,255,46,0.75);
+  }
+  .led-pip.warn { background: var(--amber); box-shadow: 0 0 8px rgba(255,176,32,0.75); }
+
+  /* Recessed Physical Toggle */
+  .hw-switch-row {
+    margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: #0D0F12; padding: 5px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hw-key {
+    padding: 10px 6px; border-radius: 8px; border: 0; font-family: var(--mono);
+    font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); background: transparent; cursor: pointer;
+  }
+  .hw-key[aria-pressed="true"] {
+    background: linear-gradient(180deg, #2D333E 0%, #1F232B 100%);
+    color: var(--led);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 2px 4px rgba(0,0,0,0.5);
+  }
+
+  /* Physical USB-C plug & braided cable */
+  .usb-plug {
+    width: 34px; height: 22px; background: linear-gradient(90deg, #2C313A, #1B1E24, #2C313A);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 0 0 6px 6px;
+    margin: -2px auto 0; position: relative;
+  }
+  .usb-led {
+    width: 10px; height: 3px; border-radius: 2px; background: var(--led);
+    box-shadow: 0 0 8px var(--led); margin: 9px auto 0;
+  }
+  .usb-cord { width: 6px; height: 28px; background: #22262E; margin: 0 auto; border-left: 1px solid #353B47; }
+
+  /* Machined Spec Dials */
+  .dials { border-top: 1px solid var(--edge); padding: 34px 0; background: #0C0E11; }
+  .dial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 760px) { .dial-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+  .dial {
+    background: linear-gradient(180deg, #191C22 0%, #121519 100%);
+    border: 1px solid var(--edge); border-radius: 14px; padding: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .dial b { display: block; font-size: 2rem; letter-spacing: -0.04em; color: var(--led); line-height: 1.05; }
+  .dial span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Recessed Agent Switches */
+  .bank-sec { border-top: 1px solid var(--edge); padding: 36px 0 46px; }
+  .bank-head { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .switch-bank { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .ag-switch {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border-radius: 10px;
+    background: linear-gradient(180deg, #1C2027 0%, #13161B 100%);
+    border: 1px solid var(--edge); color: var(--text); font-size: 0.88rem; font-weight: 600;
+  }
+  .ag-switch small { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); display: block; font-weight: 400; }
+  .ag-switch i { width: 8px; height: 8px; border-radius: 50%; background: var(--led); box-shadow: 0 0 7px var(--led); flex: none; }
+
+  footer { border-top: 1px solid var(--edge); padding: 20px 18px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  footer b { color: var(--led); }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../assets/icon-512.png" alt="">Sminarium</a>
+    <span class="led-pill"><span class="led-dot"></span>HOST ACTIVE</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="spec-kicker">MODEL: ANY SPARE ANDROID 11+ ARM64</div>
+      <h1>Your drawer phone is now <span>always on</span>.</h1>
+      <p class="lede">Plug it in, leave the screen dark, keep your subscriptions. Zero extra hardware, zero API billing, zero weekend setup.</p>
+      <div class="cta-row">
+        <a class="key-btn" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough">Get on Google Play</a>
+        <a class="key-btn dark" href="#specs">Hardware spec</a>
+      </div>
+    </div>
+
+    <div class="unit-stage">
+      <div class="chassis" aria-label="Interactive spare phone hardware unit">
+        <div class="oled" id="oled">
+          <div class="oled-top"><span>SMINARIUM OS</span><b id="oled-mode">LIVE · 0° CONFIG</b></div>
+          <div class="oled-hero">
+            <div class="oled-big" id="oled-big">$0 <em>BOX</em></div>
+            <div class="oled-sub" id="oled-sub">5 agents ready · direct mTLS 1.3</div>
+          </div>
+          <div class="pip-bank">
+            <div><span class="led-pip"></span>CLD</div>
+            <div><span class="led-pip"></span>CDX</div>
+            <div><span class="led-pip warn"></span>AGY</div>
+            <div><span class="led-pip"></span>PI</div>
+            <div><span class="led-pip"></span>VBE</div>
+          </div>
+          <div class="hw-switch-row" role="group" aria-label="Device mode">
+            <button class="hw-key" type="button" aria-pressed="false" data-mode="sleep">Asleep in drawer</button>
+            <button class="hw-key" type="button" aria-pressed="true" data-mode="on">Always-on swarm</button>
+          </div>
+        </div>
+      </div>
+      <div class="usb-plug"><div class="usb-led" id="usb-led"></div></div>
+      <div class="usb-cord"></div>
+    </div>
+  </div>
+</section>
+
+<section id="specs" class="dials">
+  <div class="wrap dial-grid">
+    <div class="dial"><b>$0</b><span>Extra computer</span></div>
+    <div class="dial"><b>60s</b><span>QR / 6-digit pair</span></div>
+    <div class="dial"><b>0</b><span>Config files</span></div>
+    <div class="dial"><b>100%</b><span>Your own plans</span></div>
+  </div>
+</section>
+
+<section class="bank-sec">
+  <div class="wrap">
+    <div class="bank-head">Pre-staged agent bay · unmodified binaries · your subscriptions</div>
+    <div class="switch-bank">
+      <div class="ag-switch"><div>Claude Code<small>Claude plan</small></div><i></i></div>
+      <div class="ag-switch"><div>Codex<small>ChatGPT plan</small></div><i></i></div>
+      <div class="ag-switch"><div>Antigravity<small>Google account</small></div><i></i></div>
+      <div class="ag-switch"><div>Pi<small>ChatGPT plan</small></div><i></i></div>
+      <div class="ag-switch"><div>Mistral Vibe<small>Mistral account</small></div><i></i></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>CONCEPT B · SEED 1fc771173027</b> · TACTILE HARDWARE</span>
+    <span>© 2026 Vulcanus Holdings, Inc. · info@vulcanusholdings.com · Zero external requests</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var oled = document.getElementById('oled');
+  var mode = document.getElementById('oled-mode');
+  var big = document.getElementById('oled-big');
+  var sub = document.getElementById('oled-sub');
+  var led = document.getElementById('usb-led');
+  document.querySelector('.hw-switch-row').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.hw-key').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (b.dataset.mode === 'sleep') {
+      oled.classList.add('is-sleep');
+      mode.textContent = 'IDLE · DRAWER';
+      big.innerHTML = '0% <em>USED</em>';
+      sub.textContent = 'Old phone gathering dust';
+      led.style.background = '#394A14';
+      led.style.boxShadow = 'none';
+    } else {
+      oled.classList.remove('is-sleep');
+      mode.textContent = 'LIVE · 0° CONFIG';
+      big.innerHTML = '$0 <em>BOX</em>';
+      sub.textContent = '5 agents ready · direct mTLS 1.3';
+      led.style.background = '#C8FF2E';
+      led.style.boxShadow = '0 0 8px #C8FF2E';
+    }
+  });
+})();
+</script>
+</body>
+</html>
