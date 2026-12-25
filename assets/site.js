@@ -201,4 +201,58 @@
       });
     });
   }
+
+  // Persistent section scrollspy for mobile jump bar & desktop header nav
+  var jumpBar = document.querySelector('.jump-bar');
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.jump-in a[href^="#"], .site-head .nav a[href^="#"]')
+  );
+  if (navLinks.length) {
+    var sectionIds = [];
+    navLinks.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && sectionIds.indexOf(id) === -1) sectionIds.push(id);
+    });
+    var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    sections.sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+    var activeId = '';
+    var setActive = function (id) {
+      if (id === activeId) return;
+      activeId = id;
+      navLinks.forEach(function (a) {
+        var match = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-active', match);
+        if (match && jumpBar && jumpBar.contains(a) && jumpBar.offsetParent !== null) {
+          var left = a.offsetLeft - (jumpBar.clientWidth - a.offsetWidth) / 2;
+          if (jumpBar.scrollTo) jumpBar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          else jumpBar.scrollLeft = Math.max(0, left);
+        }
+      });
+    };
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var cutoff = window.innerWidth < 820 ? 150 : 120;
+      var current = sections.length ? sections[0].id : '';
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= cutoff) current = sections[i].id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && sections.length) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
+    };
+    if (sections.length) {
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    }
+  }
 })();
