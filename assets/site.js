@@ -22,7 +22,7 @@
       setCard(c, c.dataset.state !== 'new');
     });
     if (flipAllBtn) {
-      var allNew = false;
+      var allNew = true;
       flipAllBtn.addEventListener('click', function () {
         allNew = !allNew;
         flipGrid.querySelectorAll('.flip-card').forEach(function (c) { setCard(c, allNew); });
