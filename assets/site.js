@@ -6,28 +6,36 @@
   var flipGrid = document.getElementById('flip-grid');
   var flipAllBtn = document.getElementById('flip-all');
   if (flipGrid) {
+    var cards = Array.prototype.slice.call(flipGrid.querySelectorAll('.flip-card'));
     var setCard = function (el, toNew) {
       el.dataset.state = toNew ? 'new' : 'old';
       el.classList.toggle('is-new', toNew);
+      el.setAttribute('aria-pressed', toNew ? 'true' : 'false');
       var pill = el.querySelector('.flip-pill');
       var title = el.querySelector('.flip-title');
       var sub = el.querySelector('.flip-sub');
-      if (pill) pill.textContent = toNew ? 'Sminarium ✓' : 'Usual way · Flip →';
+      if (pill) pill.textContent = toNew ? 'Sminarium ✓ ↻' : 'Usual way ↻';
       if (title) title.textContent = toNew ? el.dataset.newT : el.dataset.oldT;
       if (sub) sub.textContent = toNew ? el.dataset.newS : el.dataset.oldS;
+    };
+    var syncFlipAll = function () {
+      if (!flipAllBtn) return;
+      var allOld = cards.every(function (c) { return c.dataset.state === 'old'; });
+      flipAllBtn.textContent = allOld ? 'Show Sminarium' : 'Show usual way';
     };
     flipGrid.addEventListener('click', function (e) {
       var c = e.target.closest('.flip-card');
       if (!c) return;
       setCard(c, c.dataset.state !== 'new');
+      syncFlipAll();
     });
     if (flipAllBtn) {
-      var allNew = true;
       flipAllBtn.addEventListener('click', function () {
-        allNew = !allNew;
-        flipGrid.querySelectorAll('.flip-card').forEach(function (c) { setCard(c, allNew); });
-        flipAllBtn.textContent = allNew ? 'Show usual way' : 'Show Sminarium';
+        var allOld = cards.every(function (c) { return c.dataset.state === 'old'; });
+        cards.forEach(function (c) { setCard(c, allOld); });
+        syncFlipAll();
       });
+      syncFlipAll();
     }
   }
 

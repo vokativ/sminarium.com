@@ -70,7 +70,7 @@ code { background: rgba(14, 26, 24, 0.08); padding: 0.1em 0.35em; border-radius:
 }
 .brand:hover { color: var(--accent); }
 .brand img { width: 26px; height: 26px; border: 1.5px solid var(--accent); border-radius: 5px; }
-.nav { display: flex; align-items: center; gap: 4px; }
+.nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .nav a.nlink {
   display: none; text-decoration: none; color: var(--hero-muted);
   font-family: var(--mono); font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
@@ -80,6 +80,20 @@ code { background: rgba(14, 26, 24, 0.08); padding: 0.1em 0.35em; border-radius:
 .nav a.nlink[aria-current="page"], .nav a.nlink.is-active { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .nav a.nlink.keep-sm { display: inline-block; }
 @media (min-width: 820px) { .nav a.nlink { display: inline-block; } }
+@media (max-width: 440px) {
+  .site-head .wrap { gap: 6px; padding: 0 12px; }
+  .brand { font-size: 0.84rem; gap: 7px; letter-spacing: 0.01em; }
+  .brand img { width: 22px; height: 22px; }
+  .nav { gap: 2px; }
+  .nav a.nlink { font-size: 0.68rem; padding: 6px 5px; letter-spacing: 0.02em; }
+  .play-btn.sm { padding: 5px 8px 5px 6px; gap: 5px; margin-left: 2px; min-height: 34px; }
+  .play-btn.sm .tri { width: 13px; height: 15px; }
+  .play-btn.sm strong { font-size: 0.68rem; }
+}
+@media (max-width: 345px) {
+  .brand { font-size: 0.76rem; gap: 5px; }
+  .nav a.nlink { font-size: 0.64rem; padding: 6px 4px; }
+}
 
 /* Google Play Button (styled to match Spruce & Apricot poster) */
 .play-btn, .band-dark .play-btn {
@@ -217,7 +231,7 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
   text-align: left; width: 100%; cursor: pointer;
   border: 2px solid var(--line); padding: 20px 18px;
   background: var(--surface); color: var(--ink);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
   min-height: 146px; transition: background 0.16s ease, transform 0.14s ease;
   box-shadow: 4px 4px 0 var(--line);
 }
@@ -252,7 +266,7 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
 
 /* Interactive Flow Demo */
 .demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: stretch; }
-@media (min-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); align-items: center; } }
+@media (min-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); align-items: stretch; } }
 .dev {
   min-width: 0; max-width: 100%; overflow: hidden;
   border: 2px solid var(--accent); background: var(--hero-deep); color: var(--hero-ink);
@@ -263,12 +277,10 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
   padding: 10px 14px; border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
   font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--accent);
 }
-.dev-body { min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 270px; }
+.dev-body { flex: 1; min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 270px; }
 .chip-row {
-  min-width: 0; max-width: 100%; display: flex; gap: 6px;
-  overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: 6px;
 }
-.chip-row::-webkit-scrollbar { display: none; }
 .chip {
   flex: none; border: 1.5px solid rgba(255, 255, 255, 0.3); background: transparent; color: var(--hero-ink);
   font-family: var(--mono); font-size: 0.74rem; font-weight: 700; padding: 6px 10px; cursor: pointer;
@@ -291,7 +303,7 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
   font-family: var(--mono); font-size: 0.78rem; padding: 8px 10px;
   border-left: 4px solid var(--accent); background: rgba(255, 255, 255, 0.08);
 }
-.link-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 0; }
+.link-col { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; gap: 4px; padding: 8px 0; }
 .link-h { display: none; width: 100%; max-width: 160px; height: 64px; }
 .link-v { display: block; width: 52px; height: 48px; }
 @media (min-width: 900px) { .link-h { display: block; } .link-v { display: none; } .link-col { padding: 0 8px; } }
@@ -317,15 +329,13 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
 
 /* 5 Agents Tabs */
 .agent-tabs {
-  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px;
 }
-.agent-tabs::-webkit-scrollbar { display: none; }
 .ag-tab {
-  flex: none; text-align: left; min-width: 142px; cursor: pointer;
-  border: 2px solid var(--line); background: var(--surface); color: var(--ink); padding: 11px 14px;
+  flex: 1 1 135px; text-align: left; min-width: 0; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink); padding: 11px 13px;
 }
-@media (min-width: 820px) { .ag-tab { flex: 1; min-width: 0; } }
+@media (min-width: 820px) { .ag-tab { flex: 1 1 0; padding: 11px 14px; } }
 .ag-tab[aria-pressed="true"] { background: var(--hero); color: var(--hero-ink); box-shadow: 3px 3px 0 var(--accent); }
 .ag-tab b { display: block; font-family: var(--heavy); text-transform: uppercase; font-size: 0.95rem; }
 .ag-tab small { display: block; font-family: var(--mono); font-size: 0.7rem; opacity: 0.82; margin-top: 2px; }
@@ -409,8 +419,9 @@ section.band { padding: 48px 0; border-bottom: 2px solid var(--line); scroll-mar
   font-family: var(--heavy); font-weight: 900; text-transform: uppercase;
   font-size: clamp(1.18rem, 3.2vw, 1.5rem); letter-spacing: -0.01em;
   margin: 2.2em 0 0.65em; padding-top: 0.75em; border-top: 2px solid var(--line); color: var(--ink);
+  scroll-margin-top: 76px;
 }
-.doc h3 { margin-top: 1.5em; }
+.doc h3 { margin-top: 1.5em; scroll-margin-top: 76px; }
 .doc p, .doc li { color: var(--ink); }
 .doc li { margin-bottom: 0.45em; }
 .doc a { color: var(--link); font-weight: 600; }

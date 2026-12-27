@@ -46,7 +46,7 @@
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <span class="eyebrow">● Available on Google Play</span>
+      <span class="eyebrow">● Available on Google Play · Android 11+</span>
       <h1 id="hero-title">
         Old phone.
         <span class="hl">Your plan.</span>
@@ -117,31 +117,31 @@
         <button class="flip-all" id="flip-all" type="button">Show usual way</button>
       </div>
       <div class="flip-grid" id="flip-grid">
-        <button class="flip-card is-new" type="button" data-state="new"
+        <button class="flip-card is-new" type="button" data-state="new" aria-pressed="true"
           data-old-t="Buy a mini PC or extra computer" data-old-s="More hardware to buy, plug in, and keep updated on a desk."
           data-new-t="Use the spare phone in your drawer" data-new-s="An old phone or tablet already has everything it needs. Leave it plugged in with the screen off.">
-          <div class="flip-top"><span class="flip-num">01</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div class="flip-top"><span class="flip-num">01</span><span class="flip-pill">Sminarium ✓ ↻</span></div>
           <div><div class="flip-title">Use the spare phone in your drawer</div><div class="flip-sub">An old phone or tablet already has everything it needs. Leave it plugged in with the screen off.</div></div>
         </button>
 
-        <button class="flip-card is-new" type="button" data-state="new"
+        <button class="flip-card is-new" type="button" data-state="new" aria-pressed="true"
           data-old-t="Pay extra API fees every month" data-old-s="Tracking separate keys and watching usage bills add up on top of your chat plan."
           data-new-t="Sign in with the plans you pay for" data-new-s="Use your existing ChatGPT, Claude, Google, or Mistral account right from your phone.">
-          <div class="flip-top"><span class="flip-num">02</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div class="flip-top"><span class="flip-num">02</span><span class="flip-pill">Sminarium ✓ ↻</span></div>
           <div><div class="flip-title">Sign in with the plans you pay for</div><div class="flip-sub">Use your existing ChatGPT, Claude, Google, or Mistral account right from your phone.</div></div>
         </button>
 
-        <button class="flip-card is-new" type="button" data-state="new"
+        <button class="flip-card is-new" type="button" data-state="new" aria-pressed="true"
           data-old-t="Spend a weekend setting up remote access" data-old-s="Port settings, command lines, and tricky installs before you send a single task."
           data-new-t="Quick QR pair-up, ready to go" data-new-s="Scan one code to connect your phones. Security and everyday tools come built right in.">
-          <div class="flip-top"><span class="flip-num">03</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div class="flip-top"><span class="flip-num">03</span><span class="flip-pill">Sminarium ✓ ↻</span></div>
           <div><div class="flip-title">Quick QR pair-up, ready to go</div><div class="flip-sub">Scan one code to connect your phones. Security and everyday tools come built right in.</div></div>
         </button>
 
-        <button class="flip-card is-new" type="button" data-state="new"
+        <button class="flip-card is-new" type="button" data-state="new" aria-pressed="true"
           data-old-t="Stay tied to a laptop or tiny terminal" data-old-s="Pinching and zooming a desktop screen whenever an agent needs a quick answer."
           data-new-t="Send it, lock your phone, live your day" data-new-s="Made for your phone: clear task groups, file previews, and easy one-tap replies.">
-          <div class="flip-top"><span class="flip-num">04</span><span class="flip-pill">Sminarium ✓</span></div>
+          <div class="flip-top"><span class="flip-num">04</span><span class="flip-pill">Sminarium ✓ ↻</span></div>
           <div><div class="flip-title">Send it, lock your phone, live your day</div><div class="flip-sub">Made for your phone: clear task groups, file previews, and easy one-tap replies.</div></div>
         </button>
       </div>
@@ -155,9 +155,9 @@
       <h2 id="how-title">One app, two phones, four quick steps</h2>
       <p class="sec-lede">Install Sminarium on both devices. Everything comes set up with sensible defaults so you can get going right away.</p>
       <ol class="steps">
-        <li class="step"><span class="step-no">1</span><h3>Plug in your spare phone</h3><p>Connect it to home Wi-Fi, turn on Always on, and pick only the agents you want to use.</p></li>
+        <li class="step"><span class="step-no">1</span><h3>Plug in your spare phone</h3><p>Connect it to home Wi-Fi, switch on <b>Always on</b> in the app, and pick only the agents you want to use.</p></li>
         <li class="step"><span class="step-no">2</span><h3>Pair in about a minute</h3><p>Scan the one-time QR code, or type the 6-digit code. From then on your two phones talk directly.</p></li>
-        <li class="step"><span class="step-no">3</span><h3>Sign in to your plans</h3><p>Each agent opens its maker’s own sign-in page on your phone. Your login stays on your spare device.</p></li>
+        <li class="step"><span class="step-no">3</span><h3>Sign in to your plans</h3><p>Each agent opens its maker’s own sign-in page in your browser, and saves your login only on your spare device.</p></li>
         <li class="step"><span class="step-no">4</span><h3>Send a task &amp; walk away</h3><p>Type what you need and put your phone away. Come back to a reply, ready files, or a question waiting for you.</p></li>
       </ol>
     </div>
@@ -280,13 +280,13 @@
             <li><span class="mk y" aria-hidden="true">✓</span><span>Quick pairing by QR code or 6-digit code, at home and away through Tailscale.</span></li>
             <li><span class="mk y" aria-hidden="true">✓</span><span>Multi-turn chats, several tasks running at once, live browser takeover, and file previews.</span></li>
             <li><span class="mk y" aria-hidden="true">✓</span><span>Built-in tool self-tests passing on physical phones and tablets.</span></li>
+            <li><span class="mk y" aria-hidden="true">✓</span><span>Sminarium’s own source code, <a href="https://github.com/vokativ/sminarium">open source on GitHub</a> under AGPL-3.0.</span></li>
           </ul>
         </div>
         <div>
           <h3 class="st-head">Still to come</h3>
           <ul class="st-list">
             <li><span class="mk s" aria-hidden="true">…</span><span>Wider multi-day testing across more phone brands.</span></li>
-            <li><span class="mk s" aria-hidden="true">…</span><span>Sminarium’s own source code, planned as open source under AGPL-3.0.</span></li>
             <li><span class="mk s" aria-hidden="true">…</span><span>An iPhone app for the phone you carry: not built yet.</span></li>
           </ul>
         </div>
@@ -307,7 +307,8 @@
         <details><summary>Can I use it away from home?</summary><p>Yes, through your own Tailscale network (a separate, optional app by Tailscale Inc.). At home, your two devices connect straight over Wi-Fi.</p></details>
         <details><summary>How many tasks can run at once?</summary><p>The spare device suggests a number based on its memory: three with 7 GB or more, two from 3.5 to 7 GB, and one below that. Extra tasks wait in line instead of failing.</p></details>
         <details><summary>How big is the download?</summary><p>On the phone you carry, only the app installs. On the spare device, the built-in tools and the agents you pick download together after you choose its role—several hundred megabytes, depending on which agents you select.</p></details>
-        <details><summary>Is it open source?</summary><p>The open-source tools it ships are listed on the <a href="/source/">source code offer</a> page with their licences and source addresses. Sminarium’s own code is planned under AGPL-3.0; that release is not done yet.</p></details>
+        <details><summary>Does it ask to ignore battery optimisation?</summary><p>No. It runs as a foreground service with a visible notification while Always on is switched on or a task is running, and holds a wake lock only while a task runs. If your phone’s maker limits background apps, the app points you to its own settings page so you can choose.</p></details>
+        <details><summary>Is it open source?</summary><p>Yes. Sminarium’s own code is <a href="https://github.com/vokativ/sminarium">on GitHub</a> under AGPL-3.0. The open-source tools it ships are listed on the <a href="/source/">source code offer</a> page with their licences and source addresses.</p></details>
       </div>
     </div>
   </section>
@@ -340,6 +341,7 @@
     <nav aria-label="Footer">
       <a href="/privacy/">Privacy policy</a>
       <a href="/source/">Source code offer</a>
+      <a href="https://github.com/vokativ/sminarium">GitHub</a>
     </nav>
   </div>
 </footer>
