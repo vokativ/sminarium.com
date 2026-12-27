@@ -1,6 +1,6 @@
 {
  "recipe_commit": "e71e4cd408f82f53ff0063be22745f6495357f60",
- "count": 87,
+ "count": 88,
  "components": [
   {
    "name": "attr",
@@ -729,6 +729,15 @@
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/sed/sed-4.10.tar.xz",
    "sha256": "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7",
+   "patches": 0
+  },
+  {
+   "name": "Sminarium (this app)",
+   "version": "1.2",
+   "licence": "AGPL-3.0-only WITH AdditionRef-Play-library-exception",
+   "kind": "app",
+   "source": "https://github.com/vokativ/sminarium/tree/v1.2",
+   "sha256": null,
    "patches": 0
   },
   {

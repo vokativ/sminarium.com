@@ -9,13 +9,16 @@ import html, json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rec = json.loads(pathlib.Path(sys.argv[1]).read_text())
 commit = rec["recipe_commit"]
+APP_VERSION = "1.2"   # the version on Google Play; its tag in the public repository is v<version>. Change it with each release.
+APP_SOURCE = f"https://github.com/vokativ/sminarium/tree/v{APP_VERSION}"
 comps = []
 for c in rec["components"]:
     o = c.get("offer")
     if not o:
         continue
-    comps.append({"name": c["name"], "version": c.get("version") or "", "licence": c.get("licence") or "",
-                  "kind": c["kind"], "source": o.get("url"), "sha256": o.get("sha256"),
+    app = c["kind"] == "app"   # Sminarium's own code: the app's record names no address for it
+    comps.append({"name": c["name"], "version": APP_VERSION if app else c.get("version") or "", "licence": c.get("licence") or "",
+                  "kind": c["kind"], "source": APP_SOURCE if app else o.get("url"), "sha256": o.get("sha256"),
                   "patches": len(o.get("patches") or [])})
 comps.sort(key=lambda x: (x["name"].lower(), x["version"]))
 KIND = {"termux-package": "Termux", "alpine-package": "Alpine", "python-dist": "Python", "python-wheel": "Python", "vibe-runtime": "Mistral Vibe runtime"}
