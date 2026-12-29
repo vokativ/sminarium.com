@@ -1,5 +1,5 @@
 {
- "recipe_commit": "e71e4cd408f82f53ff0063be22745f6495357f60",
+ "recipe_commit": "9caba6fcac08cbad4eed0d3a66902632a66fb37a",
  "count": 88,
  "components": [
   {
@@ -31,11 +31,11 @@
   },
   {
    "name": "ca-certificates",
-   "version": "1:2026.09.25",
+   "version": "1:2026.12.03",
    "licence": "MPL-2.0",
    "kind": "termux-package",
    "source": null,
-   "sha256": "a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505",
+   "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
    "patches": 0
   },
   {
@@ -49,16 +49,16 @@
   },
   {
    "name": "certifi",
-   "version": "2026.7.22",
+   "version": "2026.11.20",
    "licence": "MPL-2.0",
    "kind": "python-dist",
-   "source": "https://pypi.org/project/certifi/2026.7.22/",
+   "source": "https://pypi.org/project/certifi/2026.11.20/",
    "sha256": null,
    "patches": 0
   },
   {
    "name": "coreutils",
-   "version": "9.12",
+   "version": "9.12-1",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/coreutils/coreutils-9.12.tar.xz",
@@ -85,11 +85,11 @@
   },
   {
    "name": "ffmpeg",
-   "version": "9.0.2",
+   "version": "9.1-6",
    "licence": "GPL-3.0",
    "kind": "termux-package",
-   "source": "https://www.ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
-   "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+   "source": "https://www.ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+   "sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
    "patches": 0
   },
   {
@@ -112,10 +112,10 @@
   },
   {
    "name": "fpdf2",
-   "version": "2.8.9",
+   "version": "2.9.0",
    "licence": "LGPL-3.0-only",
    "kind": "python-dist",
-   "source": "https://pypi.org/project/fpdf2/2.8.9/",
+   "source": "https://pypi.org/project/fpdf2/2.9.0/",
    "sha256": null,
    "patches": 0
   },
@@ -130,29 +130,29 @@
   },
   {
    "name": "fribidi",
-   "version": "1.0.17",
+   "version": "1.0.18",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
-   "source": "https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz",
-   "sha256": "6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2",
+   "source": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+   "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
    "patches": 0
   },
   {
    "name": "game-music-emu",
-   "version": "0.6.5",
+   "version": "0.6.6",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": "https://github.com/libgme/game-music-emu/releases/download/0.6.5/libgme-0.6.5-src.tar.gz",
-   "sha256": "a133f19278222136ba0d8c27b64a07987ba05fec9d2e6d293ccd8cabdd97ddbb",
+   "source": "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.6.tar.gz",
+   "sha256": "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d",
    "patches": 0
   },
   {
    "name": "gawk",
-   "version": "5.4.1",
+   "version": "5.4.2",
    "licence": "GPL-3.0",
    "kind": "termux-package",
-   "source": "https://mirrors.kernel.org/gnu/gawk/gawk-5.4.1.tar.xz",
-   "sha256": "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37",
+   "source": "https://mirrors.kernel.org/gnu/gawk/gawk-5.4.2.tar.xz",
+   "sha256": "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a",
    "patches": 0
   },
   {
@@ -175,7 +175,7 @@
   },
   {
    "name": "gdk-pixbuf",
-   "version": "2.44.8",
+   "version": "2.44.8-1",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": null,
@@ -184,29 +184,29 @@
   },
   {
    "name": "ghostscript",
-   "version": "10.08.0",
+   "version": "10.08.1",
    "licence": "AGPL-3.0-or-later",
    "kind": "termux-package",
-   "source": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostpdl-10.08.0.tar.gz",
-   "sha256": "605821a16ddbc159d8f6ccd961e0b96e6fee5af28048ea3b3ceaa1927237bdd6",
+   "source": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.gz",
+   "sha256": "f90074d56cd9dd7577b3b9e23116f238b8fcc33b4fb8f6b077e8d135052e716c",
    "patches": 6
   },
   {
    "name": "git",
-   "version": "2.56.0",
+   "version": "2.98.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://mirrors.kernel.org/pub/software/scm/git/git-2.56.0.tar.xz",
-   "sha256": "26c56c296b38c0695b26fa95f475f1d01704d2d38e73465ca30b0b2f5dc789d3",
+   "source": "https://mirrors.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz",
+   "sha256": "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725",
    "patches": 0
   },
   {
    "name": "glib",
-   "version": "2.90.1",
+   "version": "2.90.3",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": null,
-   "sha256": "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396",
+   "sha256": "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
    "patches": 0
   },
   {
@@ -220,11 +220,11 @@
   },
   {
    "name": "gpgme",
-   "version": "2.2.0",
+   "version": "2.3.1",
    "licence": "GPL-2.0, LGPL-2.1, MIT",
    "kind": "termux-package",
-   "source": "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.2.0.tar.bz2",
-   "sha256": "7160e80e84dafd00d956c84891c533bb7ab16a6a54fbe1574b2f3acf0496977b",
+   "source": "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2",
+   "sha256": "2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434",
    "patches": 0
   },
   {
@@ -238,11 +238,11 @@
   },
   {
    "name": "graphviz",
-   "version": "16.1.0",
+   "version": "16.1.3",
    "licence": "EPL-2.0",
    "kind": "termux-package",
-   "source": "https://gitlab.com/graphviz/graphviz/-/archive/16.1.0/graphviz-16.1.0.tar.gz",
-   "sha256": "1e028b2b3e84e946c1d3e8c47590f8f0741bba1041fe6eff36eee87e598ea249",
+   "source": "https://gitlab.com/graphviz/graphviz/-/archive/16.1.3/graphviz-16.1.3.tar.gz",
+   "sha256": "4e80e21cd5e7a5169b83bfcd27fe1ee6c3967e13faa24735ccbf8131bdd4a07b",
    "patches": 0
   },
   {
@@ -292,11 +292,11 @@
   },
   {
    "name": "libbluray",
-   "version": "1.5.1",
+   "version": "1.5.2",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": "https://code.videolan.org/videolan/libbluray/-/archive/1.5.1/libbluray-1.5.1.tar.gz",
-   "sha256": "ee46f99adc591d18a9485b404cb04be6ba6fcde5bd45590ea94d0c1432d448c9",
+   "source": "https://code.videolan.org/videolan/libbluray/-/archive/1.5.2/libbluray-1.5.2.tar.gz",
+   "sha256": "71e9deaf29a208256ba70429fff003b37560a1d55f0ff5e6304573b239f13408",
    "patches": 0
   },
   {
@@ -322,8 +322,8 @@
    "version": "7.0.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://code.videolan.org/videolan/libdvdnav/-/archive/7.0.0/libdvdnav-7.0.0.tar.gz",
-   "sha256": "15d28086937647a95c3d6b083f0a86678cd4dd428914e319c64adf52cadec786",
+   "source": "https://downloads.videolan.org/pub/videolan/libdvdnav/7.0.0/libdvdnav-7.0.0.tar.xz",
+   "sha256": "a2a18f5ad36d133c74bf9106b6445806fa253b09141a46392550394b647b221e",
    "patches": 0
   },
   {
@@ -331,8 +331,8 @@
    "version": "7.1.1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://code.videolan.org/videolan/libdvdread/-/archive/7.1.1/libdvdread-7.1.1.tar.gz",
-   "sha256": "01a690d1b442dfbbf66e5bbe58604ddc42d5aba4334b7c9680d9d4dbd116c74d",
+   "source": "https://downloads.videolan.org/pub/videolan/libdvdread/7.1.1/libdvdread-7.1.1.tar.xz",
+   "sha256": "a0d47876548bec806774bbf8dbf20bb19ba139464383156b32eb8e59915b90a9",
    "patches": 0
   },
   {
@@ -355,11 +355,11 @@
   },
   {
    "name": "libgcrypt",
-   "version": "1.12.4",
+   "version": "1.12.5",
    "licence": "GPL-2.0, LGPL-2.1, BSD 3-Clause, MIT, Public Domain",
    "kind": "termux-package",
-   "source": "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2",
-   "sha256": "d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e",
+   "source": "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2",
+   "sha256": "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd",
    "patches": 0
   },
   {
@@ -400,20 +400,20 @@
   },
   {
    "name": "libheif",
-   "version": "1.23.6",
+   "version": "1.23.7-1",
    "licence": "LGPL-3.0, MIT",
    "kind": "termux-package",
-   "source": "https://github.com/strukturag/libheif/releases/download/v1.23.6/libheif-1.23.6.tar.gz",
-   "sha256": "4484346dc5995319dbc11e3a1c35d0a2ec46511ce370900869337fd2c7033125",
+   "source": "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz",
+   "sha256": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475",
    "patches": 0
   },
   {
    "name": "libiconv",
-   "version": "1.19",
+   "version": "1.19.1",
    "licence": "LGPL-2.1, GPL-3.0",
    "kind": "termux-package",
-   "source": "https://mirrors.kernel.org/gnu/libiconv/libiconv-1.19.tar.gz",
-   "sha256": "88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6",
+   "source": "https://mirrors.kernel.org/gnu/libiconv/libiconv-1.19.1.tar.gz",
+   "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
    "patches": 0
   },
   {
@@ -463,11 +463,11 @@
   },
   {
    "name": "liblzma",
-   "version": "5.8.4",
+   "version": "5.8.5",
    "licence": "LGPL-2.1, GPL-2.0, GPL-3.0",
    "kind": "termux-package",
-   "source": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
-   "sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+   "source": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz",
+   "sha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
    "patches": 0
   },
   {
@@ -481,11 +481,11 @@
   },
   {
    "name": "libmp3lame",
-   "version": "4.0-1",
+   "version": "4.1",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
-   "source": "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz",
-   "sha256": "3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb",
+   "source": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
+   "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11",
    "patches": 0
   },
   {
@@ -508,47 +508,47 @@
   },
   {
    "name": "libnspr",
-   "version": "4.40",
+   "version": "4.41",
    "licence": "MPL-2.0",
    "kind": "termux-package",
-   "source": "https://archive.mozilla.org/pub/nspr/releases/v4.40/src/nspr-4.40.tar.gz",
-   "sha256": "c0c1884c627f3db7a783f7c7314c695226b2043696791d15519e7e0578c19bdc",
+   "source": "https://archive.mozilla.org/pub/nspr/releases/v4.41/src/nspr-4.41.tar.gz",
+   "sha256": "c562b8ddfe93704b7dc077be013f01448fdc6c124b1821c0f10471a71cb2e9e6",
    "patches": 0
   },
   {
    "name": "libnss",
-   "version": "3.131",
+   "version": "3.135",
    "licence": "MPL-2.0",
    "kind": "termux-package",
    "source": null,
-   "sha256": "ca0005bc77e9255d9942103e6f9756cfe311a3df72afa99860709e386eb3c167",
+   "sha256": "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819",
    "patches": 0
   },
   {
    "name": "libplacebo",
-   "version": "7.360.1",
+   "version": "7.387.0",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": "https://code.videolan.org/videolan/libplacebo/-/archive/v7.360.1/libplacebo-v7.360.1.tar.gz",
-   "sha256": "14c0a99f4b01557ec9826ce6b1d52f6de21be274ba03fd5aab7307f18766dc39",
+   "source": "https://github.com/haasn/libplacebo/archive/refs/tags/v7.387.0.tar.gz",
+   "sha256": "f9e62d3774a9c4cfd198ec3abaa88294aaade2e31c04d5ab02bcf4abc98b1df5",
    "patches": 0
   },
   {
    "name": "libraw",
-   "version": "0.22.2-1",
+   "version": "0.22.3",
    "licence": "CDDL-1.0, LGPL-2.1",
    "kind": "termux-package",
-   "source": "https://www.libraw.org/data/LibRaw-0.22.2.tar.gz",
-   "sha256": "de86b035655accff8d4010f1a221fdf50d353cb7b1422ba26f14a0db92612cfa",
+   "source": "https://www.libraw.org/data/LibRaw-0.22.3.tar.gz",
+   "sha256": "789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4",
    "patches": 0
   },
   {
    "name": "librsvg",
-   "version": "2.63.2",
+   "version": "2.63.5",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": null,
-   "sha256": "852b18e1a00b8605528825a27dc7748bff2a5dd254028f59dc22a34ea57e81b6",
+   "sha256": "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d",
    "patches": 0
   },
   {
@@ -571,16 +571,16 @@
   },
   {
    "name": "libsrt",
-   "version": "1.5.7",
+   "version": "1.5.7-1",
    "licence": "MPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz",
-   "sha256": "fee6aee6b4933f01ba8b7e18d5d9e4896ad604053fdad2ac55df4a4f1561f30a",
+   "sha256": "017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b",
    "patches": 0
   },
   {
    "name": "libssh",
-   "version": "0.12.2",
+   "version": "0.12.2-1",
    "licence": "LGPL-2.1, BSD 2-Clause",
    "kind": "termux-package",
    "source": null,
@@ -601,17 +601,17 @@
    "version": "1.2.0",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": "https://code.videolan.org/videolan/libudfread/-/archive/1.2.0/libudfread-1.2.0.tar.gz",
-   "sha256": "adcce1190925f9d35a477757c5e3f0e221315d14d3d45b4ae62540ea0925f877",
+   "source": "https://downloads.videolan.org/pub/videolan/libudfread/libudfread-1.2.0.tar.xz",
+   "sha256": "bb477cbd4cfbfc7787d9d05b71ee5e70430f5cfebf1297497f7e83547958050f",
    "patches": 0
   },
   {
    "name": "libunistring",
-   "version": "1.4.2",
+   "version": "1.5",
    "licence": "LGPL-3.0, GPL-2.0",
    "kind": "termux-package",
-   "source": "https://mirrors.kernel.org/gnu/libunistring/libunistring-1.4.2.tar.xz",
-   "sha256": "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+   "source": "https://mirrors.kernel.org/gnu/libunistring/libunistring-1.5.tar.xz",
+   "sha256": "fe89007a8a414ae4790b816b86859e877d3ab135db3c37f06541ff7e85ac344b",
    "patches": 0
   },
   {
@@ -643,11 +643,11 @@
   },
   {
    "name": "libx265",
-   "version": "4.3",
+   "version": "4.4",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz",
-   "sha256": "83c53e4c8bbb8f1e33ed59e10a7d621d1d7801ca853910c3eb41f038b8ffb121",
+   "source": "https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz",
+   "sha256": "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee",
    "patches": 0
   },
   {
@@ -670,38 +670,38 @@
   },
   {
    "name": "pandoc",
-   "version": "3.12.1",
+   "version": "3.15",
    "licence": "GPL-2.0-or-later",
    "kind": "termux-package",
-   "source": "https://hackage.haskell.org/package/pandoc-cli-3.12.1/pandoc-cli-3.12.1.tar.gz",
-   "sha256": "0afd84326ea1bd1a6c08d903b8dd7eb021c97f1d9a2ce256cc294a2703b2121b",
+   "source": "https://hackage.haskell.org/package/pandoc-cli-3.15/pandoc-cli-3.15.tar.gz",
+   "sha256": "ba9de6dbed52550dd270471f924d9b99d68cdefa7b7b3b563a03d65357d98c15",
    "patches": 0
   },
   {
    "name": "pango",
-   "version": "1.58.2",
+   "version": "1.59.0",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": null,
-   "sha256": "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a",
+   "sha256": "83e24a8cb7fa42c7a679789bd9793179c9f1777524f25e301b77efd7d1f2bbc0",
    "patches": 0
   },
   {
    "name": "patch",
-   "version": "2.8-1",
+   "version": "2.8.1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://mirrors.kernel.org/gnu/patch/patch-2.8.tar.xz",
-   "sha256": "f87cee69eec2b4fcbf60a396b030ad6aa3415f192aa5f7ee84cad5e11f7f5ae3",
+   "source": "https://mirrors.kernel.org/gnu/patch/patch-2.8.1.tar.xz",
+   "sha256": "3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17",
    "patches": 0
   },
   {
    "name": "poppler",
-   "version": "26.02.0-1",
+   "version": "26.11.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://poppler.freedesktop.org/poppler-26.02.0.tar.xz",
-   "sha256": "dded8621f7b2f695c91063aab1558691c8418374cd583501e89ed39487e7ab77",
+   "source": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
+   "sha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb",
    "patches": 0
   },
   {
@@ -733,10 +733,10 @@
   },
   {
    "name": "Sminarium (this app)",
-   "version": "1.2",
+   "version": "1.3",
    "licence": "AGPL-3.0-only WITH AdditionRef-Play-library-exception",
    "kind": "app",
-   "source": "https://github.com/vokativ/sminarium/tree/v1.2",
+   "source": "https://github.com/vokativ/sminarium/tree/v1.3",
    "sha256": null,
    "patches": 0
   },
@@ -760,7 +760,7 @@
   },
   {
    "name": "wget",
-   "version": "1.25.0-1",
+   "version": "1.25.0-2",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/wget/wget-1.25.0.tar.lz",
@@ -778,7 +778,7 @@
   },
   {
    "name": "xz-utils",
-   "version": "5.8.4",
+   "version": "5.8.5",
    "licence": "0BSD; GPL-2.0-or-later; GPL-3.0-or-later; LGPL-2.1-or-later (per file)",
    "kind": "termux-package",
    "source": null,
@@ -787,11 +787,11 @@
   },
   {
    "name": "zstd",
-   "version": "1.5.7-1",
+   "version": "1.6.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz",
-   "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+   "source": "https://github.com/facebook/zstd/archive/refs/tags/v1.6.0.tar.gz",
+   "sha256": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
    "patches": 0
   }
  ]

@@ -6,7 +6,7 @@
 <title>Source code offer · Sminarium</title>
 <meta name="description" content="The open-source programs that ship with Sminarium, their licences, where their source code is, and our written offer for the copyleft ones.">
 <meta name="theme-color" content="#103731">
-<link rel="canonical" href="https://sminarium.com/source/">
+<link rel="canonical" href="https://sminarium.com__CANONICAL__">
 <link rel="icon" href="/assets/icon-512.png" type="image/png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -36,12 +36,20 @@
 <div class="wrap">
   <div class="kicker">Open-source licences</div>
   <h1>Source code offer</h1>
-  <p class="meta">Last updated 27 December 2026 · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
+  <p class="meta">Last updated __UPDATED_DATE__ · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
 
   <p>To give AI agents the tools of a real computer, Sminarium ships open-source programs on the spare device: a shell, git, FFmpeg, Pandoc, Poppler, Ghostscript and many libraries. Most are built for Android by the <a href="https://termux.dev/">Termux</a> project; a few come from Alpine Linux and from Python packages. Some of them are under <b>copyleft</b> licences (the GNU GPL, LGPL and AGPL, the Mozilla Public License and similar), which require that you can get their source code. This page tells you where it is, and how to ask us for it.</p>
 
   <div class="callout info">
     <p><strong>In the app:</strong> open <b>Licences</b> (on the first-run screens, and in the settings of either device). It lists every bundled program with its licence, its full licence text, any notice that came with it, its source address, and for Termux builds the build recipe and every patch with its SHA-256 checksum.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>Release versions:</strong></p>
+    <ul>
+      <li><b>Version 1.3</b> (Google Play release 4, submitted 29 December 2026): table below · <a href="/source/components-1.3.json">JSON</a> · <a href="/source/v1.3/">permalink</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.3"><code>v1.3</code></a></li>
+      <li><b>Version 1.2</b> (Google Play release 3, live while 1.3 rolls out): <a href="/source/v1.2/">component table</a> · <a href="/source/components-1.2.json">JSON</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.2"><code>v1.2</code></a></li>
+    </ul>
   </div>
 
   <h2 id="offer">Our written offer</h2>
@@ -58,8 +66,8 @@
     <li>The agents themselves (Claude Code, Codex, Antigravity, Pi, Mistral Vibe) are their makers' programs under their makers' own licences, which the Licences screen also shows.</li>
   </ul>
 
-  <h2 id="list">Copyleft components in the current build</h2>
-  <p>__TOTAL__ of the __ALL__ components the app records are under a copyleft licence. This list comes from the app's licence record (pinned recipe commit <code>__RECIPE_SHORT__</code>); it will be refreshed with each release. You can also <a href="/source/components.json">download it as JSON</a>.</p>
+  <h2 id="list">Copyleft components in version __APP_VERSION__</h2>
+  <p>__TOTAL__ of the __ALL__ components the app records are under a copyleft licence. This list comes from the app's licence record (pinned recipe commit <code>__RECIPE_SHORT__</code>); it will be refreshed with each release. You can also <a href="__JSON_HREF__">download it as JSON</a>. For Google Play release 3 (1.2), see the <a href="/source/v1.2/">version 1.2 component table</a> and <a href="/source/components-1.2.json">JSON</a>.</p>
   <div class="filter-row">
     <input type="search" id="q" placeholder="Filter by name or licence, e.g. ffmpeg or GPL-3.0" aria-label="Filter components">
     <label><input type="checkbox" id="nosrc"> Only those without a source address</label>
@@ -84,7 +92,7 @@ __ROWS__
 
   <h2 id="sminarium">Sminarium's own source code</h2>
   <div class="callout">
-    <p><span class="tag done">Published</span> Sminarium's own code is open source under the <b>GNU AGPL-3.0</b>, with one added permission for a Google Play library: <a href="https://github.com/vokativ/sminarium">github.com/vokativ/sminarium</a>. From version 1.2 on, each version on Google Play has a tag there; 1.2 is at <a href="https://github.com/vokativ/sminarium/tree/v1.2"><code>v1.2</code></a>.</p>
+    <p><span class="tag done">Published</span> Sminarium's own code is open source under the <b>GNU AGPL-3.0</b>, with one added permission for a Google Play library: <a href="https://github.com/vokativ/sminarium">github.com/vokativ/sminarium</a>. From version 1.2 on, each version on Google Play has a tag there: 1.3 is at <a href="https://github.com/vokativ/sminarium/tree/v1.3"><code>v1.3</code></a> and 1.2 is at <a href="https://github.com/vokativ/sminarium/tree/v1.2"><code>v1.2</code></a>.</p>
   </div>
   <p>The name Sminarium and its icon are not part of the open-source software licences on this page.</p>
 </div>
