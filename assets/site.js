@@ -60,39 +60,39 @@
   if (detail && agentTabs) {
     var AGENTS = {
       claude: {
-        name: 'Claude Code', maker: 'Anthropic', plan: 'A Claude plan',
-        signin: 'Claude’s own sign-in, opened in your phone’s browser.',
-        note: 'Optional: tasks can also show up in the Claude app and claude.ai/code, after a one-time notice and with an easy Off switch.'
+        name: 'Claude Code', maker: 'Anthropic', plan: 'A Claude account',
+        signin: 'Sign in on Claude’s own page in your phone’s browser.',
+        note: 'Optional: you can also open your jobs in the Claude app and at claude.ai/code. You can turn this off anytime.'
       },
       codex: {
-        name: 'Codex', maker: 'OpenAI', plan: 'A ChatGPT plan',
-        signin: 'OpenAI’s quick code sign-in: open a link on your phone and enter the code.',
-        note: 'Up to three Codex tasks can run at once if the spare phone has enough memory.'
+        name: 'Codex', maker: 'OpenAI', plan: 'A ChatGPT account',
+        signin: 'Open a link on your phone and type in OpenAI’s short code.',
+        note: 'Up to three Codex jobs can run at once if your old phone has enough memory.'
       },
       agy: {
         name: 'Antigravity', maker: 'Google', plan: 'A Google account',
-        signin: 'Google’s own sign-in, opened in your phone’s browser.',
-        note: 'Downloads to the spare device only when you pick it.'
+        signin: 'Sign in on Google’s own page in your phone’s browser.',
+        note: 'Downloads to your old phone only if you pick it.'
       },
       pi: {
-        name: 'Pi', maker: 'Open-source project', plan: 'A ChatGPT plan',
-        signin: 'OpenAI’s official “Sign in with ChatGPT”.',
-        note: 'Pi’s own telemetry is turned off.'
+        name: 'Pi', maker: 'Open-source project', plan: 'A ChatGPT account',
+        signin: 'Uses OpenAI’s official “Sign in with ChatGPT”.',
+        note: 'Pi’s own usage tracking is turned off.'
       },
       vibe: {
         name: 'Mistral Vibe', maker: 'Mistral AI', plan: 'A Mistral account',
-        signin: 'Mistral’s own sign-in.',
-        note: 'Vibe’s telemetry and update checks are turned off.'
+        signin: 'Sign in with your Mistral account.',
+        note: 'Vibe’s usage tracking and update checks are turned off.'
       }
     };
     var showAgent = function (id) {
       var a = AGENTS[id];
       if (!a) return;
       detail.innerHTML = '<dl>' +
-        '<dt>Agent</dt><dd><strong>' + a.name + '</strong> · ' + a.maker + '</dd>' +
+        '<dt>AI tool</dt><dd><strong>' + a.name + '</strong> · ' + a.maker + '</dd>' +
         '<dt>You need</dt><dd>' + a.plan + '</dd>' +
-        '<dt>Sign-in</dt><dd>' + a.signin + '</dd>' +
-        '<dt>Good to know</dt><dd>' + a.note + '</dd>' +
+        '<dt>Sign in</dt><dd>' + a.signin + '</dd>' +
+        '<dt>Note</dt><dd>' + a.note + '</dd>' +
         '</dl>';
     };
     group(agentTabs, '.ag-tab', function (b) { showAgent(b.dataset.id); });
@@ -108,39 +108,38 @@
   if (sendBtn && term && notif && notifText && card) {
     var SCRIPTS = {
       pdf: {
-        title: 'Invoice totals as one PDF',
+        title: 'Total three bills into one PDF',
         lines: [
           ['p', '$ ls Documents/*.pdf'],
           ['', 'oct.pdf  nov.pdf  dec.pdf'],
           ['p', '$ python3 totals.py'],
-          ['dim', '… adding up 41 line items'],
+          ['dim', '… adding 41 items'],
           ['p', '$ pandoc totals.md -o totals.pdf'],
-          ['ok', '✓ totals.pdf ready to preview']
+          ['ok', '✓ totals.pdf is ready to view']
         ],
-        done: 'totals.pdf is ready to preview.'
+        done: 'totals.pdf is ready to view.'
       },
       chart: {
-        title: 'Last month in a chart',
+        title: 'Chart last month’s sales',
         lines: [
           ['p', '$ head -3 sales.csv'],
           ['', 'date,region,amount'],
           ['p', '$ python3 chart.py'],
-          ['dim', '… drawing weekly chart'],
+          ['dim', '… making weekly chart'],
           ['ok', '✓ sales-november.png saved']
         ],
-        done: 'Chart and short summary ready.'
+        done: 'Chart and short note are ready.'
       },
       repo: {
-        title: 'Fix failing tests',
+        title: 'Fix broken code tests',
         lines: [
           ['p', '$ git clone …/your-project.git'],
-          ['p', '$ rg -n "def parse_date"'],
           ['p', '$ python3 -m pytest'],
           ['', '2 failed, 48 passed'],
           ['dim', '… fixing src/dates.py'],
-          ['ok', '✓ 50 passed on fix/parse-date']
+          ['ok', '✓ All 50 tests pass']
         ],
-        done: 'Branch fix/parse-date: all 50 tests pass.'
+        done: 'All 50 tests now pass.'
       }
     };
     var agentName = 'Claude Code', task = 'pdf', busy = false;
@@ -187,8 +186,8 @@
       fly(false, function () {
         notif.classList.add('busy');
         notifText.textContent = agentName + ' is working';
-        card.textContent = 'WORKING ON IT · ' + agentName;
-        term.innerHTML = '<span class="dim"># ' + esc(agentName) + ' · task received</span>\n';
+        card.textContent = 'WORKING · ' + agentName;
+        term.innerHTML = '<span class="dim"># ' + esc(agentName) + ' · job received</span>\n';
         var i = 0;
         (function next() {
           if (i < s.lines.length) {
@@ -198,7 +197,7 @@
           } else {
             fly(true, function () {
               notif.classList.remove('busy');
-              notifText.textContent = 'Ready for tasks · waiting in the drawer';
+              notifText.textContent = 'Ready for work · plugged in at home';
               card.textContent = 'DONE · ' + s.done;
               busy = false;
               sendBtn.disabled = false;

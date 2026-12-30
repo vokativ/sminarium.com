@@ -139,8 +139,8 @@ code { background: rgba(14, 26, 24, 0.08); padding: 0.1em 0.35em; border-radius:
 }
 .hero h1 {
   font-family: var(--heavy); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(2.65rem, 11.4vw, 6.2rem);
-  line-height: 0.89; letter-spacing: -0.04em; margin: 0 0 22px; color: var(--hero-ink);
+  font-size: clamp(2.35rem, 8.8vw, 5.1rem);
+  line-height: 0.92; letter-spacing: -0.04em; margin: 0 0 22px; color: var(--hero-ink);
 }
 .hero h1 .hl { color: var(--accent); display: block; }
 .hero-bottom { display: grid; gap: 22px; align-items: end; }
