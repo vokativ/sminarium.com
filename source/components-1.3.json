@@ -1,798 +1,2729 @@
 {
  "recipe_commit": "9caba6fcac08cbad4eed0d3a66902632a66fb37a",
+ "version": "1.3",
+ "updated": "31 December 2026",
  "count": 88,
  "components": [
   {
+   "id": "deb:attr",
    "name": "attr",
    "version": "2.6.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "http://download.savannah.gnu.org/releases/attr/attr-2.6.0.tar.gz",
    "sha256": "d42fa374513180bb48cb11a46696f488240e5124ff1e6ad88b0abff706985612",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/attr",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:bash",
    "name": "bash",
    "version": "5.3.20",
    "licence": "GPL-3.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://mirrors.kernel.org/gnu/bash/bash-5.3.tar.gz",
    "sha256": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash",
+   "patch_count": 36,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/build.sh",
+     "sha256": "0ae5269ef87944e4c166455fc9507b7fc4a1f46078e5426a452ba78b23722e54"
+    },
+    {
+     "file": "etc-bash.bashrc",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/etc-bash.bashrc",
+     "sha256": "a966e2f83a09079dc40cc8c3ced67168b9212df9bdb3ba908a978cafe56054bd"
+    },
+    {
+     "file": "etc-profile",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/etc-profile",
+     "sha256": "005d160e8c033693ef4f8794ad44b544a8e9518476918b190de903777e9550bc"
+    },
+    {
+     "file": "bash53-001",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-001",
+     "sha256": "1f608434364af86b9b45c8b0ea3fb3b165fb830d27697e6cdfc7ac17dee3287f"
+    },
+    {
+     "file": "bash53-002",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-002",
+     "sha256": "e385548a00130765ec7938a56fbdca52447ab41fabc95a25f19ade527e282001"
+    },
+    {
+     "file": "bash53-003",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-003",
+     "sha256": "f245d9c7dc3f5a20d84b53d249334747940936f09dc97e1dcb89fc3ab37d60ed"
+    },
+    {
+     "file": "bash53-004",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-004",
+     "sha256": "9591d245045529f32f0812f94180b9d9ce9023f5a765c039b852e5dfc99747d0"
+    },
+    {
+     "file": "bash53-005",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-005",
+     "sha256": "cca1ef52dbbf433bc98e33269b64b2c814028efe2538be1e2c9a377da90bc99d"
+    },
+    {
+     "file": "bash53-006",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-006",
+     "sha256": "29119addefed8eff91ae37fd51822c31780ee30d4a28376e96002706c995ff10"
+    },
+    {
+     "file": "bash53-007",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-007",
+     "sha256": "c0976bbfffa1453c7cfdd62058f206a318568ff2d690f5d4fa048793fa3eb299"
+    },
+    {
+     "file": "bash53-008",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-008",
+     "sha256": "097cd723cbfb8907674ac32214063a3fd85282657ec5b4e544d2c0f719653fb4"
+    },
+    {
+     "file": "bash53-009",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-009",
+     "sha256": "eee30fe78a4b0cb2fe20e010e00308899cfc613e0774ebb3c8557a1552f24f8c"
+    },
+    {
+     "file": "bash53-010",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-010",
+     "sha256": "cf76f1cce2ea300c18bff9f002d21f280cc931acd17c28518110b93fe6e72569"
+    },
+    {
+     "file": "bash53-011",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-011",
+     "sha256": "0298df8f5ea2a31d3be43ed7d269c5b3c7c342dd5b570bea7f64d66dcbbe7531"
+    },
+    {
+     "file": "bash53-012",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-012",
+     "sha256": "d71379b39bebaedaf123414414e77fb458a0a43b9ad3116594c6df7ca6754573"
+    },
+    {
+     "file": "bash53-013",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-013",
+     "sha256": "042f9cda967e24bf4211944697441e93d06ff42b4b998629a98a1b249279f200"
+    },
+    {
+     "file": "bash53-014",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-014",
+     "sha256": "bd4360b401d38507e358783dcad8536a99c6789f0d3a5bd0cfb8c4a34144696c"
+    },
+    {
+     "file": "bash53-015",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-015",
+     "sha256": "55b79ceee2fc27f6767eed697e939a7eb2fe2a28c01556bd75f18d581014f46e"
+    },
+    {
+     "file": "bash53-016",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-016",
+     "sha256": "9ea29b266b7d24cb34d0ff3f1c4631e4d527bfe2d1ef15d17cdb924bf31ef767"
+    },
+    {
+     "file": "bash53-017",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-017",
+     "sha256": "443b927b45c1558ca72052410f8b8f6e5152b617ed707061a2781d4375b0d1c3"
+    },
+    {
+     "file": "bash53-018",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-018",
+     "sha256": "ae715d76c50341d7d7095e9a8d2eeed1ca9546152c2ac7289206f90cf30ac697"
+    },
+    {
+     "file": "bash53-019",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-019",
+     "sha256": "a25c581e4d0057dea3833918438a930e2e86ee4c6dc17fe15267b7f04cbc4e3d"
+    },
+    {
+     "file": "bash53-020",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/bash/bash-5.3-patches/bash53-020",
+     "sha256": "df217ed3a9122aa2286d9b67bbe348661b6a9db262b580c29150dae55d532896"
+    },
+    {
+     "file": "config-top.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/config-top.h.patch",
+     "sha256": "2bda95a228601d57d947aba63f43a1712c94109aebbc946f5f242801ff371aaa"
+    },
+    {
+     "file": "error.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/error.c.patch",
+     "sha256": "841c7fc72c47dd88bcbf7e773217319d37edfd6d3ead974de44014087ac3b6ef"
+    },
+    {
+     "file": "examples-loadables-fdflags.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/examples-loadables-fdflags.c.patch",
+     "sha256": "0c1646abcb8c37915b22118e0e7ecd3f119a783c707569bd44f618460a3159d2"
+    },
+    {
+     "file": "examples-loadables-getconf.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/examples-loadables-getconf.c.patch",
+     "sha256": "d16a752146a824f9f401b512ac6d96c104be074d277dd33def1e533fcaf2585c"
+    },
+    {
+     "file": "lib-malloc-stats.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-malloc-stats.c.patch",
+     "sha256": "a780bcb192b074767d18dbfb999fb3befae1cc94f158c6f367d41bb697f53633"
+    },
+    {
+     "file": "lib-malloc-table.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-malloc-table.c.patch",
+     "sha256": "3f60d85b9dbb45deec28c5ebf296c466544ee7441a4644b653687f78cb6ed42a"
+    },
+    {
+     "file": "lib-malloc-trace.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-malloc-trace.c.patch",
+     "sha256": "6d77c648225cbae24586f053904838cd1a2e41a813f94cca7966f6e3ab07645f"
+    },
+    {
+     "file": "lib-readline-complete.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-readline-complete.c.patch",
+     "sha256": "120ce78ad43a99c506f0bc650260c038fd8d61db9d023739705479ee5c183d85"
+    },
+    {
+     "file": "lib-readline-rlconf.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-readline-rlconf.h.patch",
+     "sha256": "a24176745a0d479e170132371f1bc882f4c8a768a2c75aa5244e115807df0289"
+    },
+    {
+     "file": "lib-readline-util.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-readline-util.c.patch",
+     "sha256": "663fb9d2b963f165b5a981a2e7c1a4726122e36c331b3c9b2d68f77d4e62a7b1"
+    },
+    {
+     "file": "lib-sh-tmpfile.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/lib-sh-tmpfile.c.patch",
+     "sha256": "84a0ee82857a2b632a05f391d1dcab392b344cc9e972550ca80edd3e94af1008"
+    },
+    {
+     "file": "pathnames.h.in.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/pathnames.h.in.patch",
+     "sha256": "854490111d8785bf6dbfd4ae992b640f776aa22d2a53535f8a4f7028a8f6eb4b"
+    },
+    {
+     "file": "shell.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bash/shell.c.patch",
+     "sha256": "3e94b85c8429e9f964e69a53afa03393de04b7d3649c935c6ca442f2980b25be"
+    }
+   ],
+   "notes": [
+    "Upstream bash-5.3.tar.gz downloaded and SHA-256 verified (0d5cd869...f31ba) plus all 20 official GNU bash53-001..020 patches verified against Termux packages/bash/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:bc",
    "name": "bc",
    "version": "1.08.2-1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/bc/bc-1.08.2.tar.gz",
    "sha256": "ae470fec429775653e042015edc928d07c8c3b2fc59765172a330d3d87785f86",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/bc",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:ca-certificates",
    "name": "ca-certificates",
    "version": "1:2026.12.03",
    "licence": "MPL-2.0",
    "kind": "termux-package",
-   "source": null,
-   "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
-   "patches": 0
+   "source": "https://raw.githubusercontent.com/mozilla-firefox/firefox/6fa1b15d2bfca8e1bef7516890dec7ae48f4c756/security/nss/lib/ckfw/builtins/certdata.txt",
+   "sha256": "6d177e33ab54b338edfee24dc3868585833636716a320a725137ab4a15927292",
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ca-certificates",
+   "patch_count": 2,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ca-certificates/build.sh",
+     "sha256": "18c20a40857148f80fb4dec8a05329ba5630aafe017491bc651cd817e6718f22"
+    },
+    {
+     "file": "ca-certificates-java.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ca-certificates/ca-certificates-java.subpackage.sh",
+     "sha256": "82fcb4a3c513348671182d1f75bb3501aca9782d58d4bcef164b90bc70314b57"
+    }
+   ],
+   "binary_url": "https://curl.se/ca/cacert-2026-12-03.pem",
+   "notes": [
+    "Source data is Mozilla certdata.txt at firefox commit 6fa1b15d2bfca8e1bef7516890dec7ae48f4c756 (2026-11-16T23:55:57Z, verified SHA-256 6d177e33ab54b338edfee24dc3868585833636716a320a725137ab4a15927292 matching the cacert-2026-12-03.pem header). Conversion from certdata.txt to PEM is performed by curl's CA Extract service using mk-ca-bundle.pl v1.35 (https://curl.se/docs/caextract.html). The shipped artifact (binary_url) is https://curl.se/ca/cacert-2026-12-03.pem; Termux's packages/ca-certificates/build.sh at 9caba6fc downloads that prebuilt PEM (SHA-256 e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12) and installs it as cert.pem."
+   ]
   },
   {
+   "id": "pypi:certifi-2026.10.19",
    "name": "certifi",
    "version": "2026.10.19",
    "licence": "MPL-2.0",
    "kind": "python-wheel",
    "source": "https://pypi.org/project/certifi/2026.10.19/",
    "sha256": null,
-   "patches": 0
+   "recipe": null,
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "pypi:certifi-2026.11.20",
    "name": "certifi",
    "version": "2026.11.20",
    "licence": "MPL-2.0",
    "kind": "python-dist",
    "source": "https://pypi.org/project/certifi/2026.11.20/",
    "sha256": null,
-   "patches": 0
+   "recipe": null,
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:coreutils",
    "name": "coreutils",
    "version": "9.12-1",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/coreutils/coreutils-9.12.tar.xz",
    "sha256": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/coreutils",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:diffutils",
    "name": "diffutils",
    "version": "3.12-2",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/diffutils/diffutils-3.12.tar.xz",
    "sha256": "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/diffutils",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:djvulibre",
    "name": "djvulibre",
    "version": "3.5.30",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "http://downloads.sourceforge.net/djvu/djvulibre-3.5.30.tar.gz",
    "sha256": "ee5e457d4cfebe566f94b99e5e3d3cc7f5c79ddb741c2ac2ba2e456f00329644",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/djvulibre",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:ffmpeg",
    "name": "ffmpeg",
    "version": "9.1-6",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://www.ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
    "sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ffmpeg",
+   "patch_count": 0,
+   "patches": [],
+   "notes": [
+    "Binary check (grep -a on the shipped ffmpeg, 5 November 2026 for 9.0.2 and 28 December 2026 for 9.1-6): its configuration string contains --enable-gpl and --enable-version3, so this build is GPL-3.0-or-later and not LGPL."
+   ]
   },
   {
+   "id": "deb:fftw",
    "name": "fftw",
    "version": "3.3.11",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "http://www.fftw.org/fftw-3.3.11.tar.gz",
    "sha256": "5630c24cdeb33b131612f7eb4b1a9934234754f9f388ff8617458d0be6f239a1",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/fftw",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:findutils",
    "name": "findutils",
    "version": "4.11.0",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/findutils/findutils-4.11.0.tar.xz",
    "sha256": "bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/findutils",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "pypi:fpdf2-2.9.0",
    "name": "fpdf2",
    "version": "2.9.0",
    "licence": "LGPL-3.0-only",
    "kind": "python-dist",
    "source": "https://pypi.org/project/fpdf2/2.9.0/",
    "sha256": null,
-   "patches": 0
+   "recipe": null,
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:freetype",
    "name": "freetype",
    "version": "2.15.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.sourceforge.net/freetype/freetype-2.15.0.tar.xz",
    "sha256": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/freetype",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:fribidi",
    "name": "fribidi",
    "version": "1.0.18",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
    "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/fribidi",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:game-music-emu",
    "name": "game-music-emu",
    "version": "0.6.6",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.6.tar.gz",
    "sha256": "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/game-music-emu",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:gawk",
    "name": "gawk",
    "version": "5.4.2",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/gawk/gawk-5.4.2.tar.xz",
    "sha256": "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gawk",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "vibe:gcc-libs",
    "name": "gcc-libs",
    "version": "14.2.1-1",
    "licence": "GPL-3.0",
    "kind": "vibe-runtime",
-   "source": null,
+   "source": "https://github.com/gcc-mirror/gcc/tree/a8ee522c5923ba17851e4b71316a2dff19d6368f",
    "sha256": null,
-   "patches": 0
+   "recipe": "https://github.com/termux-pacman/glibc-packages/tree/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs",
+   "patch_count": 7,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/build.sh",
+     "sha256": "1faa7bd131a685cf86903b694b1987512e7d7e974325861e79827dfd4cc22f5f"
+    },
+    {
+     "file": "c89",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/c89",
+     "sha256": "de48736f6e4153f03d0a5d38ceb6c6fdb7f054e8f47ddd6af0a3dbf14f27b931"
+    },
+    {
+     "file": "c99",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/c99",
+     "sha256": "2513c6d9984dd0a2058557bf00f06d8d5181734e41dcfe07be7ed86f2959622a"
+    },
+    {
+     "file": "gcc.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/gcc.subpackage.sh",
+     "sha256": "2381329f68ee820cb27e77a84ae41cfcf1f237c95df759ef9e2aa0c0c6d48e16"
+    },
+    {
+     "file": "collect2.cc.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/collect2.cc.patch",
+     "sha256": "7f4aba64bc5c66d50c97e7107bc3290beb4bfb8101c9e3562031c976e1358496"
+    },
+    {
+     "file": "gcc.cc.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/gcc.cc.patch",
+     "sha256": "81ebb535e65676316bba8f4b927d1109f3a0c087712f2fe500125b1424541bdc"
+    },
+    {
+     "file": "set_glibc_dynamic_linker.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/7b6c8c43405d9a7cd4fb21cf0b715da298a71e20/gpkg/gcc-libs/set_glibc_dynamic_linker.patch",
+     "sha256": "13a6a5ccd540da7802ff3dd7f7132eb246a66d489220c0e01c2c8627610188e1"
+    }
+   ],
+   "notes": [
+    "Pinned GCC commit a8ee522c5923ba17851e4b71316a2dff19d6368f from https://sourceware.org/git/gcc (GitHub mirror commit-tree URL above; source_sha256 omitted because the recipe's digest is over extracted files, not a tarball). Tree digest verified on 31 December 2026: `find . -type f ! -path '*/.git/*' -print0 | xargs -0 sha256sum | LC_ALL=C sort | sha256sum` equals ee47c48b656c2fe6e937f99954303f07ef6eab26d40cf70401880cdc2c290b1c in termux-pacman/glibc-packages gpkg/gcc-libs/build.sh at 7b6c8c43."
+   ]
   },
   {
+   "id": "deb:gdbm",
    "name": "gdbm",
    "version": "1.26-1",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/gdbm/gdbm-1.26.tar.gz",
    "sha256": "6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdbm",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:gdk-pixbuf",
    "name": "gdk-pixbuf",
    "version": "2.44.8-1",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.8.tar.xz",
    "sha256": "919f529512961a12e81cd4b4b466a48c3933469e7f9a310c6513cd4fb252ba3c",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf",
+   "patch_count": 8,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/build.sh",
+     "sha256": "d2d1726971c3688ad7b540352b3701a038c1280498ef31fd484d5f28b2b78a67"
+    },
+    {
+     "file": "gdk-pixbuf-query-loaders.alpm.hook",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/gdk-pixbuf-query-loaders.alpm.hook",
+     "sha256": "aafefd78d5b9bd68ffd9bcd2f11d7d85a1d0c0dcf067f038426b6e05a84ec8b0"
+    },
+    {
+     "file": "gir/GdkPixbuf-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/gir/GdkPixbuf-2.0.xml",
+     "sha256": "0c0b1b594ebf38116145aff6de4578cf7dfa7b2bf4961bf53d079b0881f90aff"
+    },
+    {
+     "file": "gir/GdkPixdata-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/gir/GdkPixdata-2.0.xml",
+     "sha256": "dbfa193470b423db3c7ce439a0a447fe03f43f33fa1d1fdcf4a99a6b768ec340"
+    },
+    {
+     "file": "hooks/postinst.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/hooks/postinst.in",
+     "sha256": "ba3ea0cc0bf14c1f4f5d5245e25026169f3fd0b0c0e02a4ffb108bacbe35e1a4"
+    },
+    {
+     "file": "hooks/prerm.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/hooks/prerm.in",
+     "sha256": "d7b780637ba3913dfc4d2ff65362692763db2c949b89aad92bc039da59577ac6"
+    },
+    {
+     "file": "hooks/triggers.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/hooks/triggers.in",
+     "sha256": "3eaedf09594ec2811ffdf518106b1a993c23c792dd278aa9a444419c0c0f3b43"
+    },
+    {
+     "file": "tiff-dup-fd.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gdk-pixbuf/tiff-dup-fd.patch",
+     "sha256": "3048c5a16bfbb9e7ab7c08cac4111f92a3329eff9a382639cd977a60142383ba"
+    }
+   ],
+   "notes": [
+    "Upstream gdk-pixbuf-2.44.8.tar.xz downloaded and SHA-256 verified (919f5295...ba3c) against Termux packages/gdk-pixbuf/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:ghostscript",
    "name": "ghostscript",
    "version": "10.08.1",
    "licence": "AGPL-3.0-or-later",
    "kind": "termux-package",
    "source": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostpdl-10.08.1.tar.gz",
    "sha256": "f90074d56cd9dd7577b3b9e23116f238b8fcc33b4fb8f6b077e8d135052e716c",
-   "patches": 6
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript",
+   "patch_count": 6,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/build.sh",
+     "sha256": "15582de98f12ff0e14133bc68caedeb389ac37b7e62a18fb88ef3fb2fd366a24"
+    },
+    {
+     "file": "base-gserrors.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/base-gserrors.h.patch",
+     "sha256": "8447268b7527ee687cd85f2d0e4c240f8fb2ee1cf14c18f512de81fd07f082d5"
+    },
+    {
+     "file": "configure.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/configure.patch",
+     "sha256": "f29e4e676c4e19933d57f7b846241b7366ecdce3073726ada43da7deb284c889"
+    },
+    {
+     "file": "genarch-termux-proot-run.diff",
+     "kind": "cross-build",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/genarch-termux-proot-run.diff",
+     "sha256": "04854bca91b9e53e2d931838ab22056444968e45faa7d961b3395259a9fc14e3"
+    },
+    {
+     "file": "no-brotli-huffman-code-fast-load.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/no-brotli-huffman-code-fast-load.patch",
+     "sha256": "a88a41298d55fd9f0d7cd45c476fcb67fe11609af9bffcec786a5b764601c599"
+    },
+    {
+     "file": "psi-idict.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/ghostscript/psi-idict.c.patch",
+     "sha256": "c4347f6030276512e1e99a85782e867b742ff6055f35c9dfd85e5b1e1f8a9020"
+    }
+   ],
+   "notes": [
+    "MODIFIED by the Termux build, not by us. The upstream 10.08.1 tarball (recipe SHA-256 f90074d5...716c, read 28 December 2026 at termux-packages 9caba6fc; earlier 10.08.0 tarball checked 5 November 2026) is patched by the five files in the offer (build.sh and configure.patch updated at 9caba6fc; the other four patch files are byte-identical to e71e4cd4). Evidence: docs/TOOL_TESTS.md section 4.",
+    "AGPL-3.0 section 13 check (technical linkage audit, 31 December 2026; not legal advice, counsel review remains in HARDENING_BACKLOG section 26): DT_NEEDED analysis shows libgs.so.10 is linked only by libMagickCore-7.Q16HDRI.so and libMagickWand-7.Q16HDRI.so (used by magick). Sminarium does not modify Ghostscript (Termux applies the five pinned patches listed in the offer) and runs locally on the user's own spare Android device with no Sminarium-hosted network service exposing libgs. Even if the user's paired daily-phone-to-spare-device link were argued to trigger section 13 on Termux's modified build, Sminarium itself is AGPL-3.0-only (D98) and prominently offers the full Corresponding Source (upstream tarball, Termux build.sh, all pinned patches with SHA-256, and written offer) at no charge in the Licences screen on both devices, at https://sminarium.com/source/, and at https://github.com/vokativ/sminarium."
+   ]
   },
   {
+   "id": "deb:git",
    "name": "git",
    "version": "2.98.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz",
    "sha256": "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/git",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:glib",
    "name": "glib",
    "version": "2.90.3",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz",
    "sha256": "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib",
+   "patch_count": 29,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/build.sh",
+     "sha256": "e46a0ba40a4f2e518d95702396d3f324e6eace9d37652ee79324e442dc9d618a"
+    },
+    {
+     "file": "gir/GIRepository-3.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GIRepository-3.0.xml",
+     "sha256": "d0655f934004f48c2d792284ad69611fdc1cd3e7f3f8272a810764109652b651"
+    },
+    {
+     "file": "gir/GLib-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GLib-2.0.xml",
+     "sha256": "46079fb7c7d7c8cb40e090ae889eb6cc80a7c8a77f2f787fb92d09c717bc5fd9"
+    },
+    {
+     "file": "gir/GLibUnix-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GLibUnix-2.0.xml",
+     "sha256": "ae767d2ed8a9be2939d5d663e9203cb0c99b70a39c5109e82e349df13470e7ff"
+    },
+    {
+     "file": "gir/GModule-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GModule-2.0.xml",
+     "sha256": "27d5c5012450aa030edf993af45ae3ec30ecea8b6ae840918498f9450343b787"
+    },
+    {
+     "file": "gir/GObject-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GObject-2.0.xml",
+     "sha256": "8f0edb15de95ac28d3e54206b2839d615b7be959b485507eabe5941de1f19dbf"
+    },
+    {
+     "file": "gir/Gio-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/Gio-2.0.xml",
+     "sha256": "1270e9bcabfb23372ec1be8f2079e58b90c8f8ad05b7eed47bc7b6b90983a067"
+    },
+    {
+     "file": "gir/GioUnix-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gir/GioUnix-2.0.xml",
+     "sha256": "cf6f4b6877ea9bdbfc038ed429d42bafc0eb559996f967c20ac00889494a0f01"
+    },
+    {
+     "file": "glib-compile-schemas.alpm.hook",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-compile-schemas.alpm.hook",
+     "sha256": "9505e67a14a30d4da45a0513188318e0070422948524fff9bbc283d1a6e963eb"
+    },
+    {
+     "file": "glib-cross.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-cross.subpackage.sh",
+     "sha256": "4a7a5a442acc8ea0e11f1194bdf80ae8932e410f2f43bd07ed2da7fbbf738ee8"
+    },
+    {
+     "file": "hooks/postinst.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/hooks/postinst.in",
+     "sha256": "5e757a8bfd886aa3785f39dec6b79c031b8c322d4a59ad7cfea96f20515fa09c"
+    },
+    {
+     "file": "hooks/prerm.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/hooks/prerm.in",
+     "sha256": "82eff1d7a6f93663e289d39d9d007d87e25ad009111ce002ba1858ab63062226"
+    },
+    {
+     "file": "hooks/triggers.in",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/hooks/triggers.in",
+     "sha256": "2b289f7c7b79673b766ebfcf4cb6bdff7ebdff7aa5d3c990f338831ab566a2ce"
+    },
+    {
+     "file": "gio-gdbusprivate.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gio-gdbusprivate.c.patch",
+     "sha256": "df4547609ef6ff4110319b676deb7374918988681c8efc0878014f01bb09272c"
+    },
+    {
+     "file": "gio-gkeyfilesettingsbackend.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gio-gkeyfilesettingsbackend.c.patch",
+     "sha256": "7e38f19e804d798b4020fa10c0b4f528ad4b1c3291637ab6bf4b5ee7d6627bb8"
+    },
+    {
+     "file": "gio-gnetworking.h.in.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gio-gnetworking.h.in.patch",
+     "sha256": "2d180220e4d3a57314f3f1571708ecde15976e6a0745856e517955bc7eeebf50"
+    },
+    {
+     "file": "gio-gunixmounts.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gio-gunixmounts.c.patch",
+     "sha256": "176de18cebc2c58186dbf247f6da55daafba5ebd6bd8c1ed41b6431c10cfa2bc"
+    },
+    {
+     "file": "gio-xdgmime-xdgmime.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/gio-xdgmime-xdgmime.c.patch",
+     "sha256": "30052e569438585fb085fc57aa0e0162ef806ef2a12d6cb8aa6cede56cb2e1a9"
+    },
+    {
+     "file": "girepository-introspection-meson.build.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/girepository-introspection-meson.build.patch",
+     "sha256": "a136b6a6fc0334397653750e5bceacf54b21cbed08156e2113eb9c698debce81"
+    },
+    {
+     "file": "glib-compile-schemas-remove-warns.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-compile-schemas-remove-warns.patch",
+     "sha256": "6eb8b900d1b21b8dac9b2abd4acf27a9b048661839dabf8deec46efad1b03da8"
+    },
+    {
+     "file": "glib-gcharset.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gcharset.c.patch",
+     "sha256": "7d432b2142e01ad4fce2f3149c4e1fc128caa69cf7258e3364626c5a087e9a3b"
+    },
+    {
+     "file": "glib-gspawn.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gspawn.c.patch",
+     "sha256": "efc48ab7f96e486436f70ccbd5fbeb438d81ddf8376844e5d8b944ada1527bde"
+    },
+    {
+     "file": "glib-gthread-posix.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gthread-posix.c.patch",
+     "sha256": "dbe119e4afdfb048930b9c9ebf8da8e050ac8e2fbc1bbe4958eae8c4e1084c33"
+    },
+    {
+     "file": "glib-gthreadprivate.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gthreadprivate.h.patch",
+     "sha256": "40c5136d5e503bbb6b7169dd28fc5f37c06ab0e8af056af72079dfe60053d179"
+    },
+    {
+     "file": "glib-gtimezone.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gtimezone.patch",
+     "sha256": "428005be9eb005fc11dab6b3315c4693e8c41e92ddec7e69a750266cf7677d10"
+    },
+    {
+     "file": "glib-gutils.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-gutils.c.patch",
+     "sha256": "bc6f9e8a1fc576b6134b2769401bd5b312e519c3a2324781e88a195034a2dbce"
+    },
+    {
+     "file": "glib-no-ovverride-host-binary.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-no-ovverride-host-binary.patch",
+     "sha256": "89bc8a1c87f4134f774f45fc61277a7ebf4a96bd2ab713b0a1129de040c1aae0"
+    },
+    {
+     "file": "glib-tests-meson.build.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/glib-tests-meson.build.patch",
+     "sha256": "795ed294fcda69cd5eed47c425986c591ad01c2e19b5f604e9ffae4237399326"
+    },
+    {
+     "file": "meson.build.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/glib/meson.build.patch",
+     "sha256": "cfc91fedd132e7b3baf2b2b9eeaa05faf04da35a9fb2e00c617c498134ba0b74"
+    }
+   ],
+   "notes": [
+    "Upstream glib-2.90.3.tar.xz downloaded and SHA-256 verified (03210c16...3574) against Termux packages/glib/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "vibe:glibc",
    "name": "glibc",
    "version": "2.44-0",
-   "licence": "GPL-3.0; LGPL-3.0",
+   "licence": "LGPL-2.1-or-later; GPL-3.0; LGPL-3.0",
    "kind": "vibe-runtime",
-   "source": null,
-   "sha256": null,
-   "patches": 0
+   "source": "https://ftp.gnu.org/gnu/libc/glibc-2.44.tar.xz",
+   "sha256": "37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667",
+   "recipe": "https://github.com/termux-pacman/glibc-packages/tree/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc",
+   "patch_count": 54,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/build.sh",
+     "sha256": "2dbc1e032192c0270e65b82826be3a0c9e8a1289aa2f38a2895c91c179015c1e"
+    },
+    {
+     "file": "locale-gen",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/locale-gen",
+     "sha256": "4560825cfcdb5129ccecb1c9a7c961d07528143fc080300635cc2345b702cebf"
+    },
+    {
+     "file": "locale.gen.txt",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/locale.gen.txt",
+     "sha256": "d42648cea552ba5353a32e264686e992263289d5cc86207314dffc54ab514981"
+    },
+    {
+     "file": "android_passwd_group.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/android_passwd_group.c",
+     "sha256": "ff65ea8976615d1178b92b1bf164fdeac3dd3fb51c6b03c93c94c31d0ab99a7b"
+    },
+    {
+     "file": "android_passwd_group.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/android_passwd_group.h",
+     "sha256": "ac58d23d8959fe27737de175156e1602d03d25e06d7e0a3f89555f921015ddb7"
+    },
+    {
+     "file": "android_system_user_ids.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/android_system_user_ids.h",
+     "sha256": "b8ef1c6a94f5e2485362d8bcabd4d3345e520ef2b76f6fd075404dd69c0c7874"
+    },
+    {
+     "file": "clock_gettime.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/clock_gettime.c.patch",
+     "sha256": "f312919a108af23ee0a99db9aaef9c4290aad58acfa515c5ac599232db0f042b"
+    },
+    {
+     "file": "disable-clone3.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/disable-clone3.patch",
+     "sha256": "5dbfe2025aec4a47f10a0215d5703869f119befcdfc92f905a2289b9f3034b9e"
+    },
+    {
+     "file": "disable-termios2.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/disable-termios2.patch",
+     "sha256": "4a96e50d4328c3ac6d7cca1ef9a6c893b0951b9401d8f685f26cd201c703e9f8"
+    },
+    {
+     "file": "dl-execstack.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/dl-execstack.c.patch",
+     "sha256": "850dc4ed7e99665c133bbc043bf4cfe84ca076f7c370060b1e020313bdb6b8e4"
+    },
+    {
+     "file": "faccessat.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/faccessat.c.patch",
+     "sha256": "2dcef4d47076c46f9aacf2f58b9f007edbf725c55ab3776a5772b6dccd42b442"
+    },
+    {
+     "file": "fake_epoll_pwait2.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fake_epoll_pwait2.c",
+     "sha256": "5f20aeba3412a6989a01df5435a00e9c5b34dda2957d717767f899dbd95eba91"
+    },
+    {
+     "file": "fakesyscall-base.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fakesyscall-base.h",
+     "sha256": "365cf7b0ca88e22edd474a6ae736143a8090ce1814a3064ae5f55a8cdc75e880"
+    },
+    {
+     "file": "fakesyscall.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fakesyscall.h",
+     "sha256": "ae66b3e826e1c6925e94bccc086565d9e948700cf0a36aa687b35b151276e6e1"
+    },
+    {
+     "file": "fakesyscall.json",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fakesyscall.json",
+     "sha256": "d072775c8e407c94b9e354acbbdfc8f160d9e42fe8db476e072de81c0ed3a803"
+    },
+    {
+     "file": "fchmodat.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fchmodat.c.patch",
+     "sha256": "3b20e19ade8047a66680c0fe0203f1480417a0a02d9c516bb1b1b6e9d7e2572a"
+    },
+    {
+     "file": "fstatat64.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/fstatat64.c.patch",
+     "sha256": "3a4a21d4f207d1acb907f7f11a90e502ddee5a1329b4de10840d3149775273ae"
+    },
+    {
+     "file": "gen-android-ids.sh",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/gen-android-ids.sh",
+     "sha256": "65595fbb582e65a54850f39f685d2c58844b432b5e07629226aaab3929174e43"
+    },
+    {
+     "file": "getXXbyYY.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getXXbyYY.c.patch",
+     "sha256": "55dd7d8c4ceee0e80bdc455ce0949e4ce5080c90ff80488d8412c79a6a21b211"
+    },
+    {
+     "file": "getXXbyYY_r.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getXXbyYY_r.c.patch",
+     "sha256": "f5699e4310b1a11f60db711a723c2584a762fa55a81580c029fc05ebd4d9b507"
+    },
+    {
+     "file": "getgrgid.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getgrgid.c.patch",
+     "sha256": "c21942cccb2c011e3b82477decafbcdded245154c915b4ed3a2c42ebac21661a"
+    },
+    {
+     "file": "getgrnam.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getgrnam.c.patch",
+     "sha256": "1a3aaf252bf491e7cdb2d9b4e072b2ccb924334b8fe95197fc934b89dbedd853"
+    },
+    {
+     "file": "getpwnam.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getpwnam.c.patch",
+     "sha256": "23fc6433a743edb3fb73d4aea57f359c18170440cbf6bb5abc767a2f32402b17"
+    },
+    {
+     "file": "getpwuid.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/getpwuid.c.patch",
+     "sha256": "0825d0db2d49f91a267af7269d073c4d4672c62f4dbcff0de9802ac815258445"
+    },
+    {
+     "file": "glibc32.subpackage.sh",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/glibc32.subpackage.sh",
+     "sha256": "e8a6b80e3c9d17c41249b2099f5f6fac422337fb290a9ecb14e26f21730c9188"
+    },
+    {
+     "file": "i386-syscalls.list.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/i386-syscalls.list.patch",
+     "sha256": "7fd455650c988bd6987abb03649e649e39ba643aa1ae11e16570efb5bd4dd193"
+    },
+    {
+     "file": "kernel-features.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/kernel-features.h.patch",
+     "sha256": "6687586f860550120573fed7d8ea4a240eaf798fa6f691319f0ee68c0dac4e5d"
+    },
+    {
+     "file": "misc-Makefile.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/misc-Makefile.patch",
+     "sha256": "4f2630f1f05a4ff7bf07be99f373f355cd93474a134bdc5c1b3d041f3bdbe9eb"
+    },
+    {
+     "file": "misc-Versions.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/misc-Versions.patch",
+     "sha256": "e1a1d380f4100fe25bf13883f47012ca59b11051e761a1b84a91fa806b9fcc05"
+    },
+    {
+     "file": "mprotect.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/mprotect.c",
+     "sha256": "74c3aec010c03832f9e45fb874a7f1569425f7d2fcec4e7deabccc1abd0c845e"
+    },
+    {
+     "file": "nss-Makefile.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/nss-Makefile.patch",
+     "sha256": "0d13d09e6eeb2a063c3a6f005c5765adfffe810b937254ffc330d1a149f5c45d"
+    },
+    {
+     "file": "posix-Makefile.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/posix-Makefile.patch",
+     "sha256": "93545162df3f4e4819891682d55659510bceb3cd1e262901fbac18394bdcc733"
+    },
+    {
+     "file": "sdt-config.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/sdt-config.h",
+     "sha256": "cdc234959c6fdb43f000d3bb7d1080b0103f4080f5e67bcfe8ae1aaf477812f0"
+    },
+    {
+     "file": "sdt.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/sdt.h",
+     "sha256": "774061aff612a377714a509918a9e0e0aafce708b87d2d7e06b1bd1f6542fe70"
+    },
+    {
+     "file": "sem_open.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/sem_open.c.patch",
+     "sha256": "789fc3371f3ea58a1955a9283e7c17999f16da037e2ed0147c40b5aad8864dfb"
+    },
+    {
+     "file": "set-dirs.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-dirs.patch",
+     "sha256": "e0cd1fc5be8806fa807abe72be87192f033ae655dcfd031f6ceea94fe953f002"
+    },
+    {
+     "file": "set-fakesyscalls.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-fakesyscalls.patch",
+     "sha256": "fc19c7de9ed5e7f2cb6c12408f462768aaedd7524f55082e8db9a3f8967c2b28"
+    },
+    {
+     "file": "set-ld-variables.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-ld-variables.patch",
+     "sha256": "8708b67d4f3651c463710a3b2b339f64967ec60001ee2c9da5af7f6d231223cd"
+    },
+    {
+     "file": "set-nptl-syscalls.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-nptl-syscalls.patch",
+     "sha256": "14d7992108e5dc0dfc628ae93f7be4d9f1518b3c3b1699b0a1a0abea017d4f20"
+    },
+    {
+     "file": "set-sigrestore.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-sigrestore.patch",
+     "sha256": "f417da7aa1ff24a524b0f959801a819dd648029aa523d2ecebeab5007035f69e"
+    },
+    {
+     "file": "set-static-stubs.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/set-static-stubs.patch",
+     "sha256": "90dcab949867c26f17fc8a9b31abc64b34b6f733f197559363131dc6fc6cada1"
+    },
+    {
+     "file": "setfsgid.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/setfsgid.c",
+     "sha256": "fc81b19cfa98573c1aa6e1a02d2c4b103ac1380757e5472e761b57e9295e93ed"
+    },
+    {
+     "file": "setfsuid.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/setfsuid.c",
+     "sha256": "1c61ef65228c3263163715468eeb6861be3275849af3abbe078b29acb56ad6b2"
+    },
+    {
+     "file": "shmat.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmat.c",
+     "sha256": "f936a2ff0ee823f6b8949cf8680cf08f6c60373b5638f6cbbebfb11d71d729eb"
+    },
+    {
+     "file": "shmctl.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmctl.c",
+     "sha256": "b26456c6dcad8a36e6c6ff91ced1febb534d1f97e710cca6fe4e6877c2938370"
+    },
+    {
+     "file": "shmdt.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmdt.c",
+     "sha256": "4b27265d76262309c0ab247ea6ef57fe37de2ef5223ca9d00015e71f31c1f3e7"
+    },
+    {
+     "file": "shmem-android.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmem-android.c",
+     "sha256": "29341680ed1c4e580e0879881fef9cfa5db5e47e76a6339094fa22a8360cfe63"
+    },
+    {
+     "file": "shmem-android.h",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmem-android.h",
+     "sha256": "62278d4548df83bb7e9503e7fe6750f52bf9d5bd014114826f4b7b1ed3364217"
+    },
+    {
+     "file": "shmget.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/shmget.c",
+     "sha256": "4766d3aee6ee89342be0f51e209db9c0bfcc8288aeec23414bba21b138858407"
+    },
+    {
+     "file": "syscall.S.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/syscall.S.patch",
+     "sha256": "4f332bf5f08c2cf296e4153cb935f131b1029faf337a70bf3bd103b8e6b69617"
+    },
+    {
+     "file": "syscall.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/syscall.c",
+     "sha256": "d286e6a9f83a19f2640bd7c859705dcd710209f44b4eb3a9d0d0f7cf396cbab6"
+    },
+    {
+     "file": "syslog.c",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/syslog.c",
+     "sha256": "948212d02fca252f2351b612790193bad60d99a50b2e3f2f2cdd87256d2e44d1"
+    },
+    {
+     "file": "sysvipc-Makefile.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/sysvipc-Makefile.patch",
+     "sha256": "6b1005ffc1efd0c95637925d19524d2c9d385f01ecb5a6bbb7c7cbf62b46ffbb"
+    },
+    {
+     "file": "unistd.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux-pacman/glibc-packages/c2b00b9e5c58d87f548b1793149d389f48bf9bc5/gpkg/glibc/unistd.h.patch",
+     "sha256": "c4cc3c2c5813e732eea64c42d525c5e933beda7f246b911e067549286c5db0ad"
+    }
+   ],
+   "notes": [
+    "Upstream glibc-2.44.tar.xz downloaded and SHA-256 verified (37f600f2...c667) against termux-pacman/glibc-packages gpkg/glibc/build.sh at c2b00b9e on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:gpgme",
    "name": "gpgme",
    "version": "2.3.1",
    "licence": "GPL-2.0, LGPL-2.1, MIT",
    "kind": "termux-package",
    "source": "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2",
    "sha256": "2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gpgme",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:gpgmepp",
    "name": "gpgmepp",
    "version": "2.2.0",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://www.gnupg.org/ftp/gcrypt/gpgmepp/gpgmepp-2.2.0.tar.xz",
    "sha256": "6651c5f7f801543d5b676719df9fec8053b0a6f5aba40b98ca0d2bee11136f30",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gpgmepp",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:graphviz",
    "name": "graphviz",
    "version": "16.1.3",
    "licence": "EPL-2.0",
    "kind": "termux-package",
    "source": "https://gitlab.com/graphviz/graphviz/-/archive/16.1.3/graphviz-16.1.3.tar.gz",
    "sha256": "4e80e21cd5e7a5169b83bfcd27fe1ee6c3967e13faa24735ccbf8131bdd4a07b",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/graphviz",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:grep",
    "name": "grep",
    "version": "3.12-3",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/grep/grep-3.12.tar.xz",
    "sha256": "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/grep",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:gzip",
    "name": "gzip",
    "version": "1.15",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/gzip/gzip-1.15.tar.xz",
    "sha256": "9aa0cc780dec156b8282844833b342ab7cb08c25d2cd9a1869cdd0df31deff48",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/gzip",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:jbig2dec",
    "name": "jbig2dec",
    "version": "0.20-2",
    "licence": "AGPL-3.0-or-later",
    "kind": "termux-package",
    "source": "https://github.com/ArtifexSoftware/jbig2dec/archive/refs/tags/0.20.tar.gz",
    "sha256": "a9705369a6633aba532693450ec802c562397e1b824662de809ede92f67aff21",
-   "patches": 2
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/jbig2dec",
+   "patch_count": 2,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/jbig2dec/build.sh",
+     "sha256": "ae6f8a43280ef5fddbc97a7a6143f26ab736149daa4f2ba0ff743dd7a659d713"
+    },
+    {
+     "file": "no-auto-configure.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/jbig2dec/no-auto-configure.patch",
+     "sha256": "0e0d56cc121a059b6b2336956bd3a0e69a7d11a053cb5bccd36d732a632ff3ce"
+    }
+   ],
+   "notes": [
+    "MODIFIED by the Termux build, build script only: no-auto-configure.patch removes the automatic ./configure call from autogen.sh of the upstream 0.20 tarball (SHA-256 a9705369...ff21, checked against the recipe and re-downloaded 5 November 2026); the library sources are unchanged.",
+    "AGPL-3.0 section 13 check (technical linkage audit, 31 December 2026; not legal advice, counsel review remains in HARDENING_BACKLOG section 26): DT_NEEDED analysis shows libjbig2dec.so is linked only by libgs.so.10 (used transitively by magick via ImageMagick). Sminarium does not modify jbig2dec (Termux's single patch edits autogen.sh only; library sources are unchanged) and runs locally on the user's own spare Android device with no Sminarium-hosted network service exposing libjbig2dec. Even if the user's paired daily-phone-to-spare-device link were argued to trigger section 13, Sminarium itself is AGPL-3.0-only (D98) and prominently offers the full Corresponding Source (upstream tarball, Termux build.sh, pinned patch with SHA-256, and written offer) at no charge in the Licences screen on both devices, at https://sminarium.com/source/, and at https://github.com/vokativ/sminarium."
+   ]
   },
   {
+   "id": "deb:libacl",
    "name": "libacl",
    "version": "2.4.0",
    "licence": "LGPL-2.1, GPL-2.0",
    "kind": "termux-package",
    "source": "https://download.savannah.gnu.org/releases/acl/acl-2.4.0.tar.gz",
    "sha256": "73c853c3d44e1f693e5a96a986f1bd19d3d0dac2c7d453e796177774bc4e5f6a",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libacl",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libassuan",
    "name": "libassuan",
    "version": "3.0.2-1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://www.gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.2.tar.bz2",
    "sha256": "d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libassuan",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libbluray",
    "name": "libbluray",
    "version": "1.5.2",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://code.videolan.org/videolan/libbluray/-/archive/1.5.2/libbluray-1.5.2.tar.gz",
    "sha256": "71e9deaf29a208256ba70429fff003b37560a1d55f0ff5e6304573b239f13408",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libbluray",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libcairo",
    "name": "libcairo",
    "version": "1.18.6",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://gitlab.freedesktop.org/cairo/cairo/-/archive/1.18.6/cairo-1.18.6.tar.bz2",
    "sha256": "42b785e00ef97a687c9e32ad26dde55b4371215c0ee20b39cab63294a9fe8f0c",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libcairo",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libde265",
    "name": "libde265",
    "version": "1.1.3",
    "licence": "LGPL-3.0, MIT",
    "kind": "termux-package",
    "source": "https://github.com/strukturag/libde265/releases/download/v1.1.3/libde265-1.1.3.tar.gz",
    "sha256": "554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libde265",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libdvdnav",
    "name": "libdvdnav",
    "version": "7.0.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.videolan.org/pub/videolan/libdvdnav/7.0.0/libdvdnav-7.0.0.tar.xz",
    "sha256": "a2a18f5ad36d133c74bf9106b6445806fa253b09141a46392550394b647b221e",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libdvdnav",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libdvdread",
    "name": "libdvdread",
    "version": "7.1.1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.videolan.org/pub/videolan/libdvdread/7.1.1/libdvdread-7.1.1.tar.xz",
    "sha256": "a0d47876548bec806774bbf8dbf20bb19ba139464383156b32eb8e59915b90a9",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libdvdread",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libflac",
    "name": "libflac",
    "version": "1.5.0-1",
    "licence": "GPL-2.0, LGPL-2.1, BSD 3-Clause",
    "kind": "termux-package",
    "source": "https://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz",
    "sha256": "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libflac",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "alpine:libgcc",
    "name": "libgcc",
    "version": "14.2.0-r6",
    "licence": "GPL-2.0-or-later AND LGPL-2.1-or-later",
    "kind": "alpine-package",
-   "source": null,
-   "sha256": null,
-   "patches": 0
+   "source": "https://gcc.gnu.org/pub/gcc/releases/gcc-14.2.0/gcc-14.2.0.tar.xz",
+   "sha256": "a7b39bc69cbf9e25826c5a60ab26477001f7c08d85cec04bc0e29cabed6f3cc9",
+   "recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc",
+   "patch_count": 42,
+   "patches": [
+    {
+     "file": "APKBUILD",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/APKBUILD",
+     "sha256": "4964b49bca5e2bb15f59a00dc3338417b9fa3c75066a55d367eb008135078e0b"
+    },
+    {
+     "file": "gcc-go.post-install",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/gcc-go.post-install",
+     "sha256": "b0f2e5f07b00a2338c29a0c352b832d2b1c7ec5874cfb3d1f193d698eaad4593"
+    },
+    {
+     "file": "0001-posix_memalign.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0001-posix_memalign.patch",
+     "sha256": "e4abd0642017dbab30be8f575117b82f2a2d8affbb8e468ef3f321d8cc524976"
+    },
+    {
+     "file": "0002-gcc-poison-system-directories.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0002-gcc-poison-system-directories.patch",
+     "sha256": "43d027c0a99365901e68f684cb9f705ef363cde6de7b818fa23ddf208943461b"
+    },
+    {
+     "file": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0003-specs-turn-on-Wl-z-now-by-default.patch",
+     "sha256": "aaad89287bcde018ad5d5b108bafe53b0034fd6356fd23b85c106801123ce88b"
+    },
+    {
+     "file": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+     "sha256": "de0d50d51cd9c2e2f9eca26e0e9091934124f30fdaa415bb6adb5079d687ea21"
+    },
+    {
+     "file": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+     "sha256": "4bb964a92ca1571dc32e53553e4f652a51003fd0cb8031c070acef08c5f14030"
+    },
+    {
+     "file": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+     "sha256": "0d5d62c8b68dbb70eebc9bf6e16f125856ce0587da7dc837d5a7db2644bbdde0"
+    },
+    {
+     "file": "0007-Enable-Wtrampolines-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0007-Enable-Wtrampolines-by-default.patch",
+     "sha256": "2b6db1110bf5e00654e182b3d44255bbce4cc87781709ff62cc72e813b149384"
+    },
+    {
+     "file": "0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch",
+     "sha256": "50451f9b34149c772581b3eb25f9879986121502a1bbb611c038cb386b51d5d9"
+    },
+    {
+     "file": "0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+     "sha256": "1279982303b39d76a6c7ebfe8ff2cbda1b7b4120f8e25917805bf0ec48f44614"
+    },
+    {
+     "file": "0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+     "sha256": "698b54c0b0c61777cebc2b81651c822df1d39d28919ce7e0e7d68aba309f6aa9"
+    },
+    {
+     "file": "0011-libiberty-copy-PIC-objects-during-build-process.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0011-libiberty-copy-PIC-objects-during-build-process.patch",
+     "sha256": "c515c30970dd344e6f3d79d672200216fba3536269346ea7cc8113b7b93bb236"
+    },
+    {
+     "file": "0012-libgcc_s.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0012-libgcc_s.patch",
+     "sha256": "eaf9dbc66c80b63249d6783d71526002538cc9687aace059733c54cc7d41475b"
+    },
+    {
+     "file": "0013-nopie.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0013-nopie.patch",
+     "sha256": "e456cb56c8ad5943883706b112507f64e0a673ab2f01f57ba62bf49b1ab4c7db"
+    },
+    {
+     "file": "0014-ada-fix-shared-linking.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0014-ada-fix-shared-linking.patch",
+     "sha256": "40c67dc4e22a86929d2afbf9a4d02e82530e0d417321287dc2b710572cf8487e"
+    },
+    {
+     "file": "0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+     "sha256": "2a723323bef815010a0a606fcdeb6c1c758b3caad4bd8682490b1e3108ce0a6f"
+    },
+    {
+     "file": "0016-add-fortify-headers-paths.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0016-add-fortify-headers-paths.patch",
+     "sha256": "84303a2e23f2821b42d5aff199a32e7a1e9aee551b7b79c8b2eeb52e0a0602a3"
+    },
+    {
+     "file": "0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+     "sha256": "cb434c7ce1fc7d7f4686ba20be20fbba940f0d752d64c84cbb435a7279a3dec2"
+    },
+    {
+     "file": "0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+     "sha256": "bb85ab16bb18918b4c83c21ce40c9596bdadebf16cd3973d25a9f210b5c05942"
+    },
+    {
+     "file": "0019-aarch64-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0019-aarch64-disable-multilib-support.patch",
+     "sha256": "9aa8cbb2c87e815526dfbf844b59a65abe84cb07d706d34d4dc43bdeaf2b7dd0"
+    },
+    {
+     "file": "0020-s390x-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0020-s390x-disable-multilib-support.patch",
+     "sha256": "4d6a7af9247cb25117f3d35db2a3006afe5ef7e448e0f31722f3451b714a5256"
+    },
+    {
+     "file": "0021-ppc64-le-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0021-ppc64-le-disable-multilib-support.patch",
+     "sha256": "1956a82758b92fa67769f6b7f18019ee2bc37b7d78e8a93c6a51f91970594de9"
+    },
+    {
+     "file": "0022-x86_64-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0022-x86_64-disable-multilib-support.patch",
+     "sha256": "3a24fc520091e713f7427a2bc141a3240fd9d37ed61fdb7489860894a146eb54"
+    },
+    {
+     "file": "0023-riscv-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0023-riscv-disable-multilib-support.patch",
+     "sha256": "bbc0117b9cde1c865560ab1688a3e4a667f0c72f7a6f658248dd3a47859379bb"
+    },
+    {
+     "file": "0024-always-build-libgcc_eh.a.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0024-always-build-libgcc_eh.a.patch",
+     "sha256": "0be247abeff911e64038fefeedcf6a45768596392f94faf09591dd04fe80e95b"
+    },
+    {
+     "file": "0025-ada-libgnarl-compatibility-for-musl.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0025-ada-libgnarl-compatibility-for-musl.patch",
+     "sha256": "303a7429d2346697677183195150ac3a216753b1c55ec05999bbe85f6c1e8795"
+    },
+    {
+     "file": "0026-ada-musl-support-fixes.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0026-ada-musl-support-fixes.patch",
+     "sha256": "c7149e3265991c3ae5832db9eaac22b0f1d07a9b359ab2316a23cc48552500be"
+    },
+    {
+     "file": "0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+     "sha256": "7753b1843137d6f2f8c9a750c18b6df48b966544f4aee05f2b55a8ec22e2623b"
+    },
+    {
+     "file": "0028-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0028-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+     "sha256": "5c1c56db71278695f79d8944ecdc0f821340f9ef7d03a8915b3f0ce85a2ffde5"
+    },
+    {
+     "file": "0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+     "sha256": "e6c0064c7e5efcb1175ceed4d254b0c0af37fb9480e000f7bc1b638dca2265a9"
+    },
+    {
+     "file": "0030-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0030-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+     "sha256": "53ad635f7f07b72c925bc318ffec7ae3af30e2c7018c421c62b9829672bbd466"
+    },
+    {
+     "file": "0031-druntime-link-against-libucontext-on-all-platforms.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0031-druntime-link-against-libucontext-on-all-platforms.patch",
+     "sha256": "5ea55661dc3ec7503a6896088274e772055d01f10499b0d8ed83a5f2314ca02c"
+    },
+    {
+     "file": "0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+     "sha256": "5523da5ff59a2a1fa5812c96da6049f87f48c563300adcd50ae4a1f81a4e4b16"
+    },
+    {
+     "file": "0033-libphobos-do-not-use-LFS64-symbols.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0033-libphobos-do-not-use-LFS64-symbols.patch",
+     "sha256": "eda5e03520d68e22d385081c1be92cd98a99752ecb3b692072d0ab911bc2fc69"
+    },
+    {
+     "file": "0034-libgo-fix-lfs64-use.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0034-libgo-fix-lfs64-use.patch",
+     "sha256": "84b5e6687713fd3535df478a32c640f3baaa6a5be546d4badd1b7b3d6d20ce49"
+    },
+    {
+     "file": "0035-loongarch-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0035-loongarch-disable-multilib-support.patch",
+     "sha256": "0c4990e30cbea690ca32a5ea6a437221237cbdb03fbe37c7bc2cf49f41471c1e"
+    },
+    {
+     "file": "0036-libphobos-add-riscv64-and-loongarch64-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0036-libphobos-add-riscv64-and-loongarch64-support.patch",
+     "sha256": "d24568a2bf6fe757f4edb339f90159665e6479a420d49a323a003a5d2c0c2d1a"
+    },
+    {
+     "file": "0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch",
+     "sha256": "d92cf099eccb425be622058a00339e9ab1f8e0a84c1cc40b8d0f8d627e5008ed"
+    },
+    {
+     "file": "fix-arm64.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/fix-arm64.patch",
+     "sha256": "7b1bcc80f0d50ae8a247018af3413ecfa1f684955b43a08279a80b14bc522968"
+    },
+    {
+     "file": "ppc64le-quadmath.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/ppc64le-quadmath.patch",
+     "sha256": "5962083479c79e63d01330f54bf3a9a8807faba063de1446d38c0efc5c19e406"
+    },
+    {
+     "file": "riscv64-improve-build-time.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/riscv64-improve-build-time.patch",
+     "sha256": "2e391dc1c5c68f9ca07e89948d3088a2065e2ae12b2fc8c11f21bb1c1fd66300"
+    }
+   ],
+   "notes": [
+    "Upstream gcc-14.2.0.tar.xz downloaded and verified on 31 December 2026 against SHA-512 (932bdef0...c396) in Alpine aports main/gcc/APKBUILD at commit fbf60319be3bbaf6dd32ef55cc6fb7189e05c266."
+   ]
   },
   {
+   "id": "deb:libgcrypt",
    "name": "libgcrypt",
    "version": "1.12.5",
    "licence": "GPL-2.0, LGPL-2.1, BSD 3-Clause, MIT, Public Domain",
    "kind": "termux-package",
    "source": "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2",
    "sha256": "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libgcrypt",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libgmp",
    "name": "libgmp",
    "version": "6.3.0-2",
    "licence": "LGPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/gmp/gmp-6.3.0.tar.xz",
    "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libgmp",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libgpg-error",
    "name": "libgpg-error",
    "version": "1.61",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2",
    "sha256": "7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libgpg-error",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libgraphite",
    "name": "libgraphite",
    "version": "1.3.15",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/silnrsi/graphite/archive/refs/tags/1.3.15.tar.gz",
    "sha256": "ad47ac120d0fbd80dbc93669afd1074fbbf68af8d1bedf936cf1a433c170f565",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libgraphite",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libgts",
    "name": "libgts",
    "version": "0.7.6-3",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.sourceforge.net/project/gts/gts/0.7.6/gts-0.7.6.tar.gz",
    "sha256": "059c3e13e3e3b796d775ec9f96abdce8f2b3b5144df8514eda0cc12e13e8b81e",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libgts",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libheif",
    "name": "libheif",
    "version": "1.23.7-1",
    "licence": "LGPL-3.0, MIT",
    "kind": "termux-package",
    "source": "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz",
    "sha256": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libheif",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libiconv",
    "name": "libiconv",
    "version": "1.19.1",
    "licence": "LGPL-2.1, GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/libiconv/libiconv-1.19.1.tar.gz",
    "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libiconv",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libidn",
    "name": "libidn",
    "version": "1.44",
    "licence": "GPL-2.0, LGPL-3.0, GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/libidn/libidn-1.44.tar.gz",
    "sha256": "499608bab3a65650a0ea52888c13a8deebe3f71408e319acd9ec52e02eb13959",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libidn",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libidn2",
    "name": "libidn2",
    "version": "2.3.8-1",
    "licence": "LGPL-3.0, GPL-2.0, GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/libidn/libidn2-2.3.8.tar.gz",
    "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libidn2",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libimagequant",
    "name": "libimagequant",
    "version": "4.4.1",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://github.com/ImageOptim/libimagequant/archive/refs/tags/4.4.1.tar.gz",
    "sha256": "2464a3e922b5a220b633d674062b82f0670114f8f3dd30d1935a621c95965f1b",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libimagequant",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:liblqr",
    "name": "liblqr",
    "version": "0.4.3-1",
    "licence": "GPL-3.0, LGPL-3.0",
    "kind": "termux-package",
    "source": "https://github.com/carlobaldassi/liblqr/archive/refs/tags/v0.4.3.tar.gz",
    "sha256": "64b0c4ac76d39cca79501b3f53544af3fc5f72b536ac0f28d2928319bfab6def",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblqr",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libltdl",
    "name": "libltdl",
    "version": "2.6.2",
    "licence": "LGPL-2.0-or-later",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/libtool/libtool-2.6.2.tar.gz",
    "sha256": "24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/e71e4cd408f82f53ff0063be22745f6495357f60/packages/libtool",
+   "patch_count": 0,
+   "patches": [],
+   "notes": [
+    "the notice is the upstream project's (libtool-2.6.2.tar.gz from https://mirrors.kernel.org/gnu/libtool/ (sha256 24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf, checked against the Termux recipe), file libltdl/ltdl.h lines 1-30; the licence text, COPYING.LIB, is LGPL-2.1 (sha256 20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95))",
+    "Stock: the Termux libtool recipe has no patch files; the package is a subpackage of libtool that holds only lib/libltdl.so and the headers."
+   ]
   },
   {
+   "id": "deb:liblzma",
    "name": "liblzma",
    "version": "5.8.5",
    "licence": "LGPL-2.1, GPL-2.0, GPL-3.0",
    "kind": "termux-package",
    "source": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz",
    "sha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzma",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:liblzo",
    "name": "liblzo",
    "version": "2.10-5",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz",
    "sha256": "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzo",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libmp3lame",
    "name": "libmp3lame",
    "version": "4.1",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz",
    "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libmp3lame",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libmpfr",
    "name": "libmpfr",
    "version": "4.2.2",
    "licence": "LGPL-3.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://mirrors.kernel.org/gnu/mpfr/mpfr-4.2.2.tar.xz",
    "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libmpfr",
+   "patch_count": 1,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libmpfr/build.sh",
+     "sha256": "322b7ecc35e9491ac289bf1e4ccdae0228a962f96006ceca80349826235b7e32"
+    }
+   ],
+   "notes": [
+    "Upstream mpfr-4.2.2.tar.xz downloaded and SHA-256 verified (b67ba038...ce01) against Termux packages/libmpfr/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:libmpg123",
    "name": "libmpg123",
    "version": "1.33.7",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://downloads.sourceforge.net/sourceforge/mpg123/mpg123-1.33.7.tar.bz2",
    "sha256": "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libmpg123",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libnspr",
    "name": "libnspr",
    "version": "4.41",
    "licence": "MPL-2.0",
    "kind": "termux-package",
    "source": "https://archive.mozilla.org/pub/nspr/releases/v4.41/src/nspr-4.41.tar.gz",
    "sha256": "c562b8ddfe93704b7dc077be013f01448fdc6c124b1821c0f10471a71cb2e9e6",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnspr",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libnss",
    "name": "libnss",
    "version": "3.135",
    "licence": "MPL-2.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://archive.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-3.135.tar.gz",
    "sha256": "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnss",
+   "patch_count": 4,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnss/build.sh",
+     "sha256": "4cd820f1f02f2f0f69f14725a40e24cc083acd6548b70b0c2ab9d2bf368f4678"
+    },
+    {
+     "file": "nss-utils.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnss/nss-utils.subpackage.sh",
+     "sha256": "31a61fa737798773196ecf2ae9f9aaba69f45fc09137d445ab61fccc028fad2e"
+    },
+    {
+     "file": "coreconf-rules.mk.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnss/coreconf-rules.mk.patch",
+     "sha256": "c6ee5773c1fd7c0ff8d783dc4b8fa919873d678f4e0087e5e9f04ba8b9b438ec"
+    },
+    {
+     "file": "lib-freebl-stubs.c.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libnss/lib-freebl-stubs.c.patch",
+     "sha256": "651b3d6e7e49d372a79beac5ca36fbb85babf001dfdb9a350e86afadbff4e803"
+    }
+   ],
+   "notes": [
+    "Upstream nss-3.135.tar.gz downloaded and SHA-256 verified (47d7eee0...f819) against Termux packages/libnss/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:libplacebo",
    "name": "libplacebo",
    "version": "7.387.0",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://github.com/haasn/libplacebo/archive/refs/tags/v7.387.0.tar.gz",
    "sha256": "f9e62d3774a9c4cfd198ec3abaa88294aaade2e31c04d5ab02bcf4abc98b1df5",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libplacebo",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libraw",
    "name": "libraw",
    "version": "0.22.3",
    "licence": "CDDL-1.0, LGPL-2.1",
    "kind": "termux-package",
    "source": "https://www.libraw.org/data/LibRaw-0.22.3.tar.gz",
    "sha256": "789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libraw",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:librsvg",
    "name": "librsvg",
    "version": "2.63.5",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.5.tar.xz",
    "sha256": "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/librsvg",
+   "patch_count": 4,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/librsvg/build.sh",
+     "sha256": "187328d5282e12fe05215a8475986c232832daf7390760dc6e33622c45bcc707"
+    },
+    {
+     "file": "gir/Rsvg-2.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/librsvg/gir/Rsvg-2.0.xml",
+     "sha256": "144795b99b355422d0ca13d6511f091d2792a49ea7c4dfb5e25b847fe4f9ab56"
+    },
+    {
+     "file": "do-not-use-pkg-config-to-find-vapigen.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/librsvg/do-not-use-pkg-config-to-find-vapigen.patch",
+     "sha256": "c67cede5afa15dc081d0d8d2225b3cc73bf1a44f3d982aac72eb8756b6361651"
+    },
+    {
+     "file": "meson.build.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/librsvg/meson.build.patch",
+     "sha256": "3fdcb40156dda3c88863a2143321455b34ebf0b434ff3a73c2479cd393243082"
+    }
+   ],
+   "notes": [
+    "Upstream librsvg-2.63.5.tar.xz downloaded and SHA-256 verified (66c5f044...8b2d) against Termux packages/librsvg/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:libsndfile",
    "name": "libsndfile",
    "version": "1.2.2-3",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://github.com/libsndfile/libsndfile/archive/refs/tags/1.2.2.tar.gz",
    "sha256": "ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libsndfile",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libsoxr",
    "name": "libsoxr",
    "version": "0.1.3-8",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://sourceforge.net/projects/soxr/files/soxr-0.1.3-Source.tar.xz",
    "sha256": "b111c15fdc8c029989330ff559184198c161100a59312f5dc19ddeb9b5a15889",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libsoxr",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libsrt",
    "name": "libsrt",
    "version": "1.5.7-1",
    "licence": "MPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz",
    "sha256": "017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libsrt",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libssh",
    "name": "libssh",
    "version": "0.12.2-1",
    "licence": "LGPL-2.1, BSD 2-Clause",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://www.libssh.org/files/0.12/libssh-0.12.2.tar.xz",
    "sha256": "49560f677d96e3706a904ac2de1116e25f3680937d51e5c92198fcba4a1c1e9f",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libssh",
+   "patch_count": 3,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libssh/build.sh",
+     "sha256": "bac18e1eafffd5bbf75e10c57465d95738fe55c40fe28ddc981f11eacf1c94e8"
+    },
+    {
+     "file": "fix-paths.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libssh/fix-paths.patch",
+     "sha256": "d33740bd3cd43b85898b64ce7dbe3c3d3a1ebecabd8f79bb2f0652e1419cda18"
+    },
+    {
+     "file": "strerror_r.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libssh/strerror_r.patch",
+     "sha256": "97cacfb18d6c068a8f34b8fdffb132ff12d422caacb7f657ebcb1bb29df01a21"
+    }
+   ],
+   "notes": [
+    "Upstream libssh-0.12.2.tar.xz downloaded and SHA-256 verified (49560f67...1e9f) against Termux packages/libssh/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "alpine:libstdc++",
    "name": "libstdc++",
    "version": "14.2.0-r6",
    "licence": "GPL-2.0-or-later AND LGPL-2.1-or-later",
    "kind": "alpine-package",
-   "source": null,
-   "sha256": null,
-   "patches": 0
+   "source": "https://gcc.gnu.org/pub/gcc/releases/gcc-14.2.0/gcc-14.2.0.tar.xz",
+   "sha256": "a7b39bc69cbf9e25826c5a60ab26477001f7c08d85cec04bc0e29cabed6f3cc9",
+   "recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc",
+   "patch_count": 42,
+   "patches": [
+    {
+     "file": "APKBUILD",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/APKBUILD",
+     "sha256": "4964b49bca5e2bb15f59a00dc3338417b9fa3c75066a55d367eb008135078e0b"
+    },
+    {
+     "file": "gcc-go.post-install",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/gcc-go.post-install",
+     "sha256": "b0f2e5f07b00a2338c29a0c352b832d2b1c7ec5874cfb3d1f193d698eaad4593"
+    },
+    {
+     "file": "0001-posix_memalign.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0001-posix_memalign.patch",
+     "sha256": "e4abd0642017dbab30be8f575117b82f2a2d8affbb8e468ef3f321d8cc524976"
+    },
+    {
+     "file": "0002-gcc-poison-system-directories.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0002-gcc-poison-system-directories.patch",
+     "sha256": "43d027c0a99365901e68f684cb9f705ef363cde6de7b818fa23ddf208943461b"
+    },
+    {
+     "file": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0003-specs-turn-on-Wl-z-now-by-default.patch",
+     "sha256": "aaad89287bcde018ad5d5b108bafe53b0034fd6356fd23b85c106801123ce88b"
+    },
+    {
+     "file": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+     "sha256": "de0d50d51cd9c2e2f9eca26e0e9091934124f30fdaa415bb6adb5079d687ea21"
+    },
+    {
+     "file": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+     "sha256": "4bb964a92ca1571dc32e53553e4f652a51003fd0cb8031c070acef08c5f14030"
+    },
+    {
+     "file": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+     "sha256": "0d5d62c8b68dbb70eebc9bf6e16f125856ce0587da7dc837d5a7db2644bbdde0"
+    },
+    {
+     "file": "0007-Enable-Wtrampolines-by-default.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0007-Enable-Wtrampolines-by-default.patch",
+     "sha256": "2b6db1110bf5e00654e182b3d44255bbce4cc87781709ff62cc72e813b149384"
+    },
+    {
+     "file": "0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0008-Disable-ssp-on-nostdlib-nodefaultlibs-and-ffreestand.patch",
+     "sha256": "50451f9b34149c772581b3eb25f9879986121502a1bbb611c038cb386b51d5d9"
+    },
+    {
+     "file": "0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0009-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+     "sha256": "1279982303b39d76a6c7ebfe8ff2cbda1b7b4120f8e25917805bf0ec48f44614"
+    },
+    {
+     "file": "0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0010-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+     "sha256": "698b54c0b0c61777cebc2b81651c822df1d39d28919ce7e0e7d68aba309f6aa9"
+    },
+    {
+     "file": "0011-libiberty-copy-PIC-objects-during-build-process.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0011-libiberty-copy-PIC-objects-during-build-process.patch",
+     "sha256": "c515c30970dd344e6f3d79d672200216fba3536269346ea7cc8113b7b93bb236"
+    },
+    {
+     "file": "0012-libgcc_s.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0012-libgcc_s.patch",
+     "sha256": "eaf9dbc66c80b63249d6783d71526002538cc9687aace059733c54cc7d41475b"
+    },
+    {
+     "file": "0013-nopie.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0013-nopie.patch",
+     "sha256": "e456cb56c8ad5943883706b112507f64e0a673ab2f01f57ba62bf49b1ab4c7db"
+    },
+    {
+     "file": "0014-ada-fix-shared-linking.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0014-ada-fix-shared-linking.patch",
+     "sha256": "40c67dc4e22a86929d2afbf9a4d02e82530e0d417321287dc2b710572cf8487e"
+    },
+    {
+     "file": "0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0015-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+     "sha256": "2a723323bef815010a0a606fcdeb6c1c758b3caad4bd8682490b1e3108ce0a6f"
+    },
+    {
+     "file": "0016-add-fortify-headers-paths.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0016-add-fortify-headers-paths.patch",
+     "sha256": "84303a2e23f2821b42d5aff199a32e7a1e9aee551b7b79c8b2eeb52e0a0602a3"
+    },
+    {
+     "file": "0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0017-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+     "sha256": "cb434c7ce1fc7d7f4686ba20be20fbba940f0d752d64c84cbb435a7279a3dec2"
+    },
+    {
+     "file": "0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0018-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+     "sha256": "bb85ab16bb18918b4c83c21ce40c9596bdadebf16cd3973d25a9f210b5c05942"
+    },
+    {
+     "file": "0019-aarch64-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0019-aarch64-disable-multilib-support.patch",
+     "sha256": "9aa8cbb2c87e815526dfbf844b59a65abe84cb07d706d34d4dc43bdeaf2b7dd0"
+    },
+    {
+     "file": "0020-s390x-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0020-s390x-disable-multilib-support.patch",
+     "sha256": "4d6a7af9247cb25117f3d35db2a3006afe5ef7e448e0f31722f3451b714a5256"
+    },
+    {
+     "file": "0021-ppc64-le-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0021-ppc64-le-disable-multilib-support.patch",
+     "sha256": "1956a82758b92fa67769f6b7f18019ee2bc37b7d78e8a93c6a51f91970594de9"
+    },
+    {
+     "file": "0022-x86_64-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0022-x86_64-disable-multilib-support.patch",
+     "sha256": "3a24fc520091e713f7427a2bc141a3240fd9d37ed61fdb7489860894a146eb54"
+    },
+    {
+     "file": "0023-riscv-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0023-riscv-disable-multilib-support.patch",
+     "sha256": "bbc0117b9cde1c865560ab1688a3e4a667f0c72f7a6f658248dd3a47859379bb"
+    },
+    {
+     "file": "0024-always-build-libgcc_eh.a.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0024-always-build-libgcc_eh.a.patch",
+     "sha256": "0be247abeff911e64038fefeedcf6a45768596392f94faf09591dd04fe80e95b"
+    },
+    {
+     "file": "0025-ada-libgnarl-compatibility-for-musl.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0025-ada-libgnarl-compatibility-for-musl.patch",
+     "sha256": "303a7429d2346697677183195150ac3a216753b1c55ec05999bbe85f6c1e8795"
+    },
+    {
+     "file": "0026-ada-musl-support-fixes.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0026-ada-musl-support-fixes.patch",
+     "sha256": "c7149e3265991c3ae5832db9eaac22b0f1d07a9b359ab2316a23cc48552500be"
+    },
+    {
+     "file": "0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0027-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+     "sha256": "7753b1843137d6f2f8c9a750c18b6df48b966544f4aee05f2b55a8ec22e2623b"
+    },
+    {
+     "file": "0028-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0028-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+     "sha256": "5c1c56db71278695f79d8944ecdc0f821340f9ef7d03a8915b3f0ce85a2ffde5"
+    },
+    {
+     "file": "0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0029-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+     "sha256": "e6c0064c7e5efcb1175ceed4d254b0c0af37fb9480e000f7bc1b638dca2265a9"
+    },
+    {
+     "file": "0030-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0030-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+     "sha256": "53ad635f7f07b72c925bc318ffec7ae3af30e2c7018c421c62b9829672bbd466"
+    },
+    {
+     "file": "0031-druntime-link-against-libucontext-on-all-platforms.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0031-druntime-link-against-libucontext-on-all-platforms.patch",
+     "sha256": "5ea55661dc3ec7503a6896088274e772055d01f10499b0d8ed83a5f2314ca02c"
+    },
+    {
+     "file": "0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0032-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+     "sha256": "5523da5ff59a2a1fa5812c96da6049f87f48c563300adcd50ae4a1f81a4e4b16"
+    },
+    {
+     "file": "0033-libphobos-do-not-use-LFS64-symbols.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0033-libphobos-do-not-use-LFS64-symbols.patch",
+     "sha256": "eda5e03520d68e22d385081c1be92cd98a99752ecb3b692072d0ab911bc2fc69"
+    },
+    {
+     "file": "0034-libgo-fix-lfs64-use.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0034-libgo-fix-lfs64-use.patch",
+     "sha256": "84b5e6687713fd3535df478a32c640f3baaa6a5be546d4badd1b7b3d6d20ce49"
+    },
+    {
+     "file": "0035-loongarch-disable-multilib-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0035-loongarch-disable-multilib-support.patch",
+     "sha256": "0c4990e30cbea690ca32a5ea6a437221237cbdb03fbe37c7bc2cf49f41471c1e"
+    },
+    {
+     "file": "0036-libphobos-add-riscv64-and-loongarch64-support.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0036-libphobos-add-riscv64-and-loongarch64-support.patch",
+     "sha256": "d24568a2bf6fe757f4edb339f90159665e6479a420d49a323a003a5d2c0c2d1a"
+    },
+    {
+     "file": "0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/0037-arm-fix-signedness-of-vld1q-intrinsic-parms.patch",
+     "sha256": "d92cf099eccb425be622058a00339e9ab1f8e0a84c1cc40b8d0f8d627e5008ed"
+    },
+    {
+     "file": "fix-arm64.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/fix-arm64.patch",
+     "sha256": "7b1bcc80f0d50ae8a247018af3413ecfa1f684955b43a08279a80b14bc522968"
+    },
+    {
+     "file": "ppc64le-quadmath.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/ppc64le-quadmath.patch",
+     "sha256": "5962083479c79e63d01330f54bf3a9a8807faba063de1446d38c0efc5c19e406"
+    },
+    {
+     "file": "riscv64-improve-build-time.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/alpinelinux/aports/fbf60319be3bbaf6dd32ef55cc6fb7189e05c266/main/gcc/riscv64-improve-build-time.patch",
+     "sha256": "2e391dc1c5c68f9ca07e89948d3088a2065e2ae12b2fc8c11f21bb1c1fd66300"
+    }
+   ],
+   "notes": [
+    "Upstream gcc-14.2.0.tar.xz downloaded and verified on 31 December 2026 against SHA-512 (932bdef0...c396) in Alpine aports main/gcc/APKBUILD at commit fbf60319be3bbaf6dd32ef55cc6fb7189e05c266."
+   ]
   },
   {
+   "id": "deb:libudfread",
    "name": "libudfread",
    "version": "1.2.0",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://downloads.videolan.org/pub/videolan/libudfread/libudfread-1.2.0.tar.xz",
    "sha256": "bb477cbd4cfbfc7787d9d05b71ee5e70430f5cfebf1297497f7e83547958050f",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libudfread",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libunistring",
    "name": "libunistring",
    "version": "1.5",
    "licence": "LGPL-3.0, GPL-2.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/libunistring/libunistring-1.5.tar.xz",
    "sha256": "fe89007a8a414ae4790b816b86859e877d3ab135db3c37f06541ff7e85ac344b",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libunistring",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libv4l",
    "name": "libv4l",
    "version": "1.32.0-1",
    "licence": "LGPL-2.1",
    "kind": "termux-package",
    "source": "https://linuxtv.org/downloads/v4l-utils/v4l-utils-1.32.0.tar.xz",
    "sha256": "6828828a17775526eb93fb258a9294d1d1073d633c344dd71ecd4e7a1ffb7dfc",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libv4l",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libvidstab",
    "name": "libvidstab",
    "version": "1.1.2",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/georgmartius/vid.stab/archive/refs/tags/v1.1.2.tar.gz",
    "sha256": "96db34d48a9e3aa13736a48744b56dfb76731ac9bb5193c716de8534c9fd709d",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libvidstab",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libx264",
    "name": "libx264",
    "version": "1:0.164.3191-1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://code.videolan.org/videolan/x264/-/archive/4613ac3c15fd75cebc4b9f65b7fb95e70a3acce1/x264-4613ac3c15fd75cebc4b9f65b7fb95e70a3acce1.tar.bz2",
    "sha256": "2a1b197fd1fbc85045794f18c9353648a9ae3cbe194b7b92d523d096f9445464",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libx264",
+   "patch_count": 2,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libx264/build.sh",
+     "sha256": "4fec5ce9d4814468def798f5cf5bb3a70d5525971e40969e99953e3211d7404a"
+    },
+    {
+     "file": "x264.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libx264/x264.subpackage.sh",
+     "sha256": "0d7bc1c09aa05cb3a0eafa7d31ec935e1ec824fbea933683ef26838887c8e841"
+    }
+   ],
+   "notes": [
+    "Upstream x264 commit 4613ac3c15fd75cebc4b9f65b7fb95e70a3acce1 archive downloaded and SHA-256 verified (2a1b197f...5464) against Termux packages/libx264/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:libx265",
    "name": "libx265",
    "version": "4.4",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/Multicorewareinc/x265/releases/download/4.4/x265_4.4.tar.gz",
    "sha256": "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libx265",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:libzmq",
    "name": "libzmq",
    "version": "4.3.5-2",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz",
    "sha256": "6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/libzmq",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:m4",
    "name": "m4",
    "version": "1.4.21",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/m4/m4-1.4.21.tar.xz",
    "sha256": "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/m4",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:pandoc",
    "name": "pandoc",
    "version": "3.15",
    "licence": "GPL-2.0-or-later",
    "kind": "termux-package",
    "source": "https://hackage.haskell.org/package/pandoc-cli-3.15/pandoc-cli-3.15.tar.gz",
    "sha256": "ba9de6dbed52550dd270471f924d9b99d68cdefa7b7b3b563a03d65357d98c15",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pandoc",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:pango",
    "name": "pango",
    "version": "1.59.0",
    "licence": "LGPL-2.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://download.gnome.org/sources/pango/1.59/pango-1.59.0.tar.xz",
    "sha256": "83e24a8cb7fa42c7a679789bd9793179c9f1777524f25e301b77efd7d1f2bbc0",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango",
+   "patch_count": 9,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/build.sh",
+     "sha256": "9d8ee2524594b37a9b5c3fd6c6bc46ca5e222fe85880c07fe90ce23645ad653c"
+    },
+    {
+     "file": "gir/Pango-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/Pango-1.0.xml",
+     "sha256": "31f1985d6e3ffab6751c14a27160cd3a3c24f7df766de026cb009fe29f90a20c"
+    },
+    {
+     "file": "gir/PangoCairo-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/PangoCairo-1.0.xml",
+     "sha256": "50b241934b198e4cbd9d98f925bc6824d68ebe71b41a387b1f260e75266985d6"
+    },
+    {
+     "file": "gir/PangoFT2-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/PangoFT2-1.0.xml",
+     "sha256": "bb538cf7955ee959eaf71276800ef27ec4174a38c11d1dcf4fb4f235f1d07096"
+    },
+    {
+     "file": "gir/PangoFc-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/PangoFc-1.0.xml",
+     "sha256": "c87b03e4296698b2b216d4bb9855bc3dff47ec251118129cabb6269694fac053"
+    },
+    {
+     "file": "gir/PangoOT-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/PangoOT-1.0.xml",
+     "sha256": "a5d6fe20ff7a93af85ae3bf7605331bd30a0dcadb9ff991974ba8781088e2bdc"
+    },
+    {
+     "file": "gir/PangoXft-1.0.xml",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/gir/PangoXft-1.0.xml",
+     "sha256": "9a1ac63803a9046e3a8175e67bb6da63ae65b12bc16e8facb65a852376f6e2e3"
+    },
+    {
+     "file": "bsearch-fix.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/bsearch-fix.patch",
+     "sha256": "b5bc743a0980d8f463e07f9bba1e97531079312768e34ca01fd5c2efcd483e5b"
+    },
+    {
+     "file": "pango-meson.build.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/pango/pango-meson.build.patch",
+     "sha256": "b9805e01ca0258227e0b079d53e022eba8c077e08c20091a2c1369ef09f8a0db"
+    }
+   ],
+   "notes": [
+    "Upstream pango-1.59.0.tar.xz downloaded and SHA-256 verified (83e24a8c...bbc0) against Termux packages/pango/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:patch",
    "name": "patch",
    "version": "2.8.1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/patch/patch-2.8.1.tar.xz",
    "sha256": "3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/patch",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:poppler",
    "name": "poppler",
    "version": "26.11.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
    "sha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/poppler",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:readline",
    "name": "readline",
    "version": "8.3.6",
    "licence": "GPL-3.0",
    "kind": "termux-package",
-   "source": null,
+   "source": "https://mirrors.kernel.org/gnu/readline/readline-8.3.tar.gz",
    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/readline",
+   "patch_count": 9,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/readline/build.sh",
+     "sha256": "29e24da6099650f92703b2772e9515cfc6004901733b1c8a4dbb3938b85762e3"
+    },
+    {
+     "file": "inputrc",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/readline/inputrc",
+     "sha256": "b0a4858741eea53f525b76d1e70fd4f1aaa722b4517fefcedf74849d3629160e"
+    },
+    {
+     "file": "readline83-001",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-001",
+     "sha256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de"
+    },
+    {
+     "file": "readline83-002",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-002",
+     "sha256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472"
+    },
+    {
+     "file": "readline83-003",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-003",
+     "sha256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29"
+    },
+    {
+     "file": "readline83-004",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-004",
+     "sha256": "1f189c4566aa35950964647b9ec3be1a821e42b86048129c63eb7f9d4d2f5a74"
+    },
+    {
+     "file": "readline83-005",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-005",
+     "sha256": "5481adbe161c9f6ba972c74db9e18c7aa351d3df3035cc4a673a1aa06247d1c6"
+    },
+    {
+     "file": "readline83-006",
+     "kind": "patch",
+     "url": "https://mirrors.kernel.org/gnu/readline/readline-8.3-patches/readline83-006",
+     "sha256": "4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4"
+    },
+    {
+     "file": "rlconf.h.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/readline/rlconf.h.patch",
+     "sha256": "80cc44a3062a4fa5184a475aabf6958447ae3fd8513479274734cf819884ed47"
+    }
+   ],
+   "notes": [
+    "Upstream readline-8.3.tar.gz downloaded and SHA-256 verified (fe538320...61cc) plus all 6 official GNU readline83-001..006 patches verified against Termux packages/readline/build.sh at 9caba6fc on 31 December 2026."
+   ]
   },
   {
+   "id": "deb:rubberband",
    "name": "rubberband",
    "version": "4.0.0-1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://breakfastquay.com/files/releases/rubberband-4.0.0.tar.bz2",
    "sha256": "af050313ee63bc18b35b2e064e5dce05b276aaf6d1aa2b8a82ced1fe2f8028e9",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/rubberband",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:sed",
    "name": "sed",
    "version": "4.10",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/sed/sed-4.10.tar.xz",
    "sha256": "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/sed",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "app:sminarium",
    "name": "Sminarium (this app)",
    "version": "1.3",
    "licence": "AGPL-3.0-only WITH AdditionRef-Play-library-exception",
    "kind": "app",
    "source": "https://github.com/vokativ/sminarium/tree/v1.3",
    "sha256": null,
-   "patches": 0
+   "recipe": null,
+   "patch_count": 0,
+   "patches": [],
+   "notes": [
+    "Complete source of each released build is published at https://github.com/vokativ/sminarium (tagged per release) and listed at https://sminarium.com/source/.",
+    "The four shims loaded into the agents' processes (exec-compat, exe-override, omp-compat, glibc-compat) are MIT; the notice says so."
+   ]
   },
   {
+   "id": "deb:tar",
    "name": "tar",
    "version": "1.35-3",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/tar/tar-1.35.tar.xz",
    "sha256": "4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/tar",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:tree",
    "name": "tree",
    "version": "2.3.2",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://gitlab.com/OldManProgrammer/unix-tree/-/archive/2.3.2/unix-tree-2.3.2.tar.gz",
    "sha256": "513a53cbc42ca1f4ea06af2bab1f5283524a3848266b1d162416f8033afc4985",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/tree",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:wget",
    "name": "wget",
    "version": "1.25.0-2",
    "licence": "GPL-3.0",
    "kind": "termux-package",
    "source": "https://mirrors.kernel.org/gnu/wget/wget-1.25.0.tar.lz",
    "sha256": "19225cc756b0a088fc81148dc6a40a0c8f329af7fd8483f1c7b2fe50f4e08a1f",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/wget",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:xvidcore",
    "name": "xvidcore",
    "version": "1.3.7-1",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://downloads.xvid.com/downloads/xvidcore-1.3.7.tar.gz",
    "sha256": "abbdcbd39555691dd1c9b4d08f0a031376a3b211652c0d8b3b8aa9be1303ce2d",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/xvidcore",
+   "patch_count": 0,
+   "patches": []
   },
   {
+   "id": "deb:xz-utils",
    "name": "xz-utils",
    "version": "5.8.5",
    "licence": "0BSD; GPL-2.0-or-later; GPL-3.0-or-later; LGPL-2.1-or-later (per file)",
    "kind": "termux-package",
-   "source": null,
-   "sha256": null,
-   "patches": 0
+   "source": "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz",
+   "sha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzma",
+   "patch_count": 3,
+   "patches": [
+    {
+     "file": "build.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzma/build.sh",
+     "sha256": "5180134e943810b5a4dc7e7d42599fcabfd74b6c70d8a33de2c909dfbb61b179"
+    },
+    {
+     "file": "xz-utils.subpackage.sh",
+     "kind": "recipe",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzma/xz-utils.subpackage.sh",
+     "sha256": "b25e036e06f5c5a8b0e1fa17b20bb50e442fad63f9245c953972a25919cebd8e"
+    },
+    {
+     "file": "configure.patch",
+     "kind": "patch",
+     "url": "https://raw.githubusercontent.com/termux/termux-packages/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/liblzma/configure.patch",
+     "sha256": "191c185d63037483059bf3817d64cb0471c30c7b85fd31d76e02d57708410f08"
+    }
+   ],
+   "notes": [
+    "Subpackage of liblzma; upstream tarball downloaded and SHA-256 verified against the Termux liblzma recipe on 31 December 2026.",
+    "shares the notice shipped with sibling package deb:liblzma"
+   ]
   },
   {
+   "id": "deb:zstd",
    "name": "zstd",
    "version": "1.6.0",
    "licence": "GPL-2.0",
    "kind": "termux-package",
    "source": "https://github.com/facebook/zstd/archive/refs/tags/v1.6.0.tar.gz",
    "sha256": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
-   "patches": 0
+   "recipe": "https://github.com/termux/termux-packages/tree/9caba6fcac08cbad4eed0d3a66902632a66fb37a/packages/zstd",
+   "patch_count": 0,
+   "patches": []
   }
  ]
 }

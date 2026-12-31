@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build files and technical notes · Version __APP_VERSION__ · Sminarium</title>
+<meta name="description" content="Pinned build recipes, patch files, full SHA-256 checksums, origin credits, and technical compliance notes for the open-source components in Sminarium __APP_VERSION__.">
+<meta name="theme-color" content="#103731">
+<link rel="canonical" href="https://sminarium.com__BUILD_FILES_CANONICAL__">
+<link rel="icon" href="/assets/icon-512.png" type="image/png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="26" height="26">Sminarium</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nlink" href="/">Home</a>
+      <a class="nlink keep-sm" href="/privacy/">Privacy</a>
+      <a class="nlink keep-sm" href="/source/" aria-current="page">Source</a>
+      <a class="play-btn sm on-dark" href="https://play.google.com/store/apps/details?id=com.vulcanusholdings.phoneisenough" aria-label="Get Sminarium on Google Play">
+        <svg class="tri" viewBox="0 0 28.99 31.99" aria-hidden="true">
+          <path fill="#ea4335" d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z"/>
+          <path fill="#fbbc04" d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5z"/>
+          <path fill="#4285f4" d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z"/>
+          <path fill="#34a853" d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z"/>
+        </svg>
+        <strong>Play</strong>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+<div class="wrap">
+  <p class="bf-back"><a href="__SOURCE_HREF__">← Back to source code offer</a></p>
+  <div class="kicker">Technical reference · Version __APP_VERSION__</div>
+  <h1>Build files and technical notes</h1>
+  <p class="meta">Version __APP_VERSION__ · Last updated __UPDATED_DATE__ · Pinned Termux commit <code>__RECIPE_SHORT__</code> · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
+
+  <p>This page holds the pinned build recipes, patches, configuration files, full SHA-256 checksums, origin credits, and technical compliance notes for the copyleft components bundled in Sminarium version __APP_VERSION__. Most readers only need the simpler <a href="__SOURCE_HREF__">source code offer</a> page. Machine-readable data is also available in <a href="__JSON_HREF__">components.json</a>.</p>
+
+  <div class="callout info">
+    <p><strong>Contents:</strong> <a href="#patched">Pinned recipes &amp; patches (__PATCHED_COUNT__)</a> · <a href="#recipes">Other pinned recipes (__RECIPE_ONLY_COUNT__)</a> · <a href="#agpl-check">AGPL-3.0 section 13 check</a> · <a href="#notices">Attribution notices (1.3 vs. 1.4)</a></p>
+  </div>
+
+  <div class="filter-row">
+    <input type="search" id="q" placeholder="Filter by program, licence, file, or origin (e.g. bash, apkbuild, glibc)" aria-label="Filter build files and recipes">
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <h2 id="patched">Pinned build recipes, patches, and verification notes (__PATCHED_COUNT__ components)</h2>
+  <p>Each component below includes its upstream source address, pinned recipe directory, full SHA-256 checksums where available, verification notes, and individual recipe, patch, and configuration files. Lists with more than 10 files start collapsed; jumping directly to a component anchor expands its list automatically.</p>
+__PATCHED_SECTIONS__
+
+  <h2 id="recipes">All other pinned build recipes (__RECIPE_ONLY_COUNT__ components)</h2>
+  <p>These remaining copyleft components carry a pinned recipe directory URL from <a href="https://github.com/termux/termux-packages/tree/__RECIPE_COMMIT__">termux-packages at commit <code>__RECIPE_SHORT__</code></a> without a separate patch list in the licence index.</p>
+  <div class="table-wrap">
+  <table class="stack-sm data-table" id="recipes-table">
+    <thead><tr><th>Program</th><th>Version</th><th>Licence</th><th>Pinned recipe</th></tr></thead>
+    <tbody>
+__RECIPE_ROWS__
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="agpl-check">AGPL-3.0 section 13 technical linkage check</h2>
+  <p>The notes below record the technical linkage audit completed on 31 December 2026 for the two AGPL-3.0-or-later libraries bundled in version __APP_VERSION__. This is a technical check, not legal advice; formal review by legal counsel remains pending.</p>
+__AGPL_NOTES__
+
+  <h2 id="notices">Attribution notices coverage (Play 1.3 vs. version 1.4)</h2>
+  <div class="callout info">
+    <p>The updated licence record covers the exact same <b>__ALL__</b> bundled components shipped in Google Play release 4 (version __APP_VERSION__):</p>
+    <ul>
+      <li><b>__NOTICE_COMPS__ of __ALL__ components</b> carry shipped attribution notice files (<b>__NOTICE_FILES__</b> unique notice files).</li>
+      <li><b>__NOTICE_REASON_COMPS__ of __ALL__ components</b> carry explicit documented reasons explaining why no separate notice file ships (<b>0</b> uncovered).</li>
+      <li><b>Play 1.3 vs. version 1.4:</b> the source links, pinned build recipes, and patches on this site apply to version __APP_VERSION__ today. The expanded notice files, newly added in-app recipe/patch entries, and chunked scrolling for large notice files (&gt;256 KB) are ready in the app repository and will ship inside the app's <b>Licences</b> screen in version 1.4.</li>
+    </ul>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Vulcanus Holdings, Inc. Sminarium is published by Vulcanus Holdings.</p>
+      <p>This site sets no cookies and runs no tracking.</p>
+    </div>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/privacy/">Privacy policy</a><a href="/source/">Source code offer</a><a href="https://github.com/vokativ/sminarium">GitHub</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var q = document.getElementById('q'), cnt = document.getElementById('count');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.bf-card'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#recipes-table tbody tr'));
+  var total = cards.length + rows.length;
+  function filter() {
+    var t = (q.value || '').trim().toLowerCase(), n = 0;
+    cards.forEach(function (el) {
+      var hay = el.getAttribute('data-search') || el.textContent.toLowerCase();
+      var show = !t || hay.indexOf(t) !== -1;
+      el.hidden = !show; if (show) n++;
+    });
+    rows.forEach(function (r) {
+      var hay = r.getAttribute('data-search') || r.textContent.toLowerCase();
+      var show = !t || hay.indexOf(t) !== -1;
+      r.hidden = !show; if (show) n++;
+    });
+    cnt.textContent = n + ' of ' + total + ' shown';
+  }
+  function openTarget() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || !el.classList || !el.classList.contains('bf-card')) return;
+    if (el.hidden && q.value) { q.value = ''; filter(); }
+    var d = el.querySelector('details.bf-details');
+    if (d) d.open = true;
+  }
+  q.addEventListener('input', filter);
+  window.addEventListener('hashchange', openTarget);
+  filter();
+  openTarget();
+})();
+</script>
+</body>
+</html>

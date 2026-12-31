@@ -38,17 +38,17 @@
   <h1>Source code offer</h1>
   <p class="meta">Last updated __UPDATED_DATE__ · Publisher: Vulcanus Holdings, Inc. · Contact: <a href="mailto:info@vulcanusholdings.com">info@vulcanusholdings.com</a></p>
 
-  <p>To give AI agents the tools of a real computer, Sminarium ships open-source programs on the spare device: a shell, git, FFmpeg, Pandoc, Poppler, Ghostscript and many libraries. Most are built for Android by the <a href="https://termux.dev/">Termux</a> project; a few come from Alpine Linux and from Python packages. Some of them are under <b>copyleft</b> licences (the GNU GPL, LGPL and AGPL, the Mozilla Public License and similar), which require that you can get their source code. This page tells you where it is, and how to ask us for it.</p>
+  <p>To give AI agents the tools of a real computer, Sminarium ships open-source programs on the spare device: a shell, git, FFmpeg, Pandoc, Poppler, Ghostscript and many libraries. Most are built for Android by the <a href="https://termux.dev/">Termux</a> project; a few come from Alpine Linux, Python packages, and Mistral Vibe's runtime. Some of them are under <b>copyleft</b> licences (the GNU GPL, LGPL and AGPL, the Mozilla Public License and similar), which require that you can get their source code. This page tells you where it is, and how to ask us for it.</p>
 
   <div class="callout info">
-    <p><strong>In the app:</strong> open <b>Licences</b> (on the first-run screens, and in the settings of either device). It lists every bundled program with its licence, its full licence text, any notice that came with it, its source address, and for Termux builds the build recipe and every patch with its SHA-256 checksum.</p>
+    <p><strong>In the app:</strong> open <b>Licences</b> (on the first-run screens, or in Settings on either device). It lists every bundled program, its licence, and its source information. The newly added source links and extra notices are live on this website now and will arrive inside the app in version 1.4.</p>
   </div>
 
   <div class="callout">
     <p><strong>Release versions:</strong></p>
     <ul>
-      <li><b>Version 1.3</b> (Google Play release 4, submitted 29 December 2026): table below · <a href="/source/components-1.3.json">JSON</a> · <a href="/source/v1.3/">permalink</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.3"><code>v1.3</code></a></li>
-      <li><b>Version 1.2</b> (Google Play release 3, live while 1.3 rolls out): <a href="/source/v1.2/">component table</a> · <a href="/source/components-1.2.json">JSON</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.2"><code>v1.2</code></a></li>
+      <li><b>Version 1.3</b> (Google Play release 4, submitted 29 December 2026; source links completed 31 December 2026): table below · <a href="/source/components-1.3.json">JSON</a> · <a href="__BUILD_FILES_HREF__">build files &amp; patches</a> · <a href="/source/v1.3/">permalink</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.3"><code>v1.3</code></a></li>
+      <li><b>Version 1.2</b> (Google Play release 3): <a href="/source/v1.2/">component table</a> · <a href="/source/components-1.2.json">JSON</a> · tag <a href="https://github.com/vokativ/sminarium/tree/v1.2"><code>v1.2</code></a></li>
     </ul>
   </div>
 
@@ -61,16 +61,17 @@
 
   <h2 id="how">Where the source comes from</h2>
   <ul>
-    <li><b>Termux packages.</b> Each is built from the upstream source archive at the version listed, checked against the SHA-256 the recipe names, with the Termux build recipe and patches from <a href="https://github.com/termux/termux-packages/tree/__RECIPE_COMMIT__">termux-packages at commit <code>__RECIPE_SHORT__</code></a>.</li>
-    <li><b>Alpine packages</b> come from Alpine Linux's aarch64 repository; <b>Python packages</b> from their PyPI releases.</li>
-    <li>The agents themselves (Claude Code, Codex, Antigravity, Pi, Mistral Vibe) are their makers' programs under their makers' own licences, which the Licences screen also shows.</li>
+    <li><b>Termux packages.</b> Each is built from the upstream source archive at the version listed, checked against its checksum, with the Termux build recipe and patches from <a href="https://github.com/termux/termux-packages/tree/__RECIPE_COMMIT__">termux-packages at commit <code>__RECIPE_SHORT__</code></a>.</li>
+    <li><b>Alpine packages, Python packages, and Mistral Vibe's runtime</b> come from their upstream projects and pinned package recipes.</li>
+    <li><b>The AI tools</b> (Claude Code, Codex, Antigravity, Pi, Mistral Vibe) are their makers' programs under their makers' own licences, which the app's Licences screen also shows.</li>
+    <li>For every pinned build recipe, patch file, full checksum, and verification note, see the separate <a href="__BUILD_FILES_HREF__">Build files and technical notes</a> page.</li>
   </ul>
 
   <h2 id="list">Copyleft components in version __APP_VERSION__</h2>
-  <p>__TOTAL__ of the __ALL__ components the app records are under a copyleft licence. This list comes from the app's licence record (pinned recipe commit <code>__RECIPE_SHORT__</code>); it will be refreshed with each release. You can also <a href="__JSON_HREF__">download it as JSON</a>. For Google Play release 3 (1.2), see the <a href="/source/v1.2/">version 1.2 component table</a> and <a href="/source/components-1.2.json">JSON</a>.</p>
+  <p>All __TOTAL__ copyleft components (out of __ALL__ components the app records) have a source link below. You can also <a href="__JSON_HREF__">download this list as JSON</a>, or open the separate <a href="__BUILD_FILES_HREF__">Build files and technical notes</a> page for pinned recipes, patches, and full checksums. For version 1.2, see the <a href="/source/v1.2/">version 1.2 component table</a> and <a href="/source/components-1.2.json">JSON</a>.</p>
   <div class="filter-row">
     <input type="search" id="q" placeholder="Filter by name or licence, e.g. ffmpeg or GPL-3.0" aria-label="Filter components">
-    <label><input type="checkbox" id="nosrc"> Only those without a source address</label>
+    __NOSRC_FILTER__
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <div class="table-wrap">
@@ -83,11 +84,11 @@ __ROWS__
   </div>
 
   <h2 id="pending">What is still being done</h2>
-  <p>These points are still open, and this page will be updated as they close:</p>
+  <p>Here is where open items stand:</p>
   <ul>
-    <li><span class="tag pending">Pending</span> __NOSRC__ copyleft components have no source address recorded yet (marked in the table). Their offer stands: write to us and we will send the source.</li>
-    <li><span class="tag pending">Pending</span> Attribution notices for some permissively licensed components (MIT, BSD and similar) are not yet in the app.</li>
-    <li><span class="tag pending">Pending</span> Two components under the AGPL (Ghostscript's <code>libgs</code> and <code>jbig2dec</code>) are still being reviewed for the AGPL's network-use clause.</li>
+    <li><span class="tag done">Done on web</span> All __TOTAL__ copyleft programs in version __APP_VERSION__ now have source links on this page (none missing). The app's own Licences screen will include the newly added links and build files in version 1.4.</li>
+    <li><span class="tag pending">Next update</span> Attribution notices for the remaining open-source libraries are ready and will ship inside the app in version 1.4.</li>
+    <li><span class="tag pending">Under review</span> Two libraries under the AGPL (Ghostscript and <code>jbig2dec</code>) passed our technical check — they only run locally on your spare device and we do not modify them (<a href="__BUILD_FILES_HREF__#agpl-check">technical notes</a>). A formal review by legal counsel is still pending.</li>
   </ul>
 
   <h2 id="sminarium">Sminarium's own source code</h2>
@@ -112,14 +113,15 @@ __ROWS__
   var q = document.getElementById('q'), ns = document.getElementById('nosrc'), cnt = document.getElementById('count');
   var rows = Array.prototype.slice.call(document.querySelectorAll('#components tbody tr'));
   function run() {
-    var t = (q.value || '').trim().toLowerCase(), n = 0;
+    var t = (q.value || '').trim().toLowerCase(), onlyMissing = ns && ns.checked, n = 0;
     rows.forEach(function (r) {
-      var show = (!t || r.textContent.toLowerCase().indexOf(t) !== -1) && (!ns.checked || r.hasAttribute('data-nosrc'));
+      var hay = r.getAttribute('data-search') || r.textContent.toLowerCase();
+      var show = (!t || hay.indexOf(t) !== -1) && (!onlyMissing || r.hasAttribute('data-nosrc'));
       r.hidden = !show; if (show) n++;
     });
     cnt.textContent = n + ' of ' + rows.length + ' shown';
   }
-  q.addEventListener('input', run); ns.addEventListener('change', run); run();
+  q.addEventListener('input', run); if (ns) ns.addEventListener('change', run); run();
 })();
 </script>
 </body>
